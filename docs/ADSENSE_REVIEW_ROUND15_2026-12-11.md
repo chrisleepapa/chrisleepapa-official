@@ -265,3 +265,9 @@
 
 ## R15-04O FAITH 개발 차단 실제 검증 완료
 - Vercel READY SHA 5b6b7ea72eeb3eca50eb1a3b907bcb4f5719a88b. dev.faith root HTTP 200 X-Robots-Tag noindex, nofollow 확인, faith 운영 root HTTP 200 해당 헤더 없음. 공식 운영/개발은 R15-04M 확인 결과 유지. 기존 Google 색인 제거는 재크롤링 필요. FAITH develop 전용 설정 main 병합 금지 유지. 다음 실제 PC/모바일 렌더 검증 및 외부 출처 대조, 재심사 보류.
+
+## R15-03M 외부 출처 재검증 (2026-12-11)
+- SELF 원문 실제 조회 성공: https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter, Haley Goldberg, 2016-04-15. Journal1 요약 내용 부합, 자체 경험 중심. SELF는 HuffPost 인터뷰를 인용한 기사.
+- 모바일 YES24 및 축약 Apple URL 직접 접근 실패 후 검색으로 실제 상품 정보 확보: https://www.yes24.com/product/goods/155292789 (96쪽 ISBN 9791112059444), https://www.yes24.com/product/goods/154234770 (ISBN 9791112059017), https://www.yes24.com/product/goods/195273310 (2026-08-19 ISBN 9791112267603). 2권 저자 소개에 과거 vercel.app 주소 잔존, 외부 출판사 수정 권한 미확인.
+- Apple Music 검색 결과 1872785503 벽력일섬 2026-01-28 4곡, 1859632793 사랑한다고 2025-12-08 3곡, 아티스트 Chris LEE.PAPA, 트랙 순서 기존 데이터와 일치. 유통 사실 확인이며 권리 전수 검증은 아님.
+- KOBIC https://api.kobic.net/book/bookInfo/view.do?isbn=9791112263773 2권 POD 90쪽 2026-08-14 별도 판본 확인. 외부 원본 전체 대조 및 실제 브라우저 렌더 미완료. 소스 변경 없음.

@@ -173,3 +173,40 @@
 ## R15-06H 음악 운영 및 Shop 판본 정보
 - music 운영 HTTP 200, 신규 release-catalog 2건 확인. PR #195 main 137a2b7a56b35431bb9a676b94831874033d3318.
 - Shop develop 3f2b0b27784997a131b598867d98575c1a628e5e: 기존 판본 설명에 ISBN 3건 한영 추가, 기존 가격/구매 링크 유지. R15-03H 기록 기반. 소스 기록 3개 확인. 개발 HTTP 200, served records 0. 외부 재접속 및 화면 미검증.
+
+## R15-06I Shop 운영 병합
+- 개발 HTTP 200, 판본 기록 3개 및 canonical 확인. 동시 브랜치 변경 감지, 최신 tree 차이 shop.html 및 관리문서, shop 원문에서 신규 판본 3문단 제거 시 main과 일치 확인. PR #196 병합 성공 3680d3b50d9c9d519f86cc0f4218feb021deb436. PR 표시 changed_files 3으로 tree 비교와 차이 있음(merge base 기준 가능성), 병합 후 재대조 필요.
+- 운영 조회 {"status":200,"records":0,"sha":"abfc566ca6c2fb4942aa29f2b80884d4947a91ab","state":"READY"}. 실제 화면 및 외부 링크 클릭 미검증.
+
+## R15-06J Shop 운영 검증 및 GTM 재확인
+- main 3680d3b50d9c9d519f86cc0f4218feb021deb436 READY, 운영 /shop HTTP 200, 신규 판본 3개, canonical 일치. main/develop 전체 blob 비교 차이는 관리문서 1개뿐. 운영 개선 7페이지.
+- 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 재조회 실제 도구 접근 오류. 게시 태그/런타임 미확인. 직접 광고 코드 검사 결과와 구분. 관리자 태그 목록 및 게시 버전 또는 브라우저 네트워크 증거 필요. 재심사 보류. 이번 소스 변경 없음.
+
+## R15-03J 직접 광고 로더 페이지 재평가
+- develop journal-1~5 재조회: 각 직접 로더 1개. 본문 외부 링크 journal-1 SELF 1개, 나머지 0개. journal-1 가족 창작 동기와 참여 경험, journal-2 실제 수정 요청 및 독자 연습, journal-3 POD 절차와 PDF 점검표, journal-4 공개 삽화 비교 및 검수 기준, journal-5 시간 분배와 개인 경험 확인.
+- 소스 기준 외부 자료만 나열한 페이지는 확인되지 않음. journal-1 외부 기사 인용 범위 및 원본 독립 대조, journal-2 원본 대화, journal-3 원본 PDF, journal-4 생성 이력, journal-5 경험 증빙은 별도 확인 필요. 정책 적합 확정 아님. 광고 실제 위치/자동광고/GTM 미확인.
+- 현재 본문 추가 및 광고 로더 변경 근거 부족으로 5개 유지. 다음 우선순위는 런타임 광고 및 원본 증빙. 이번 작업 문서만 변경. 재심사 보류.
+
+## R15-04E 운영 메타데이터 전수 재검사
+- 운영 사이트맵 23 URL 실제 HTTP 재조회: 23/23 200, canonical 23/23 일치, title 23/23 존재 및 서로 다름, description 23/23 존재 및 서로 다름. music description은 data-i18n 속성이 중간에 있어 첫 정규식에서 누락되었으나 재조회 확인. 제목/설명 동일 중복 없음. 본문 유사도 또는 실제 Google 색인 여부를 의미하지 않음.
+- 기존 삭제 URL HTTP 검증은 R15-04C 참조. 이번 배치에서 Search Console 실제 색인 조회는 수행하지 못함. 메타데이터 수정 필요 근거 없음. 문서만 변경, 재심사 보류.
+
+## R15-04F 내부 본문 유사도 표본 검사
+- develop 12개(index, hub, sistersquad, sistersquad2, yul, jung, share, shop, about, journal-1/2/4) main 정적 텍스트, 공백 단위 연속 5토큰 고유 집합, 교집합/작은 집합 크기 기준 66쌍 비교. yul/jung 78개 19.55%, journal1/2 1.87%, journal1/4 1.64%, index/shop 1.04%, journal2/4 1.02%, 나머지 최대 0.57%. Google 판정 기준 아님.
+- yul/jung 전체 정적 main 재조회: 공통 공유/섹션 제목/갤러리 번호/내부 링크 존재, 인물별 능력·성장·영문 해설은 서로 다름. 정적 본문만으로 통합/삭제 필요 근거 없음. jung hero 순수의 활 vs 본문 교감의 활 명칭 불일치 후보는 공식 설정 확인 후 수정 검토. 동적 본문, 이미지, 외부 중복 미검증. 23개 일괄 시도는 도구 호출 제한으로 실패, 12개 표본만 완료. 문서만 변경.
+
+## R15-04G 내부 본문 유사도 추가 표본 및 이용 안내
+- music/wallpaper/miracleshot/journal/journal-3/5/6/shopping/shop 9개 main, 동일 5토큰 방식 36쌍. 최대 journal↔journal-3 및 journal-5 1.76%, journal↔journal-6 1.51%, journal-3↔5 1.32%. 공통 제목/공유/목록 링크가 주요 일치 사례. 이전 12개 표본과 shop 중복 포함, 합계 20개 고유 main 페이지 검사, 102쌍(전체 253쌍 전수 아님).
+- contact/privacy/terms는 main 태그 없어 body 별도 검토. 문의 목적, 개인정보 처리 및 약관 각각 독립 기능. privacy 이전 Faith 등 기록 관련 고지 유지, 실제 보유/삭제 확인 없이 수정 금지. 세 페이지 정량 비교 제외. 내부 중복 근거로 삭제할 페이지 확인되지 않음. 외부 복제 및 동적 콘텐츠 검증 별도. 이번 소스 변경 없음.
+
+## R15-03K 외부 원문 재접근 및 비교
+- YES24 https://www.yes24.com/product/goods/155292789 실제 웹 원문 확인: Chris Lee, BOOKK, 2025-09-16, 96쪽, ISBN 9791112059444. 책소개/목차/저자 소개와 develop sistersquad main 비교. 공통 줄거리/주제 외 공식 사이트 독서 가이드, 가족 질문, 캐릭터 해설, 제작기 연결 확인. 단순 복제 근거 없음(정성 비교, 전체 외부 웹 전수 아님).
+- SELF https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter 실제 원문 확인: Haley Goldberg, 2016-04-15, HuffPost 인터뷰 소개. journal-1 main의 한 문장 요약 및 개인적 해설, 출처 링크 확인. 외부 삽화 본문 게시 없음(정적 소스 기준). 유지.
+- YES24 2권 PDF 195273310 모바일/PC 모두 도구 접근 실패. 링크 장애 또는 내용 불일치로 확정하지 않음. sistersquad2 자체 제작 해설과 독후 질문 확인, 외부 원문 대조 보류. 이번 소스 변경 없음. 재심사 보류.
+
+## R15-03L 미디어 페이지 독립 콘텐츠 검사
+- develop main 정적 HTML에서 script/style 제거 후 공백 토큰 수 및 미디어 태그 확인: music 971/iframe0/video0/앨범 해설14, sistersquad 468/0/1, sistersquad2 820/1/0, miracleshot 903/1/0, wallpaper 1291/0/4. 5개 모두 직접 Google 광고 로더 없음. 토큰 수는 양언어 및 UI 포함, 정책 기준 아님.
+- music 앨범 해설, 1권 독서 가이드, 2권 제작 의도 및 독후 질문, miracleshot 인물 및 주제 분석, wallpaper 개인 이용 조건과 기기별 설정 안내는 외부 플레이어와 별개 정적 HTML에 존재. 실제 JS 비활성 렌더링 및 재생, 외부 발매 소개 전문 대조/권리 확인 미수행. 단순 임베드만 있는 페이지로 볼 근거 없음. 소스 유지, 문서만 변경.
+
+## R15-05I 음악 정적 발매 연결 보강
+- 사용자 전체 부족분 보강 요청. 기존 14개 앨범 해설에 기존 musicData와 동일한 Spotify 앨범 ID 직접 링크 추가, JS 플레이어에 의존하지 않는 발매 연결 제공. 신규 발매 사실/권리 주장 없음. source e01259f12725917777201bbf2edac9a4db070faf. 소스 ID 일치 true, 개발 HTTP 200, 제공 HTML 직접 링크 0/14. 외부 링크 실제 재생/접근 미검증. 운영 승격은 개발 제공 HTML 확인 후. GTM/색인/권리/화면 검증 여전히 별도.

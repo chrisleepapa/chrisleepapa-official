@@ -139,3 +139,7 @@
 ## R15-06E 운영 배포 검증 완료
 - Vercel production dpl_CrvsBoDE8W51jpmkjKZpxkVUxuXV READY, main bec12ac5714781512b605967ba490bf814024ff6, alias chrisleepapa.com 확인.
 - 운영 sistersquad-share/music/journal-2/3/4 전수 HTTP 200, 신규 section ID 5/5, canonical 일치 5/5, X-Robots-Tag 없음 5/5. 운영 콘텐츠 반영 확인 완료. PC/모바일 실제 렌더링 및 클릭, GTM/자동광고, 외부 원본 및 Search Console 검증은 남음. 재심사 보류. 이번 기록은 develop 문서만 변경.
+
+## R15-03F 운영 배포 후 광고 경로 전수 검사
+- 운영 사이트맵 23개 및 guestbook 총 24개 HTTP 200. GTM-NGDTQNVG 22개, sistersquad-share 및 shopping에는 GTM 문자열 없음. 직접 Google 광고 관련 코드 journal-1~5만 5개, 명시적 data-ad-slot/ins.adsbygoogle 0/24. Coupang 동적 광고 스크립트 shopping만 1개. 직접 코드 기준 shopping에는 Google 광고 및 GTM 모두 없음.
+- 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 웹 조회 시 도구 접근 불가. 게시된 태그 구성 및 실제 네트워크 실행 미확인. HTML 검사와 런타임 검증 구분. 광고 코드 추가/삭제 없음. main 변경 없음.

@@ -33,3 +33,13 @@
 | 날짜 | 작업 | 결과 | 검증/제한 |
 |---|---|---|---|
 | 2026-12-11 | 15차 착수 및 인수인계 문서 작성 | develop 전용 | main 변경 없음; 실제 페이지 재감사 전 |
+
+## R15-03 정적 콘텐츠 감사 1차 (2026-12-11)
+- 최신 sitemap 직접 확인: 23개 (홈 1, 음악/배경 2, 시리즈 5, 공유 1, 미라클 1, 제작기 목록+6편 7, shop/about/contact/privacy/terms 5, shopping 1). 방명록 별도.
+- 위 23개 HTML 및 방명록, 공통 header/footer/main.js 조회. 본문 발췌 정성 검사이며 전체 외부 원본 대조 및 브라우저 렌더링은 아님.
+- 높은 개선 우선순위: sistersquad-share (짧은 영문 소개, Amazon/OST 검색 링크, 공유 기능); shopping (4개 제휴 상품, 일반적 구매 팁, 직접 사용 후기 아님을 명시). 둘 다 직접 광고 로더 없음. 실제 위반 확정 아님.
+- 중간: shop 판매처 중심, music 외부 플랫폼/동적 앨범, index 홍보/탐색, sistersquad2 영상 비중, yul/jung 유사한 설명 구조이나 서로 다른 캐릭터 해설, wallpaper 자체 무료 다운로드/가이드 제공.
+- 유지 후보: sistersquad 독자 질문 및 읽기 가이드, hub 세계관, miracleshot 줄거리/인물/주제, journal 목록 및 1~6편. journal-2 실제 대사 수정 사례, journal-3 POD 과정, journal-4 캐릭터 일관성, journal-5 시간 분배, journal-6 96쪽 PDF/47·48쪽 비교. journal-1 가족 창작 동기. 구체적인 원본 증거를 추가 확보할 것.
+- contact/privacy/terms/guestbook 보조 기능으로 분류. 개인정보 방침의 과거 Faith 데이터 관련 고지는 실제 보유 여부 확인 전 변경 금지.
+- 직접 광고 로더: journal-1~5만 확인, journal-6 및 기타 확인 페이지와 공통 코드 없음. GTM-NGDTQNVG 실제 태그 실행 미확인. 광고 로더 제거만으로 사이트 품질 해결로 판단 금지.
+- 다음: GA4 실측, GTM 실행 및 외부 원본 대조, 공유 페이지 독립 가치 개선안. 실제 경험을 지어내지 말 것. 현재 소스 콘텐츠 변경 및 main 반영 없음.

@@ -275,3 +275,8 @@
 ## R15-03N 미디어 파일 저장소 실재 검사
 - main recursive tree에서 SS1 MP4 1개, wallpaper MP4 4개/PNG 9개, SS2 reel JPG 7개 총 21개 존재 확인. HTTP 파일 응답 및 재생 검증과 구분.
 - PC wallpaper PNG 9개 합계 61,730,776 bytes 수준(약 61 MB), 원본 다운로드 유지 및 별도 경량 미리보기 검토. 실제 이미지 변환/배포 미실시. AdSense 거절 직접 원인으로 확정하지 않음.
+
+## R15 public visitor QA and gallery consolidation (2026-12-12)
+- PR #201 static image optimization and #202 CSS background optimization deployed; production Hub six new background WebP references verified, individual binary/render checks outstanding.
+- PR #203 main aad76fed4a18e971bd4e60f43e7b54fd010bde38 Vercel success; production /yul and /jung HTTP 200, each one portrait WebP, Hub gallery links present, duplicate gallery tiles absent. Hub retains original archive. 23 public page source structures reviewed across batches; not a complete visual or textual similarity audit.
+- Six SS2 Drive thumbnail requests returned login_required in automated fetch. User reported video failed in anonymous test, then reported fixed after sharing-permission guidance. All six playback/thumbnail results individually remain unverified; no video source changes. Mandatory signed-out visitor QA added to AGENTS.md. Remaining: individual asset and link checks, cross-file visual/text similarity, desktop/mobile render, all six anonymous playback checks, AdSense account verification. Do not mark complete or resubmit solely on HTTP success.

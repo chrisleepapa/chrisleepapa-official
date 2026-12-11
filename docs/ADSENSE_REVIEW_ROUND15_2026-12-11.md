@@ -249,3 +249,6 @@
 ## R15-04J 색인 66건 원본 전수 대조
 - 사용자 ZIP Coverage-Valid-2026-12-11 테이블.csv 직접 읽음: 66행, 현재 운영 sitemap 23 URL 중 21 일치, 미포함 /shopping 및 /sistersquad-share. 나머지 찬송가 PDF 39, 삭제 일반 3 (/movie.html,/prompt-lab,/worship_eng), 서브도메인 3 (faith root, dev.faith root, develop/bible).
 - 운영 sitemap 직접 조회. 삭제 일반 3 및 develop/bible HTTP 404 확인. dev.faith root HTTP 200, HTML robots meta 정규식 미검출(HTTP X-Robots-Tag 및 실제 색인 가능성 별도 확인 필요). Faith 운영 root는 별도 서비스 유지. PDF 39 개별 HTTP 미검증, 기존 main tree hymn 파일 0 확인 기록 참조. Search Console 도메인 속성의 서브도메인 포함 자체는 정상. 색인 목록은 12/7 보고서, 현재 실시간 색인 아님. 삭제 PDF prefix 임시 제거 고려, dev.faith 별도 프로젝트에서 noindex 확인, 신규 2 URL 검사 및 색인 요청. 재심사 보류.
+
+## R15-04K 찬송가 임시 삭제 기존 조치 확인
+- 사용자 Search Console 캡처: https://chrisleepapa.com/images/hymn/ 접두어 전체 임시 삭제 요청 2026-11-11, 상태 일시적으로 삭제됨. 중복 요청 불필요. 기존 404 유지 및 재크롤링 대기. 색인 보고서와 임시 숨김 상태 구분. 다음 신규 공식 URL 2개 검사.

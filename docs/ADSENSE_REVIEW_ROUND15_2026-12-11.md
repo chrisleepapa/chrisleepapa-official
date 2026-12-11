@@ -77,3 +77,10 @@
 - 사용자 지시: 전체 개선 종료를 기다리지 않고 개별 검증 완료 항목을 main에 순차 병합 및 운영 검증. 기존 develop 우선 및 검증 불가 시 보류 원칙 유지.
 - Vercel 개발 도메인 조회: 프로젝트 chrisleepapa-official, develop SHA be2c63ea9acc8282342eccfd13edc43f3d91e78b, deployment dpl_EBHk6nb8MbXD21rCZ2bntywYSMCA, READY, develop.chrisleepapa.com alias 확인. 공유 페이지 개선 포함.
 - 공개 개발 URL /sistersquad-share 직접 웹 조회 접근 불가. READY는 화면/공유 동작 검증 대체 불가. main 병합 보류. 광고 런타임 및 자동 광고 확인도 미완료.
+
+## R15-03D 광고 경로 소스 집중 검사 (2026-12-11)
+- js/main.js, components/header.html, components/footer.html, vercel.json 재조회: GTM/AdSense/DoubleClick/쿠팡 광고 관련 문자열 없음.
+- index.html 9~11, 280행: GTM-NGDTQNVG 스크립트 및 noscript iframe, 직접 AdSense 로더 없음. journal-1.html 5, 13, 128행: 동일 GTM과 직접 AdSense 로더 공존.
+- shopping.html 124~126행: 쿠팡 g.js 및 PartnersCoupang.G 캐러셀 확인. 직접 Google 광고 코드 없음. 변경하지 않음.
+- GTM 컨테이너 내부 게시 태그와 실제 네트워크 실행은 저장소 소스만으로 확인 불가. AdSense 자동 광고 설정도 관리자 확인 필요. GTM/GA4 삭제 또는 광고 차단 임의 변경 금지.
+- 다음 검증: GTM 게시 버전 태그 목록, AdSense 자동 광고 설정, 개발 공유 페이지 실제 화면. 이번 배치 문서만 변경, main 미반영.

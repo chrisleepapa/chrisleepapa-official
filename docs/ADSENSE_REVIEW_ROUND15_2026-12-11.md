@@ -259,3 +259,6 @@
 
 ## R15-04M 4개 호스트 응답 재검증
 - 4개 root HTTP 200. 공식 develop X-Robots-Tag noindex,nofollow 정상, 공식 운영 및 Faith 운영 헤더 없음 정상. Faith dev 헤더 여전히 없음, canonical Faith 운영. 조회 배포 SHA 66498e4f1ffd77a62f2fe47fe3f532037154fba5, 상태 READY. 수정 커밋과 대조 후 추가 조치 필요. 완료 처리 금지.
+
+## R15-04N FAITH 개발 색인 차단 재조치
+- 2ec363a READY 배포에서도 dev root HTTP 200 X-Robots-Tag 없음, 운영 root HTTP 200 헤더 없음. host 조건 제거한 develop 전용 전역 헤더 5b6b7ea 적용. **FAITH main 병합 금지: 이 설정은 개발 브랜치 전용이며 향후 병합 시 반드시 제외하거나 환경별 빌드 설정으로 대체해야 함.** 실제 배포 헤더 검증 대기. 운영 변경 없음.

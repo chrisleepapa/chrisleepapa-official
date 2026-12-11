@@ -177,3 +177,7 @@
 ## R15-06I Shop 운영 병합
 - 개발 HTTP 200, 판본 기록 3개 및 canonical 확인. 동시 브랜치 변경 감지, 최신 tree 차이 shop.html 및 관리문서, shop 원문에서 신규 판본 3문단 제거 시 main과 일치 확인. PR #196 병합 성공 3680d3b50d9c9d519f86cc0f4218feb021deb436. PR 표시 changed_files 3으로 tree 비교와 차이 있음(merge base 기준 가능성), 병합 후 재대조 필요.
 - 운영 조회 {"status":200,"records":0,"sha":"abfc566ca6c2fb4942aa29f2b80884d4947a91ab","state":"READY"}. 실제 화면 및 외부 링크 클릭 미검증.
+
+## R15-06J Shop 운영 검증 및 GTM 재확인
+- main 3680d3b50d9c9d519f86cc0f4218feb021deb436 READY, 운영 /shop HTTP 200, 신규 판본 3개, canonical 일치. main/develop 전체 blob 비교 차이는 관리문서 1개뿐. 운영 개선 7페이지.
+- 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 재조회 실제 도구 접근 오류. 게시 태그/런타임 미확인. 직접 광고 코드 검사 결과와 구분. 관리자 태그 목록 및 게시 버전 또는 브라우저 네트워크 증거 필요. 재심사 보류. 이번 소스 변경 없음.

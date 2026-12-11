@@ -19,7 +19,7 @@
 - R15-02 운영/개발 이력 통합: 대기. 소스 동일 확인됨; 강제 동기화 대신 이력 보존 병합 검토.
 - R15-03 23개 사이트맵 페이지 및 방명록, 공통 코드 콘텐츠/광고 감사: 부분 완료 (정적 검사 완료, 외부 원본 및 런타임 미완료).
 - R15-04 GA4 및 검색 성과 실측: 부분 완료 (GA4 완료, Search Console 미확인).
-- R15-05 확정 문제 수정 및 개발 검증: 대기.
+- R15-05 확정 문제 수정 및 개발 검증: 진행 중 (공유 페이지 개선, 브라우저 검증 대기).
 - R15-06 main 반영 및 운영 검증: 대기.
 - R15-07 재심사 판단: 보류.
 
@@ -57,3 +57,8 @@
 - music: Spotify 앨범/이미지/임베드 및 YouTube 재생목록 링크 확인. 정식 유통 자체 진술은 있으나 외부 원본 독립 검증 필요.
 - 공개 웹 직접 접근 시도 5건 모두 접근 불가: https://www.amazon.com/dp/B0HHNPCRTP ; https://ko-fi.com/s/5567019059 ; https://ko-fi.com/s/0c486fd483 ; https://blog.naver.com/chrislee_papa ; https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv . 링크 고장 또는 복제 위반으로 단정 금지. 원본 대조 완료 0/5.
 - 다음 작업: 접근 가능한 대체 공개 원본 확인, 공유 페이지 자체 읽기 가치 보강, 쿠팡 동적 광고 실제 화면 확인. Work 전체 위임하지 않고 필요한 접근 제한만 별도 요청. 이번 배치 문서만 수정, main 변경 없음.
+
+## R15-05A 영문 공유 페이지 개선
+- 2026-12-11 develop commit fd23525efc09aae91af502d7f795ee56c8706be1, sistersquad-share.html만 변경. 기존 sistersquad.html의 실제 줄거리·인물 설정을 근거로 영문 스포일러 없는 읽기 가이드, 인물별 관찰 포인트, 가족 독서 활동, 내부 관련 링크 4개 추가. 실제 독자 후기나 새 줄거리 창작 없음.
+- Amazon/공유/OST/기존 이미지/공통 코드/캐노니컬 유지. 기존 OST 검색 링크는 원본 미확인으로 유지. 메타 설명 변경.
+- 커밋 후 파일 재조회 검사: {"reader":true,"amazon":true,"share":true,"ost":true,"canonical":true,"directAds":false}. 실제 PC/모바일, 링크 클릭, Vercel 배포 상태 미확인. main 미반영. 정책 위반 해소 확정 아님.

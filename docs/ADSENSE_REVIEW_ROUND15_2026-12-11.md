@@ -262,3 +262,6 @@
 
 ## R15-04N FAITH 개발 색인 차단 재조치
 - 2ec363a READY 배포에서도 dev root HTTP 200 X-Robots-Tag 없음, 운영 root HTTP 200 헤더 없음. host 조건 제거한 develop 전용 전역 헤더 5b6b7ea 적용. **FAITH main 병합 금지: 이 설정은 개발 브랜치 전용이며 향후 병합 시 반드시 제외하거나 환경별 빌드 설정으로 대체해야 함.** 실제 배포 헤더 검증 대기. 운영 변경 없음.
+
+## R15-04O FAITH 개발 차단 실제 검증 완료
+- Vercel READY SHA 5b6b7ea72eeb3eca50eb1a3b907bcb4f5719a88b. dev.faith root HTTP 200 X-Robots-Tag noindex, nofollow 확인, faith 운영 root HTTP 200 해당 헤더 없음. 공식 운영/개발은 R15-04M 확인 결과 유지. 기존 Google 색인 제거는 재크롤링 필요. FAITH develop 전용 설정 main 병합 금지 유지. 다음 실제 PC/모바일 렌더 검증 및 외부 출처 대조, 재심사 보류.

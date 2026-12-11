@@ -117,3 +117,7 @@
 ## R15-05D 제작기 3 독자용 출판 점검표
 - develop dd914ff50ffd2485b67b36a1856b2b8ceffb0ea1: journal-3.html에 제작기 6의 기존 96쪽/47·48쪽 비교 기록 기반 한영 독자용 빈칸 점검표 5항목 추가. 실제 제출 결과로 오인하지 않도록 명시. 기존 본문 번역 영역 밖에 추가, 기존 광고 및 링크 유지. 새로운 경험/심사 결과 주장 없음.
 - 재조회 검사 {"rows":5,"caseLink":true,"originalBody":true,"canonical":true,"ads":true}. 원본 PDF 독립 재검증 및 화면/배포 검증 미완료. main 미반영.
+
+## R15-05E 제작기 2 수정 요청 분석
+- develop a0cb575e9504694de3f0064e3046bbe033bf065d: 기존 본문 두 수정 요청을 행동/말투/장기 변화 3개 기준으로 분석하고 독자 연습 추가. 한영 기존 evidence 클래스 활용. 새 제작 기록이 아닌 제안임을 명시. 기존 원문 및 광고 유지.
+- 재조회 {"rows":3,"ko":true,"en":true,"original":true,"ads":true}. 원본 AI 대화 독립 확인 및 실제 브라우저 검증 미완료. main 미반영.

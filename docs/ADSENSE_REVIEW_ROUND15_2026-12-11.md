@@ -158,3 +158,6 @@
 ## R15-03I Apple Music 공개 발매 근거
 - 2026-12-11 공개 Apple Music 자료 8건 확인. 아티스트 Chris LEE.PAPA 및 ℗ 10387362 Records DK 공통. Apple Music album IDs: 1842618721 Sister Squad EP01 (2025-09-26,8곡), 1843231386 EP01 Inst (2025-09-29,8곡), 1859632793 사랑한다고 (2025-12-08,3곡), 1872785503 벽력일섬 (2026-01-28,4곡), 1881432039 사랑으로 (2026-03-01,4곡), 1896016177 나의 찬양 vol 2 (2026-04-27,10곡), 6807388288 Ryouiki Tenkai(ver. Jpop) (2026-09-01,7곡), 6813954384 Move Tonight (2026-09-18,4곡). 각 https://music.apple.com/us/album/{ID} 식별자.
 - develop music.html musicData 재조회. 벽력일섬 4곡 및 사랑한다고 3곡 제목/순서 Apple Music 일치. JPOP ver.1과 Ryouiki Tenkai 동일 음반 여부 미확정, 임의 매핑 금지. Spotify 원본 및 Shout/Look to Him 미확인. 공개 유통은 아티스트 연관 근거이지 원본 권리 전체 증명 아님. 소스/main 변경 없음.
+
+## R15-05H About 출판·음원 공개 기록
+- develop about.html a41e4bc6027f5053aadf48055999071e2e4e3a03. 기존 milestone grid 재사용, 한영 출판/발매 기록 3카드, YES24 2개 및 Apple Music 2개, 내부 작품 링크 3개. 이전 R15-03H/I 기록 기반, 권리 보증 문구 없음. 소스 재조회 section/링크/canonical 확인. 외부 링크 재접속 및 실제 화면/개발 HTTP 검증 대기. main 미반영.

@@ -104,3 +104,7 @@
 ## R15-06B 개발 배포 HTTP 검증
 - Vercel deployment dpl_6CtLsBTY7ZYrHehAHFx3bzr5QDfJ, develop f4c2dbf757c6c1edb16f761f142c015a6fe6c772, READY, 개발 alias 확인.
 - Vercel 인증 HTTP 조회: /music 및 /sistersquad-share 모두 200 OK, 각각 release-stories 및 reader-title 실제 응답 포함 확인. 브라우저 렌더링/클릭 검증과 구분. main 미반영.
+
+## R15-04C 운영 과거 URL 실제 HTTP 검사
+- Vercel HTTP 조회: /movie, /ost, /today, /worship, /worship_eng, /bible 모두 404. /journal-7 및 /world-lore는 동일 출처 리디렉션 추적 후 200 응답, 각각 KDP 제작기 및 SISTER SQUAD 제목 확인. 중간 HTTP 상태는 도구가 노출하지 않아 301/308 실측으로 기록하지 않음.
+- 운영 과거 삭제 URL 6개 실제 404 확인. 검색 색인 상태는 별도 미확인. 이번 배치 문서만 변경, main 미반영.

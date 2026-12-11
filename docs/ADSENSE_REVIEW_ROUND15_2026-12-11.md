@@ -84,3 +84,9 @@
 - shopping.html 124~126행: 쿠팡 g.js 및 PartnersCoupang.G 캐러셀 확인. 직접 Google 광고 코드 없음. 변경하지 않음.
 - GTM 컨테이너 내부 게시 태그와 실제 네트워크 실행은 저장소 소스만으로 확인 불가. AdSense 자동 광고 설정도 관리자 확인 필요. GTM/GA4 삭제 또는 광고 차단 임의 변경 금지.
 - 다음 검증: GTM 게시 버전 태그 목록, AdSense 자동 광고 설정, 개발 공유 페이지 실제 화면. 이번 배치 문서만 변경, main 미반영.
+
+## R15-04B 과거 URL 배포 설정 감사
+- vercel.json: /journal-7 → /journal-6, /world-lore → /sistersquad-hub 영구 리디렉션. 기존 chrisleepapa-official.vercel.app → 공식 도메인 영구 리디렉션. 개발 및 Vercel 호스트 X-Robots-Tag noindex 설정 확인.
+- build-public.sh는 루트 HTML 및 지정 정적 파일만 dist로 복사. sw.js는 네트워크 우선이며 캐시 저장 로직 없음. 네트워크 실패 시 텍스트 응답 반환. miracleshot 전용 스크립트 보완 외 URL 복원 로직 없음.
+- 루트 HTML 목록 검사: about.html, contact.html, guestbook.html, index.html, journal-1.html, journal-2.html, journal-3.html, journal-4.html, journal-5.html, journal-6.html, journal.html, jung.html, miracleshot.html, music.html, naver8c846221d6596a175ea38d4f8e3ec89a.html, privacy.html, shop.html, shopping.html, sistersquad-hub.html, sistersquad-share.html, sistersquad.html, sistersquad2.html, terms.html, wallpaper.html, yul.html.
+- GA4 과거 경로 기록은 현재 접근 가능성의 증거가 아님. 실제 HTTP 상태 및 Search Console 색인은 미확인. 소스 변경 필요 근거 없음. 문서만 수정, main 미반영.

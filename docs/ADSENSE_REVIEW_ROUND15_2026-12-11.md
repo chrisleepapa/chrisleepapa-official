@@ -213,3 +213,7 @@
 
 ## R15-06K 음악 추가 개선 승격
 - 개발 HTTP 200 및 정적 Spotify 링크 14/14 확인. tip 차이 music.html 및 관리문서. PR #197 병합 성공 main 5f67e029f0073e5546173e39755058e71453fe53. PR changed_files 3, tip 비교와 차이 있어 후속 재대조 필요. 운영 HTTP 200, 신규 링크 0/14. 실제 외부 재생 및 화면 미검증. 사용자 요청에 따라 즉시 승격. 텍스트 양 자체를 탈락 원인으로 확정하지 않음.
+
+## R15-06L 음악 운영 확인 및 R15-05J 2권 감상 해설
+- 운영 music HTTP 200, 신규 Spotify 직접 링크 14/14 확인.
+- develop sistersquad2.html aac1e670b7c57d3c09caba0f776d38e5fd4a8c93: 기존 본문 설정 기반 글루톤/그리핀/월광초와 루미나 3개 장면 해설, 한영 및 스포일러 안내, 기존 book-editorial 구조 사용. 실제 영상 제작 과정 주장이나 새 설정 추가 없음. 개발 HTTP 200, 신규 marker false. 실제 화면 및 영상 재생 미검증. 운영 승격은 제공 HTML 확인 후.

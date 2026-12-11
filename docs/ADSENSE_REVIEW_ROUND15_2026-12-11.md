@@ -43,3 +43,10 @@
 - contact/privacy/terms/guestbook 보조 기능으로 분류. 개인정보 방침의 과거 Faith 데이터 관련 고지는 실제 보유 여부 확인 전 변경 금지.
 - 직접 광고 로더: journal-1~5만 확인, journal-6 및 기타 확인 페이지와 공통 코드 없음. GTM-NGDTQNVG 실제 태그 실행 미확인. 광고 로더 제거만으로 사이트 품질 해결로 판단 금지.
 - 다음: GA4 실측, GTM 실행 및 외부 원본 대조, 공유 페이지 독립 가치 개선안. 실제 경험을 지어내지 말 것. 현재 소스 콘텐츠 변경 및 main 반영 없음.
+
+## R15-04 GA4 실측 (2026-12-11)
+- Windsor GA4 property Chris LEE.PAPA, hostname eq chrisleepapa.com, 2026-11-11~12-10, 30일. 개발/Faith 제외. 전체 집계 별도 조회: 활성 86, 세션 183, 참여 115, 참여율 62.84%, 조회 757, 참여시간 15017초.
+- 페이지별 조회: 홈 265, shop 129, hub 48, about 35, sistersquad2 33, journal 33, yul 23, music 22, sistersquad 19, miracleshot 12, wallpaper 5. journal-1~6 각각 14/11/3/2/4/5 = 39회(전체 5.15%). 활성 사용자 각각 2/1/1/1/2/1; 중복 합산 금지. shopping/share 행 미반환(0 확정 아님).
+- 과거 경로 movie 13, today 12, worship 9, journal-7 24, worship_eng 2, bible 9 조회 기록은 기간 내 과거 이용 기록일 수 있으며 현재 접근 가능 증거 아님. 날짜별 추가 대조 필요.
+- 홈+shop 394회(52.05%). 제작기 이용 확대 필요. 운영자 자체 방문 제외 여부 미확인. 사용자 관심 부족은 위험 가설이며 승인 기준/직접 원인 단정 금지.
+- GA4 실측 완료; 검색 성과, 외부 원본 대조, GTM 런타임 검증 미완료. main 변경 없음.

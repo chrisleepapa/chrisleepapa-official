@@ -238,3 +238,7 @@
 ## R15-03N GTM 관리자 화면 확인 (2026-12-11)
 - 사용자 캡처: GTM-NGDTQNVG, 작업공간 대기 변경 0, 태그 2개 Google tag - GA4 및 Metricool-Website Tracking, 모두 All Pages. Metricool 맞춤 HTML은 tracker.metricool.com/resources/be.js 로더 및 beTracker 초기화이며 표시된 코드에 AdSense 없음. GTM 변경 불필요. 실제 외부 스크립트 실행 및 네트워크는 미검증. 다음 AdSense 자동광고 관리자 화면 확인.
 - 정정: 이전 기록의 공개 gtm.js 접근 오류는 실제 호출 근거가 확인되지 않아 검증 증거로 사용하지 않음.
+
+## R15-04H 사용자 관리자 화면 증거 (2026-12-11)
+- AdSense 사이트 소유권 확인 완료, 주의 필요/복제 콘텐츠 정책 표시. 광고 사이트 기준 목록 비어 있음, 자동광고 상태 확인 불가. 설정 변경 없음.
+- Search Console chrisleepapa.com 알려진 모든 페이지, 최종 업데이트 2026-12-07: 색인 66, 제외 256. 사용자 선택 표준 없는 중복 203, noindex 25, 404 16, 리디렉션 7, Google 다른 표준 선택 1, 적절한 표준 대체 1, 크롤링 미색인 1, 발견 미색인 2. 리디렉션 및 Google 다른 표준 유효성 검사 실패 표시. 203개 URL 내보내기 우선 요청, 실제 URL 미확보로 원인 미확정. 12/11 개선 이전 집계이며 AdSense 복제 판정과 동일하다고 단정 금지.

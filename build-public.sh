@@ -16,5 +16,34 @@ for src in sorted(Path("images").glob("wallpaper0[1-9].png")):
     with Image.open(src) as im:
         im.thumbnail((960, 960), Image.Resampling.LANCZOS)
         im.save(Path("dist/images") / (src.stem + "-preview.webp"), "WEBP", quality=82)
+# Optimize only displayed HTML img references, never download links or sprite sheets.
+import re
+from urllib.parse import unquote, quote
+for html in Path("dist").glob("*.html"):
+    original = html.read_text(encoding="utf-8")
+    def replace_img(match):
+        tag = match.group(0)
+        attr = re.search(r'\bsrc="([^"]+)"', tag)
+        if not attr or "onerror=" in tag: return tag
+        url = attr.group(1)
+        rel = unquote(url.split("?")[0]).lstrip("/")
+        if not rel.startswith(("images/", "assets/")) or "spritesheet" in rel.lower() or re.search(r"wallpaper0[1-9]\.png$", rel): return tag
+        src = Path(rel)
+        if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 1000000: return tag
+        out = Path("dist") / src.with_name(src.stem + src.suffix.replace(".", "-") + "-display.webp")
+        try:
+            if not out.exists():
+                with Image.open(src) as im:
+                    if getattr(im, "is_animated", False): return tag
+                    limit = 1920 if "banner" in rel.lower() else (1000 if rel.startswith("assets/shop/") else 1200)
+                    im.thumbnail((limit, limit), Image.Resampling.LANCZOS)
+                    im.save(out, "WEBP", quality=85)
+            if out.stat().st_size >= src.stat().st_size: return tag
+            return tag[:attr.start(1)] + "/" + quote(str(out.relative_to("dist")), safe="/") + tag[attr.end(1):]
+        except Exception as exc:
+            print("Preview skipped:", rel, exc)
+            return tag
+    updated = re.sub(r'<img\b[^>]*>', replace_img, original, flags=re.I)
+    if updated != original: html.write_text(updated, encoding="utf-8")
 PY
 fi

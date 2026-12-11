@@ -173,3 +173,7 @@
 ## R15-06H 음악 운영 및 Shop 판본 정보
 - music 운영 HTTP 200, 신규 release-catalog 2건 확인. PR #195 main 137a2b7a56b35431bb9a676b94831874033d3318.
 - Shop develop 3f2b0b27784997a131b598867d98575c1a628e5e: 기존 판본 설명에 ISBN 3건 한영 추가, 기존 가격/구매 링크 유지. R15-03H 기록 기반. 소스 기록 3개 확인. 개발 HTTP 200, served records 0. 외부 재접속 및 화면 미검증.
+
+## R15-06I Shop 운영 병합
+- 개발 HTTP 200, 판본 기록 3개 및 canonical 확인. 동시 브랜치 변경 감지, 최신 tree 차이 shop.html 및 관리문서, shop 원문에서 신규 판본 3문단 제거 시 main과 일치 확인. PR #196 병합 성공 3680d3b50d9c9d519f86cc0f4218feb021deb436. PR 표시 changed_files 3으로 tree 비교와 차이 있음(merge base 기준 가능성), 병합 후 재대조 필요.
+- 운영 조회 {"status":200,"records":0,"sha":"abfc566ca6c2fb4942aa29f2b80884d4947a91ab","state":"READY"}. 실제 화면 및 외부 링크 클릭 미검증.

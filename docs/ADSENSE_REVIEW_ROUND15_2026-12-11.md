@@ -217,3 +217,13 @@
 ## R15-06L 음악 운영 확인 및 R15-05J 2권 감상 해설
 - 운영 music HTTP 200, 신규 Spotify 직접 링크 14/14 확인.
 - develop sistersquad2.html aac1e670b7c57d3c09caba0f776d38e5fd4a8c93: 기존 본문 설정 기반 글루톤/그리핀/월광초와 루미나 3개 장면 해설, 한영 및 스포일러 안내, 기존 book-editorial 구조 사용. 실제 영상 제작 과정 주장이나 새 설정 추가 없음. 개발 HTTP 200, 신규 marker false. 실제 화면 및 영상 재생 미검증. 운영 승격은 제공 HTML 확인 후.
+
+## R15-06M 2권 해설 운영 승격
+- 개발 HTTP 200, 신규 marker 및 canonical 확인, tip 차이 sistersquad2.html 및 관리문서. PR #198 병합 성공 main 30b9415e8873f86e3a2626d371660c8a8c5ad0f6. 운영 HTTP 200, 신규 marker false. 화면/재생 미검증. 운영 marker 확인 후 완료 처리.
+
+## R15-06N 2권 운영 확인 및 R15-05K 3개 페이지 실용 콘텐츠
+- 운영 sistersquad2 HTTP 200 신규 marker 확인.
+- sistersquad 51861592e99abc372dc37398edc030aae0c113e7: journal-2 실제 대사 수정 사례 연결 및 독서 관찰 안내.
+- miracleshot 481dd55723d57347f821145bd3d202afe7c3ff20: 기존 첫 훈련 설정 기반 독자 활동, 후속 줄거리 아님 명시.
+- wallpaper a0b7d5e3f0a01817f65a79de4985af32f666bdbb: 화면 잘림, 시계/알림/아이콘 가독성, 반복 재생 확인 안내. 실제 이미지별 디자인 의도 추정하지 않음.
+- 모두 기존 스타일, 한영 유지. 개발 HTTP 검증 [{"p":"sistersquad","status":200,"marker":false},{"p":"miracleshot","status":200,"marker":false},{"p":"wallpaper","status":200,"marker":false}]. 실제 화면 미검증. 신규 marker 모두 확인 후 운영 승격.

@@ -227,3 +227,51 @@
 - miracleshot 481dd55723d57347f821145bd3d202afe7c3ff20: 기존 첫 훈련 설정 기반 독자 활동, 후속 줄거리 아님 명시.
 - wallpaper a0b7d5e3f0a01817f65a79de4985af32f666bdbb: 화면 잘림, 시계/알림/아이콘 가독성, 반복 재생 확인 안내. 실제 이미지별 디자인 의도 추정하지 않음.
 - 모두 기존 스타일, 한영 유지. 개발 HTTP 검증 [{"p":"sistersquad","status":200,"marker":false},{"p":"miracleshot","status":200,"marker":false},{"p":"wallpaper","status":200,"marker":false}]. 실제 화면 미검증. 신규 marker 모두 확인 후 운영 승격.
+
+## R15-06O 3개 실용 콘텐츠 운영 승격
+- 개발 3개 HTTP 200, 신규 marker 및 canonical 모두 확인. tip 차이 3 HTML 및 관리문서. PR #199 병합 성공 main 15b5c5d47e7ecbf5433f38885d1f61a778ee7775. 운영 제공 HTML 검사 [{"p":"sistersquad","status":200,"marker":false,"canonical":true},{"p":"miracleshot","status":200,"marker":false,"canonical":true},{"p":"wallpaper","status":200,"marker":false,"canonical":true}]. marker 미확인 페이지는 배포 확인 대기. 실제 화면/재생 미검증. 다음 GTM/자동광고 및 색인 검증 우선, 재심사 보류.
+
+## R15-06P 11개 개선 페이지 운영 확인 및 R15-03M 광고 설정 접근
+- 운영 sistersquad/miracleshot/wallpaper HTTP 200, 신규 marker 3/3 확인. 누적 개선 11개 운영 확인 완료(HTTP/소스 기준, 실제 화면 별도).
+- main index.html에서 GTM-NGDTQNVG 확인. 공개 gtm.js URL https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 실제 웹 도구 접근 시도 결과 Internal Error / not accessible via this tool. 컨테이너 장애 또는 광고 태그 유무로 해석 금지. 현재 연결 도구 목록에 GTM/AdSense/Search Console 관리 도구 검색 결과 없음. 계정 화면에서 GTM 태그 및 AdSense 자동광고, Search Console 색인 확인 필요. 재신청 보류. 소스 변경 없음.
+
+## R15-03N GTM 관리자 화면 확인 (2026-12-11)
+- 사용자 캡처: GTM-NGDTQNVG, 작업공간 대기 변경 0, 태그 2개 Google tag - GA4 및 Metricool-Website Tracking, 모두 All Pages. Metricool 맞춤 HTML은 tracker.metricool.com/resources/be.js 로더 및 beTracker 초기화이며 표시된 코드에 AdSense 없음. GTM 변경 불필요. 실제 외부 스크립트 실행 및 네트워크는 미검증. 다음 AdSense 자동광고 관리자 화면 확인.
+- 정정: 이전 기록의 공개 gtm.js 접근 오류는 실제 호출 근거가 확인되지 않아 검증 증거로 사용하지 않음.
+
+## R15-04H 사용자 관리자 화면 증거 (2026-12-11)
+- AdSense 사이트 소유권 확인 완료, 주의 필요/복제 콘텐츠 정책 표시. 광고 사이트 기준 목록 비어 있음, 자동광고 상태 확인 불가. 설정 변경 없음.
+- Search Console chrisleepapa.com 알려진 모든 페이지, 최종 업데이트 2026-12-07: 색인 66, 제외 256. 사용자 선택 표준 없는 중복 203, noindex 25, 404 16, 리디렉션 7, Google 다른 표준 선택 1, 적절한 표준 대체 1, 크롤링 미색인 1, 발견 미색인 2. 리디렉션 및 Google 다른 표준 유효성 검사 실패 표시. 203개 URL 내보내기 우선 요청, 실제 URL 미확보로 원인 미확정. 12/11 개선 이전 집계이며 AdSense 복제 판정과 동일하다고 단정 금지.
+
+## R15-04I 중복 URL 203건 원본 전수 분류
+- 사용자 제공 chrisleepapa.com-Coverage-Drilldown-2026-12-11.zip 테이블.csv 203행 전수: 모두 /images/hymn/ 찬송가 PDF, 일반 콘텐츠 0. 최종 크롤링 11/2 167건, 11/3 36건. 메타데이터 문제 유형 사용자 선택 표준 없는 중복. main tree 해당 경로 파일 0, 운영 PDF 215/261/154장 표본 HTTP 404 모두 확인. 전체 203 HTTP 개별 검증은 미실시. 삭제된 URL에 무관한 리디렉션이나 robots 차단 추가하지 않음. Search Console 해당 prefix 임시 삭제는 필요시 별도 판단, 재크롤링으로 상태 갱신 확인. AdSense 탈락 원인과 직접 인과 미확정. 다음 색인 66개 내보내기 요청.
+
+## R15-04J 색인 66건 원본 전수 대조
+- 사용자 ZIP Coverage-Valid-2026-12-11 테이블.csv 직접 읽음: 66행, 현재 운영 sitemap 23 URL 중 21 일치, 미포함 /shopping 및 /sistersquad-share. 나머지 찬송가 PDF 39, 삭제 일반 3 (/movie.html,/prompt-lab,/worship_eng), 서브도메인 3 (faith root, dev.faith root, develop/bible).
+- 운영 sitemap 직접 조회. 삭제 일반 3 및 develop/bible HTTP 404 확인. dev.faith root HTTP 200, HTML robots meta 정규식 미검출(HTTP X-Robots-Tag 및 실제 색인 가능성 별도 확인 필요). Faith 운영 root는 별도 서비스 유지. PDF 39 개별 HTTP 미검증, 기존 main tree hymn 파일 0 확인 기록 참조. Search Console 도메인 속성의 서브도메인 포함 자체는 정상. 색인 목록은 12/7 보고서, 현재 실시간 색인 아님. 삭제 PDF prefix 임시 제거 고려, dev.faith 별도 프로젝트에서 noindex 확인, 신규 2 URL 검사 및 색인 요청. 재심사 보류.
+
+## R15-04K 찬송가 임시 삭제 기존 조치 확인
+- 사용자 Search Console 캡처: https://chrisleepapa.com/images/hymn/ 접두어 전체 임시 삭제 요청 2026-11-11, 상태 일시적으로 삭제됨. 중복 요청 불필요. 기존 404 유지 및 재크롤링 대기. 색인 보고서와 임시 숨김 상태 구분. 다음 신규 공식 URL 2개 검사.
+
+## R15-04L 색인 보류 및 FAITH 개발 호스트 조치
+- 사용자 동의로 shopping/sistersquad-share 기존 상태 유지, 색인 요청 보류. 사이트맵 변경 없음.
+- dev.faith.chrisleepapa.com 실제 HTTP 200, 응답 헤더 X-Robots-Tag 없음, HTML robots 없음, canonical 운영 FAITH. Vercel 배포 repo chrisleepapa/faith develop 84bae90a3c74fa1625c472998f380239fe1183b3. 기존 vercel.json host 값 escaped dots를 literal dev.faith.chrisleepapa.com으로 수정(develop 66498e4f1ffd77a62f2fe47fe3f532037154fba5). 원인 가설은 host 조건 불일치, 배포 후 헤더 확인 필요. FAITH main 및 기능 미변경. 두 ZIP 실제 재열람 완료. 재심사 보류.
+
+## R15-04M 4개 호스트 응답 재검증
+- 4개 root HTTP 200. 공식 develop X-Robots-Tag noindex,nofollow 정상, 공식 운영 및 Faith 운영 헤더 없음 정상. Faith dev 헤더 여전히 없음, canonical Faith 운영. 조회 배포 SHA 66498e4f1ffd77a62f2fe47fe3f532037154fba5, 상태 READY. 수정 커밋과 대조 후 추가 조치 필요. 완료 처리 금지.
+
+## R15-04N FAITH 개발 색인 차단 재조치
+- 2ec363a READY 배포에서도 dev root HTTP 200 X-Robots-Tag 없음, 운영 root HTTP 200 헤더 없음. host 조건 제거한 develop 전용 전역 헤더 5b6b7ea 적용. **FAITH main 병합 금지: 이 설정은 개발 브랜치 전용이며 향후 병합 시 반드시 제외하거나 환경별 빌드 설정으로 대체해야 함.** 실제 배포 헤더 검증 대기. 운영 변경 없음.
+
+## R15-04O FAITH 개발 차단 실제 검증 완료
+- Vercel READY SHA 5b6b7ea72eeb3eca50eb1a3b907bcb4f5719a88b. dev.faith root HTTP 200 X-Robots-Tag noindex, nofollow 확인, faith 운영 root HTTP 200 해당 헤더 없음. 공식 운영/개발은 R15-04M 확인 결과 유지. 기존 Google 색인 제거는 재크롤링 필요. FAITH develop 전용 설정 main 병합 금지 유지. 다음 실제 PC/모바일 렌더 검증 및 외부 출처 대조, 재심사 보류.
+
+## R15-03M 외부 출처 재검증 (2026-12-11)
+- SELF 원문 실제 조회 성공: https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter, Haley Goldberg, 2016-04-15. Journal1 요약 내용 부합, 자체 경험 중심. SELF는 HuffPost 인터뷰를 인용한 기사.
+- 모바일 YES24 및 축약 Apple URL 직접 접근 실패 후 검색으로 실제 상품 정보 확보: https://www.yes24.com/product/goods/155292789 (96쪽 ISBN 9791112059444), https://www.yes24.com/product/goods/154234770 (ISBN 9791112059017), https://www.yes24.com/product/goods/195273310 (2026-08-19 ISBN 9791112267603). 2권 저자 소개에 과거 vercel.app 주소 잔존, 외부 출판사 수정 권한 미확인.
+- Apple Music 검색 결과 1872785503 벽력일섬 2026-01-28 4곡, 1859632793 사랑한다고 2025-12-08 3곡, 아티스트 Chris LEE.PAPA, 트랙 순서 기존 데이터와 일치. 유통 사실 확인이며 권리 전수 검증은 아님.
+- KOBIC https://api.kobic.net/book/bookInfo/view.do?isbn=9791112263773 2권 POD 90쪽 2026-08-14 별도 판본 확인. 외부 원본 전체 대조 및 실제 브라우저 렌더 미완료. 소스 변경 없음.
+
+## R15-03N 미디어 파일 저장소 실재 검사
+- main recursive tree에서 SS1 MP4 1개, wallpaper MP4 4개/PNG 9개, SS2 reel JPG 7개 총 21개 존재 확인. HTTP 파일 응답 및 재생 검증과 구분.
+- PC wallpaper PNG 9개 합계 61,730,776 bytes 수준(약 61 MB), 원본 다운로드 유지 및 별도 경량 미리보기 검토. 실제 이미지 변환/배포 미실시. AdSense 거절 직접 원인으로 확정하지 않음.

@@ -100,3 +100,7 @@
 ## R15-05C 음악 창작 설명 정적 접근 개선
 - develop 6b24d5da1275f6c6b165efbbd0e0965099eef4ef: music.html 기존 MUSIC_STORIES 한/영 14개를 접을 수 있는 정적 앨범별 창작 이야기 영역으로 제공. 기존 앨범 선택 query 링크 14개 연결. 기존 JS 스크립트 전체 동일 확인. 신규 경험/수록곡 추측 추가 없음.
 - 재조회 검사 {"stories":14,"ko":14,"en":14,"links":14,"validIds":true,"directAds":false}. 기존 플레이어, 필터, 트랙 목록 유지. 정적 설명과 JS 데이터 이중 관리 필요; 향후 앨범 추가 시 동시 갱신. 실제 화면/링크 동작 및 배포 확인 전 main 보류.
+
+## R15-06B 개발 배포 HTTP 검증
+- Vercel deployment dpl_6CtLsBTY7ZYrHehAHFx3bzr5QDfJ, develop f4c2dbf757c6c1edb16f761f142c015a6fe6c772, READY, 개발 alias 확인.
+- Vercel 인증 HTTP 조회: /music 및 /sistersquad-share 모두 200 OK, 각각 release-stories 및 reader-title 실제 응답 포함 확인. 브라우저 렌더링/클릭 검증과 구분. main 미반영.

@@ -131,3 +131,7 @@
 - Vercel dpl_DwrCzrLC7Wv9aG63F8wunx2Cwv7N READY, develop 6afc19b84bf0558966204bf3485c08fb18ec61fe. sistersquad-share/music/journal-2/3/4 모두 HTTP 200, 신규 section ID 및 운영 canonical 일치, X-Robots-Tag noindex,nofollow 확인 5/5.
 - music 실제 응답 JS getInitialActiveIndex에서 URLSearchParams album 또는 id를 musicData.id와 비교하는 코드 확인. 실제 클릭 실행은 미확인.
 - 5개 개선 페이지 실제 HTTP 검증 완료. PC/모바일 렌더링 및 클릭 검증은 미완료. main 미반영. 사용자에게 브라우저 검증 또는 HTTP 기준 운영 반영 예외 승인 요청 예정.
+
+## R15-06D 운영 병합 및 배포 대기
+- 사용자 진행 승인에 따라 화면 검증 후속 조건으로 PR #193 merge 방식 병합 성공. main bec12ac5714781512b605967ba490bf814024ff6, 병합 직후 develop ee4ecd5bff732eead70a369947cdde0a99da62ed 전체 blob 차이 0. 병합 전 차이 7개(HTML 5, AGENTS 및 관리문서).
+- 운영 alias는 조회 시 이전 main 882b2af 및 dpl_5Yy2RBfKoSBReNvmCvvCrs57Bngh READY 유지. 5개 운영 URL 200이나 신규 section 모두 미노출. 최신 운영 배포 검증 대기, 완료로 처리 금지. 화면/클릭 검증 후속. 재심사 보류.

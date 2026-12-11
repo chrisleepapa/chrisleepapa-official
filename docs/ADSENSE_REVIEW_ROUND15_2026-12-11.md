@@ -230,3 +230,7 @@
 
 ## R15-06O 3개 실용 콘텐츠 운영 승격
 - 개발 3개 HTTP 200, 신규 marker 및 canonical 모두 확인. tip 차이 3 HTML 및 관리문서. PR #199 병합 성공 main 15b5c5d47e7ecbf5433f38885d1f61a778ee7775. 운영 제공 HTML 검사 [{"p":"sistersquad","status":200,"marker":false,"canonical":true},{"p":"miracleshot","status":200,"marker":false,"canonical":true},{"p":"wallpaper","status":200,"marker":false,"canonical":true}]. marker 미확인 페이지는 배포 확인 대기. 실제 화면/재생 미검증. 다음 GTM/자동광고 및 색인 검증 우선, 재심사 보류.
+
+## R15-06P 11개 개선 페이지 운영 확인 및 R15-03M 광고 설정 접근
+- 운영 sistersquad/miracleshot/wallpaper HTTP 200, 신규 marker 3/3 확인. 누적 개선 11개 운영 확인 완료(HTTP/소스 기준, 실제 화면 별도).
+- main index.html에서 GTM-NGDTQNVG 확인. 공개 gtm.js URL https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 실제 웹 도구 접근 시도 결과 Internal Error / not accessible via this tool. 컨테이너 장애 또는 광고 태그 유무로 해석 금지. 현재 연결 도구 목록에 GTM/AdSense/Search Console 관리 도구 검색 결과 없음. 계정 화면에서 GTM 태그 및 AdSense 자동광고, Search Console 색인 확인 필요. 재신청 보류. 소스 변경 없음.

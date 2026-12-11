@@ -1,0 +1,133 @@
+# 애드센스 15차 개선 및 인수인계 (2026-12-11)
+
+## 기준선 및 사용자 지시
+- 2026-12-11 12:47 KST 심사 결과: 주의 필요. 복제된 콘텐츠가 있는 화면에 Google 게재 광고, 가치가 별로 없는 콘텐츠. ads.txt 승인됨(사용자 화면 확인).
+- main 기준 882b2af7c7d50fd0d5bdec4459520d1064b7a472; backup/main-20261211 동일 SHA 확인. develop 시작 19ef261b2eae3d9732e90e56f5e034cdaf0c9650. 양쪽 272개 파일 blob SHA 일치, 커밋 이력만 20/20 분기.
+- develop에서만 수정 → 정적 검사 및 개발 배포/실제 화면 검증 → 문서 기록 → main 병합 → 운영 배포 및 재검증. 강제 푸시 금지, 기존 이력 보존. 검증 불가 시 운영 반영 보류.
+- 추가 비용 발생 작업 금지. 기존 작품, 상품, 디자인, 기능 임의 삭제 금지. Faith 별도 서비스 제외.
+- 이전 문서: docs/ADSENSE_REVIEW_REMEDIATION_2026-11.md (역사 기록이며 최신 상태와 혼동 금지).
+
+## 정책 및 검증 기준
+- https://support.google.com/publisherpolicies/answer/11190248
+- https://support.google.com/adsense/answer/10015918
+- 자체 창작물의 외부 호스팅은 그 자체로 복제 위반 증거가 아니다. 실제 원본/권리/독자 가치/광고 위치를 분리 평가한다.
+- 검색 색인 및 기술 QA는 보조 지표. 승인 확률이나 임의 점수 금지. 최소 트래픽 기준 단정 금지.
+- 각 페이지별 URL, 본문 근거, 외부 콘텐츠 출처, 고유 가치, 광고 경로, 확인된 문제/추정, 수정 전후, 커밋, 개발/운영 검증 결과를 기록한다.
+
+## 진행 현황
+- R15-01 기준선 및 백업 확인: 완료.
+- R15-02 운영/개발 이력 통합: 대기. 소스 동일 확인됨; 강제 동기화 대신 이력 보존 병합 검토.
+- R15-03 23개 사이트맵 페이지 및 방명록, 공통 코드 콘텐츠/광고 감사: 부분 완료 (정적 검사 완료, 외부 원본 및 런타임 미완료).
+- R15-04 GA4 및 검색 성과 실측: 부분 완료 (GA4 완료, Search Console 미확인).
+- R15-05 확정 문제 수정 및 개발 검증: 진행 중 (공유 페이지 개선, 브라우저 검증 대기).
+- R15-06 main 반영 및 운영 검증: 대기.
+- R15-07 재심사 판단: 보류.
+
+## 이전 작업에서 확인된 사항 (이번 차수 재검증 대상)
+- 홈, 미라클 샷, 자매 스쿼드 1 광고 로더 제거가 기준선에 포함됨. 제작기 1~5 광고 로더 유지 기록.
+- 자동 광고 관리자 목록은 비어 있음. 설정 활성 여부 및 GTM 실제 광고 실행 미확인.
+- 기존 Vercel 주소 임시 검색 삭제 및 이전 신청 확인 기록. /movie 404 확인 기록. 최신 상태와 혼동하지 않음.
+- 모바일 실제 렌더링, 동적 링크, 외부 중복 전수 확인 미완료.
+
+## 작업 로그
+| 날짜 | 작업 | 결과 | 검증/제한 |
+|---|---|---|---|
+| 2026-12-11 | 15차 착수 및 인수인계 문서 작성 | develop 전용 | main 변경 없음; 실제 페이지 재감사 전 |
+
+## R15-03 정적 콘텐츠 감사 1차 (2026-12-11)
+- 최신 sitemap 직접 확인: 23개 (홈 1, 음악/배경 2, 시리즈 5, 공유 1, 미라클 1, 제작기 목록+6편 7, shop/about/contact/privacy/terms 5, shopping 1). 방명록 별도.
+- 위 23개 HTML 및 방명록, 공통 header/footer/main.js 조회. 본문 발췌 정성 검사이며 전체 외부 원본 대조 및 브라우저 렌더링은 아님.
+- 높은 개선 우선순위: sistersquad-share (짧은 영문 소개, Amazon/OST 검색 링크, 공유 기능); shopping (4개 제휴 상품, 일반적 구매 팁, 직접 사용 후기 아님을 명시). 둘 다 직접 광고 로더 없음. 실제 위반 확정 아님.
+- 중간: shop 판매처 중심, music 외부 플랫폼/동적 앨범, index 홍보/탐색, sistersquad2 영상 비중, yul/jung 유사한 설명 구조이나 서로 다른 캐릭터 해설, wallpaper 자체 무료 다운로드/가이드 제공.
+- 유지 후보: sistersquad 독자 질문 및 읽기 가이드, hub 세계관, miracleshot 줄거리/인물/주제, journal 목록 및 1~6편. journal-2 실제 대사 수정 사례, journal-3 POD 과정, journal-4 캐릭터 일관성, journal-5 시간 분배, journal-6 96쪽 PDF/47·48쪽 비교. journal-1 가족 창작 동기. 구체적인 원본 증거를 추가 확보할 것.
+- contact/privacy/terms/guestbook 보조 기능으로 분류. 개인정보 방침의 과거 Faith 데이터 관련 고지는 실제 보유 여부 확인 전 변경 금지.
+- 직접 광고 로더: journal-1~5만 확인, journal-6 및 기타 확인 페이지와 공통 코드 없음. GTM-NGDTQNVG 실제 태그 실행 미확인. 광고 로더 제거만으로 사이트 품질 해결로 판단 금지.
+- 다음: GA4 실측, GTM 실행 및 외부 원본 대조, 공유 페이지 독립 가치 개선안. 실제 경험을 지어내지 말 것. 현재 소스 콘텐츠 변경 및 main 반영 없음.
+
+## R15-04 GA4 실측 (2026-12-11)
+- Windsor GA4 property Chris LEE.PAPA, hostname eq chrisleepapa.com, 2026-11-11~12-10, 30일. 개발/Faith 제외. 전체 집계 별도 조회: 활성 86, 세션 183, 참여 115, 참여율 62.84%, 조회 757, 참여시간 15017초.
+- 페이지별 조회: 홈 265, shop 129, hub 48, about 35, sistersquad2 33, journal 33, yul 23, music 22, sistersquad 19, miracleshot 12, wallpaper 5. journal-1~6 각각 14/11/3/2/4/5 = 39회(전체 5.15%). 활성 사용자 각각 2/1/1/1/2/1; 중복 합산 금지. shopping/share 행 미반환(0 확정 아님).
+- 과거 경로 movie 13, today 12, worship 9, journal-7 24, worship_eng 2, bible 9 조회 기록은 기간 내 과거 이용 기록일 수 있으며 현재 접근 가능 증거 아님. 날짜별 추가 대조 필요.
+- 홈+shop 394회(52.05%). 제작기 이용 확대 필요. 운영자 자체 방문 제외 여부 미확인. 사용자 관심 부족은 위험 가설이며 승인 기준/직접 원인 단정 금지.
+- GA4 실측 완료; 검색 성과, 외부 원본 대조, GTM 런타임 검증 미완료. main 변경 없음.
+
+## R15-03B 외부 연결 및 원본 접근 검사 (2026-12-11)
+- sistersquad-share: Amazon B0HHNPCRTP 직접 링크, YouTube/Spotify 영문 OST 1·2 검색 링크 총 4개. 검색 링크는 특정 음원 원본 검증 근거가 아님.
+- shopping: 네이버/쿠팡 제휴 링크 각 4개 및 https://ads-partners.coupang.com/g.js 확인. Google 광고와 별개인 외부 광고 스크립트. 실제 렌더링 및 권리 미확인.
+- music: Spotify 앨범/이미지/임베드 및 YouTube 재생목록 링크 확인. 정식 유통 자체 진술은 있으나 외부 원본 독립 검증 필요.
+- 공개 웹 직접 접근 시도 5건 모두 접근 불가: https://www.amazon.com/dp/B0HHNPCRTP ; https://ko-fi.com/s/5567019059 ; https://ko-fi.com/s/0c486fd483 ; https://blog.naver.com/chrislee_papa ; https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv . 링크 고장 또는 복제 위반으로 단정 금지. 원본 대조 완료 0/5.
+- 다음 작업: 접근 가능한 대체 공개 원본 확인, 공유 페이지 자체 읽기 가치 보강, 쿠팡 동적 광고 실제 화면 확인. Work 전체 위임하지 않고 필요한 접근 제한만 별도 요청. 이번 배치 문서만 수정, main 변경 없음.
+
+## R15-05A 영문 공유 페이지 개선
+- 2026-12-11 develop commit fd23525efc09aae91af502d7f795ee56c8706be1, sistersquad-share.html만 변경. 기존 sistersquad.html의 실제 줄거리·인물 설정을 근거로 영문 스포일러 없는 읽기 가이드, 인물별 관찰 포인트, 가족 독서 활동, 내부 관련 링크 4개 추가. 실제 독자 후기나 새 줄거리 창작 없음.
+- Amazon/공유/OST/기존 이미지/공통 코드/캐노니컬 유지. 기존 OST 검색 링크는 원본 미확인으로 유지. 메타 설명 변경.
+- 커밋 후 파일 재조회 검사: {"reader":true,"amazon":true,"share":true,"ost":true,"canonical":true,"directAds":false}. 실제 PC/모바일, 링크 클릭, Vercel 배포 상태 미확인. main 미반영. 정책 위반 해소 확정 아님.
+
+## R15-03C 광고 로더 보유 제작기 1~5 본문 집중 감사 (2026-12-11)
+- develop HTML main 본문 재조회 5/5. 모두 동일 AdSense 로더 1개, 명시적 광고 슬롯은 검색에서 발견되지 않음. 자동 광고/GTM 실행 미확인.
+- journal-1: 가족 창작 동기와 시행착오, SELF 2016년 Soosh 인터뷰 요약 및 출처 링크 1개. 외부 이미지 없음. 해당 원문 대조 미완료; 인용 주변에 개인 해석 존재.
+- journal-2: 최초 프롬프트, 실제 수정 요청으로 소개된 대사 전후, 사람/AI 역할 표. 외부 본문 링크 및 이미지 없음. 원본 대화 증빙 미확보.
+- journal-3: POD 제작 절차와 규격 체크 표, journal-6 실제 KDP 사례 연결. 외부 본문 링크/이미지 없음. 일반 설명 비중이 높아 실제 제출 자료 보강 후보.
+- journal-4: /assets/journal/yul-portrait.webp 및 jung-portrait.webp 2개, 외형 비교와 일관성 분석. 외부 본문 링크 없음. 이미지 alt 빈 값은 인접 설명과 함께 접근성 검토 후보. 원본 제작 이력 미확보.
+- journal-5: 10분/20~40분/1시간 작업 분류표 및 가족과 창작 일상 에세이. 외부 본문 링크/이미지 없음. 실제 작업 기록 보강 후보.
+- 5편 모두 자체 경험을 서술하는 본문이 존재하며 정적 소스만으로 복제 위반 확정 불가. 실제 경험의 진위 및 외부 게시물 중복은 별도 검증. 본문 길이만으로 가치 판단하지 않음.
+- 우선순위 수정: shopping 직접 Google 광고 없음, 쿠팡 광고는 별개. 쇼핑 소스 유지, GTM/자동 광고 확인만 남김. 광고 보유 제작기 우선. 이번 작업은 감사 문서만 수정; main 변경 없음.
+
+## R15-06A 개별 검증 완료 즉시 운영 반영 원칙 (2026-12-11 13:57 KST)
+- 사용자 지시: 전체 개선 종료를 기다리지 않고 개별 검증 완료 항목을 main에 순차 병합 및 운영 검증. 기존 develop 우선 및 검증 불가 시 보류 원칙 유지.
+- Vercel 개발 도메인 조회: 프로젝트 chrisleepapa-official, develop SHA be2c63ea9acc8282342eccfd13edc43f3d91e78b, deployment dpl_EBHk6nb8MbXD21rCZ2bntywYSMCA, READY, develop.chrisleepapa.com alias 확인. 공유 페이지 개선 포함.
+- 공개 개발 URL /sistersquad-share 직접 웹 조회 접근 불가. READY는 화면/공유 동작 검증 대체 불가. main 병합 보류. 광고 런타임 및 자동 광고 확인도 미완료.
+
+## R15-03D 광고 경로 소스 집중 검사 (2026-12-11)
+- js/main.js, components/header.html, components/footer.html, vercel.json 재조회: GTM/AdSense/DoubleClick/쿠팡 광고 관련 문자열 없음.
+- index.html 9~11, 280행: GTM-NGDTQNVG 스크립트 및 noscript iframe, 직접 AdSense 로더 없음. journal-1.html 5, 13, 128행: 동일 GTM과 직접 AdSense 로더 공존.
+- shopping.html 124~126행: 쿠팡 g.js 및 PartnersCoupang.G 캐러셀 확인. 직접 Google 광고 코드 없음. 변경하지 않음.
+- GTM 컨테이너 내부 게시 태그와 실제 네트워크 실행은 저장소 소스만으로 확인 불가. AdSense 자동 광고 설정도 관리자 확인 필요. GTM/GA4 삭제 또는 광고 차단 임의 변경 금지.
+- 다음 검증: GTM 게시 버전 태그 목록, AdSense 자동 광고 설정, 개발 공유 페이지 실제 화면. 이번 배치 문서만 변경, main 미반영.
+
+## R15-04B 과거 URL 배포 설정 감사
+- vercel.json: /journal-7 → /journal-6, /world-lore → /sistersquad-hub 영구 리디렉션. 기존 chrisleepapa-official.vercel.app → 공식 도메인 영구 리디렉션. 개발 및 Vercel 호스트 X-Robots-Tag noindex 설정 확인.
+- build-public.sh는 루트 HTML 및 지정 정적 파일만 dist로 복사. sw.js는 네트워크 우선이며 캐시 저장 로직 없음. 네트워크 실패 시 텍스트 응답 반환. miracleshot 전용 스크립트 보완 외 URL 복원 로직 없음.
+- 루트 HTML 목록 검사: about.html, contact.html, guestbook.html, index.html, journal-1.html, journal-2.html, journal-3.html, journal-4.html, journal-5.html, journal-6.html, journal.html, jung.html, miracleshot.html, music.html, naver8c846221d6596a175ea38d4f8e3ec89a.html, privacy.html, shop.html, shopping.html, sistersquad-hub.html, sistersquad-share.html, sistersquad.html, sistersquad2.html, terms.html, wallpaper.html, yul.html.
+- GA4 과거 경로 기록은 현재 접근 가능성의 증거가 아님. 실제 HTTP 상태 및 Search Console 색인은 미확인. 소스 변경 필요 근거 없음. 문서만 수정, main 미반영.
+
+## R15-03E 음악 아카이브 상세 데이터 감사
+- music.html 인라인 musicData 및 MUSIC_STORIES 직접 재조회: 14개 발매작, 14개 Spotify ID 및 YouTube 재생목록, 14개 한/영 창작 설명. 4개 트랙 목록 공란(Winter town, Winter groove, JPOP ver.1, Zumba ver.1), Run it back 4곡 중 1곡만 기록. 누락곡은 추측 추가 금지.
+- 앨범별 설명은 JS 선택 시 표시, 기본 앨범 설명만 정적 본문에 존재. Spotify CDN 커버 및 공식 임베드 API 사용. 직접 AdSense 로더 없음. Suno 유료/DistroKid 유통은 사이트 자체 진술이며 독립 권리 검증 아님.
+- 영역전개/벽력일섬은 각각 주술회전/귀멸의 칼날 영감 명시. 실제 커버·음원·가사 권리 확인 필요; 영감 자체를 침해로 단정 금지. JPOP ver.1의 리믹스 표현 역시 원곡 권리 확인 후보.
+- 개선 후보: 기존 검증된 설명을 정적 접근 가능한 앨범별 감상 안내로 제공하되 중복 UI 및 기능 회귀 방지. 외부 발매 원본/권리 및 실제 브라우저 확인 미완료. 이번 배치 문서만 수정, main 미반영.
+
+## R15-05C 음악 창작 설명 정적 접근 개선
+- develop 6b24d5da1275f6c6b165efbbd0e0965099eef4ef: music.html 기존 MUSIC_STORIES 한/영 14개를 접을 수 있는 정적 앨범별 창작 이야기 영역으로 제공. 기존 앨범 선택 query 링크 14개 연결. 기존 JS 스크립트 전체 동일 확인. 신규 경험/수록곡 추측 추가 없음.
+- 재조회 검사 {"stories":14,"ko":14,"en":14,"links":14,"validIds":true,"directAds":false}. 기존 플레이어, 필터, 트랙 목록 유지. 정적 설명과 JS 데이터 이중 관리 필요; 향후 앨범 추가 시 동시 갱신. 실제 화면/링크 동작 및 배포 확인 전 main 보류.
+
+## R15-06B 개발 배포 HTTP 검증
+- Vercel deployment dpl_6CtLsBTY7ZYrHehAHFx3bzr5QDfJ, develop f4c2dbf757c6c1edb16f761f142c015a6fe6c772, READY, 개발 alias 확인.
+- Vercel 인증 HTTP 조회: /music 및 /sistersquad-share 모두 200 OK, 각각 release-stories 및 reader-title 실제 응답 포함 확인. 브라우저 렌더링/클릭 검증과 구분. main 미반영.
+
+## R15-04C 운영 과거 URL 실제 HTTP 검사
+- Vercel HTTP 조회: /movie, /ost, /today, /worship, /worship_eng, /bible 모두 404. /journal-7 및 /world-lore는 동일 출처 리디렉션 추적 후 200 응답, 각각 KDP 제작기 및 SISTER SQUAD 제목 확인. 중간 HTTP 상태는 도구가 노출하지 않아 301/308 실측으로 기록하지 않음.
+- 운영 과거 삭제 URL 6개 실제 404 확인. 검색 색인 상태는 별도 미확인. 이번 배치 문서만 변경, main 미반영.
+
+## R15-04D 운영 사이트맵 전수 HTTP 및 canonical 검사
+- 실제 운영 sitemap.xml, robots.txt, ads.txt 모두 200. 사이트맵 공식 도메인 23개, 삭제/개발 URL 없음. robots 전체 허용 및 공식 sitemap 지정. ads.txt Google pub-3207219520058740 DIRECT 확인.
+- 사이트맵 23개 전수 HTTP 조회: 23/23 200, 23/23 canonical 요청 URL 일치. 20개 명시 index/follow, yul/jung/shopping 3개 robots meta 없음(기본 색인 허용, 오류 아님). 실제 Google 색인 및 HTTP robots 헤더는 이번 검사 범위 아님.
+- 실제 운영 HTML 직접 AdSense 로더 journal-1~5 5개만 확인, 나머지 18개 없음. GTM/자동 광고 실행 미확인. 이번 배치 문서만 변경, main 미반영.
+
+## R15-05D 제작기 3 독자용 출판 점검표
+- develop dd914ff50ffd2485b67b36a1856b2b8ceffb0ea1: journal-3.html에 제작기 6의 기존 96쪽/47·48쪽 비교 기록 기반 한영 독자용 빈칸 점검표 5항목 추가. 실제 제출 결과로 오인하지 않도록 명시. 기존 본문 번역 영역 밖에 추가, 기존 광고 및 링크 유지. 새로운 경험/심사 결과 주장 없음.
+- 재조회 검사 {"rows":5,"caseLink":true,"originalBody":true,"canonical":true,"ads":true}. 원본 PDF 독립 재검증 및 화면/배포 검증 미완료. main 미반영.
+
+## R15-05E 제작기 2 수정 요청 분석
+- develop a0cb575e9504694de3f0064e3046bbe033bf065d: 기존 본문 두 수정 요청을 행동/말투/장기 변화 3개 기준으로 분석하고 독자 연습 추가. 한영 기존 evidence 클래스 활용. 새 제작 기록이 아닌 제안임을 명시. 기존 원문 및 광고 유지.
+- 재조회 {"rows":3,"ko":true,"en":true,"original":true,"ads":true}. 원본 AI 대화 독립 확인 및 실제 브라우저 검증 미완료. main 미반영.
+
+## R15-05F 제작기 4 캐릭터 비교 기준
+- develop e22c752361bb4a4d3f5288a41455480210febda0: 기존 공개 삽화 캡션 및 본문 기준 기반 한영 비교표 4항목과 독자 연습 추가. 동일 시기 기준이며 후속 작품의 의도된 디자인 변화 허용 명시. 기존 삽화/광고 유지. 이미지 픽셀 자체 및 원본 생성 이력은 독립 확인하지 않음.
+- 재조회 {"rows":4,"portraits":true,"links":true,"ads":true}. 개발 배포 및 브라우저 검증 미완료, main 미반영.
+
+## R15-05G 제작기 5 유지 판단 및 R15-06C 통합 개발 HTTP 검증
+- journal-5 main 본문 재조회: 10분/20~40분/1시간 이상 작업 분류, 다섯 가지 원칙, 가족 우선 및 AI 검토 경험 이미 존재. 반복적 분량 확대 방지 위해 변경하지 않음. 실제 시간 기록 증빙 미확보.
+- Vercel dpl_DwrCzrLC7Wv9aG63F8wunx2Cwv7N READY, develop 6afc19b84bf0558966204bf3485c08fb18ec61fe. sistersquad-share/music/journal-2/3/4 모두 HTTP 200, 신규 section ID 및 운영 canonical 일치, X-Robots-Tag noindex,nofollow 확인 5/5.
+- music 실제 응답 JS getInitialActiveIndex에서 URLSearchParams album 또는 id를 musicData.id와 비교하는 코드 확인. 실제 클릭 실행은 미확인.
+- 5개 개선 페이지 실제 HTTP 검증 완료. PC/모바일 렌더링 및 클릭 검증은 미완료. main 미반영. 사용자에게 브라우저 검증 또는 HTTP 기준 운영 반영 예외 승인 요청 예정.

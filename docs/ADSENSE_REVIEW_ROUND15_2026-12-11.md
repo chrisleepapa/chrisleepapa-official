@@ -90,3 +90,9 @@
 - build-public.sh는 루트 HTML 및 지정 정적 파일만 dist로 복사. sw.js는 네트워크 우선이며 캐시 저장 로직 없음. 네트워크 실패 시 텍스트 응답 반환. miracleshot 전용 스크립트 보완 외 URL 복원 로직 없음.
 - 루트 HTML 목록 검사: about.html, contact.html, guestbook.html, index.html, journal-1.html, journal-2.html, journal-3.html, journal-4.html, journal-5.html, journal-6.html, journal.html, jung.html, miracleshot.html, music.html, naver8c846221d6596a175ea38d4f8e3ec89a.html, privacy.html, shop.html, shopping.html, sistersquad-hub.html, sistersquad-share.html, sistersquad.html, sistersquad2.html, terms.html, wallpaper.html, yul.html.
 - GA4 과거 경로 기록은 현재 접근 가능성의 증거가 아님. 실제 HTTP 상태 및 Search Console 색인은 미확인. 소스 변경 필요 근거 없음. 문서만 수정, main 미반영.
+
+## R15-03E 음악 아카이브 상세 데이터 감사
+- music.html 인라인 musicData 및 MUSIC_STORIES 직접 재조회: 14개 발매작, 14개 Spotify ID 및 YouTube 재생목록, 14개 한/영 창작 설명. 4개 트랙 목록 공란(Winter town, Winter groove, JPOP ver.1, Zumba ver.1), Run it back 4곡 중 1곡만 기록. 누락곡은 추측 추가 금지.
+- 앨범별 설명은 JS 선택 시 표시, 기본 앨범 설명만 정적 본문에 존재. Spotify CDN 커버 및 공식 임베드 API 사용. 직접 AdSense 로더 없음. Suno 유료/DistroKid 유통은 사이트 자체 진술이며 독립 권리 검증 아님.
+- 영역전개/벽력일섬은 각각 주술회전/귀멸의 칼날 영감 명시. 실제 커버·음원·가사 권리 확인 필요; 영감 자체를 침해로 단정 금지. JPOP ver.1의 리믹스 표현 역시 원곡 권리 확인 후보.
+- 개선 후보: 기존 검증된 설명을 정적 접근 가능한 앨범별 감상 안내로 제공하되 중복 UI 및 기능 회귀 방지. 외부 발매 원본/권리 및 실제 브라우저 확인 미완료. 이번 배치 문서만 수정, main 미반영.

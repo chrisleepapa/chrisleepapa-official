@@ -72,3 +72,8 @@
 - journal-5: 10분/20~40분/1시간 작업 분류표 및 가족과 창작 일상 에세이. 외부 본문 링크/이미지 없음. 실제 작업 기록 보강 후보.
 - 5편 모두 자체 경험을 서술하는 본문이 존재하며 정적 소스만으로 복제 위반 확정 불가. 실제 경험의 진위 및 외부 게시물 중복은 별도 검증. 본문 길이만으로 가치 판단하지 않음.
 - 우선순위 수정: shopping 직접 Google 광고 없음, 쿠팡 광고는 별개. 쇼핑 소스 유지, GTM/자동 광고 확인만 남김. 광고 보유 제작기 우선. 이번 작업은 감사 문서만 수정; main 변경 없음.
+
+## R15-06A 개별 검증 완료 즉시 운영 반영 원칙 (2026-12-11 13:57 KST)
+- 사용자 지시: 전체 개선 종료를 기다리지 않고 개별 검증 완료 항목을 main에 순차 병합 및 운영 검증. 기존 develop 우선 및 검증 불가 시 보류 원칙 유지.
+- Vercel 개발 도메인 조회: 프로젝트 chrisleepapa-official, develop SHA be2c63ea9acc8282342eccfd13edc43f3d91e78b, deployment dpl_EBHk6nb8MbXD21rCZ2bntywYSMCA, READY, develop.chrisleepapa.com alias 확인. 공유 페이지 개선 포함.
+- 공개 개발 URL /sistersquad-share 직접 웹 조회 접근 불가. READY는 화면/공유 동작 검증 대체 불가. main 병합 보류. 광고 런타임 및 자동 광고 확인도 미완료.

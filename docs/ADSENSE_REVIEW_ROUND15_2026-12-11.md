@@ -125,3 +125,9 @@
 ## R15-05F 제작기 4 캐릭터 비교 기준
 - develop e22c752361bb4a4d3f5288a41455480210febda0: 기존 공개 삽화 캡션 및 본문 기준 기반 한영 비교표 4항목과 독자 연습 추가. 동일 시기 기준이며 후속 작품의 의도된 디자인 변화 허용 명시. 기존 삽화/광고 유지. 이미지 픽셀 자체 및 원본 생성 이력은 독립 확인하지 않음.
 - 재조회 {"rows":4,"portraits":true,"links":true,"ads":true}. 개발 배포 및 브라우저 검증 미완료, main 미반영.
+
+## R15-05G 제작기 5 유지 판단 및 R15-06C 통합 개발 HTTP 검증
+- journal-5 main 본문 재조회: 10분/20~40분/1시간 이상 작업 분류, 다섯 가지 원칙, 가족 우선 및 AI 검토 경험 이미 존재. 반복적 분량 확대 방지 위해 변경하지 않음. 실제 시간 기록 증빙 미확보.
+- Vercel dpl_DwrCzrLC7Wv9aG63F8wunx2Cwv7N READY, develop 6afc19b84bf0558966204bf3485c08fb18ec61fe. sistersquad-share/music/journal-2/3/4 모두 HTTP 200, 신규 section ID 및 운영 canonical 일치, X-Robots-Tag noindex,nofollow 확인 5/5.
+- music 실제 응답 JS getInitialActiveIndex에서 URLSearchParams album 또는 id를 musicData.id와 비교하는 코드 확인. 실제 클릭 실행은 미확인.
+- 5개 개선 페이지 실제 HTTP 검증 완료. PC/모바일 렌더링 및 클릭 검증은 미완료. main 미반영. 사용자에게 브라우저 검증 또는 HTTP 기준 운영 반영 예외 승인 요청 예정.

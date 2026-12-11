@@ -203,3 +203,7 @@
 - YES24 https://www.yes24.com/product/goods/155292789 실제 웹 원문 확인: Chris Lee, BOOKK, 2025-09-16, 96쪽, ISBN 9791112059444. 책소개/목차/저자 소개와 develop sistersquad main 비교. 공통 줄거리/주제 외 공식 사이트 독서 가이드, 가족 질문, 캐릭터 해설, 제작기 연결 확인. 단순 복제 근거 없음(정성 비교, 전체 외부 웹 전수 아님).
 - SELF https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter 실제 원문 확인: Haley Goldberg, 2016-04-15, HuffPost 인터뷰 소개. journal-1 main의 한 문장 요약 및 개인적 해설, 출처 링크 확인. 외부 삽화 본문 게시 없음(정적 소스 기준). 유지.
 - YES24 2권 PDF 195273310 모바일/PC 모두 도구 접근 실패. 링크 장애 또는 내용 불일치로 확정하지 않음. sistersquad2 자체 제작 해설과 독후 질문 확인, 외부 원문 대조 보류. 이번 소스 변경 없음. 재심사 보류.
+
+## R15-03L 미디어 페이지 독립 콘텐츠 검사
+- develop main 정적 HTML에서 script/style 제거 후 공백 토큰 수 및 미디어 태그 확인: music 971/iframe0/video0/앨범 해설14, sistersquad 468/0/1, sistersquad2 820/1/0, miracleshot 903/1/0, wallpaper 1291/0/4. 5개 모두 직접 Google 광고 로더 없음. 토큰 수는 양언어 및 UI 포함, 정책 기준 아님.
+- music 앨범 해설, 1권 독서 가이드, 2권 제작 의도 및 독후 질문, miracleshot 인물 및 주제 분석, wallpaper 개인 이용 조건과 기기별 설정 안내는 외부 플레이어와 별개 정적 HTML에 존재. 실제 JS 비활성 렌더링 및 재생, 외부 발매 소개 전문 대조/권리 확인 미수행. 단순 임베드만 있는 페이지로 볼 근거 없음. 소스 유지, 문서만 변경.

@@ -181,3 +181,8 @@
 ## R15-06J Shop 운영 검증 및 GTM 재확인
 - main 3680d3b50d9c9d519f86cc0f4218feb021deb436 READY, 운영 /shop HTTP 200, 신규 판본 3개, canonical 일치. main/develop 전체 blob 비교 차이는 관리문서 1개뿐. 운영 개선 7페이지.
 - 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 재조회 실제 도구 접근 오류. 게시 태그/런타임 미확인. 직접 광고 코드 검사 결과와 구분. 관리자 태그 목록 및 게시 버전 또는 브라우저 네트워크 증거 필요. 재심사 보류. 이번 소스 변경 없음.
+
+## R15-03J 직접 광고 로더 페이지 재평가
+- develop journal-1~5 재조회: 각 직접 로더 1개. 본문 외부 링크 journal-1 SELF 1개, 나머지 0개. journal-1 가족 창작 동기와 참여 경험, journal-2 실제 수정 요청 및 독자 연습, journal-3 POD 절차와 PDF 점검표, journal-4 공개 삽화 비교 및 검수 기준, journal-5 시간 분배와 개인 경험 확인.
+- 소스 기준 외부 자료만 나열한 페이지는 확인되지 않음. journal-1 외부 기사 인용 범위 및 원본 독립 대조, journal-2 원본 대화, journal-3 원본 PDF, journal-4 생성 이력, journal-5 경험 증빙은 별도 확인 필요. 정책 적합 확정 아님. 광고 실제 위치/자동광고/GTM 미확인.
+- 현재 본문 추가 및 광고 로더 변경 근거 부족으로 5개 유지. 다음 우선순위는 런타임 광고 및 원본 증빙. 이번 작업 문서만 변경. 재심사 보류.

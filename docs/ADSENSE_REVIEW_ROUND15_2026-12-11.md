@@ -154,3 +154,7 @@
 ## R15-03H 외부 출판 등록 근거 (2026-12-11)
 - YES24 공개 상품 5건 확인: https://www.yes24.com/product/goods/154234770 (1권 PDF, Chris Lee, 2025-09-16, ISBN 9791112059017, 5000원), https://www.yes24.com/product/goods/155292789 (1권 POD, Chris Lee, 96쪽, ISBN 9791112059444), https://m.yes24.com/goods/detail/195273310 (2권 PDF, 2026-08-19, ISBN 9791112267603), https://www.yes24.com/product/goods/195412514 (2권 POD 줄거리 확인), https://www.yes24.com/product/goods/194490242 (Miracle Shot PDF 소개 및 저자 소개 확인). 기존 shop 링크 상품번호와 일치.
 - 2권 및 Miracle Shot 저자 소개에 이전 chrisleepapa-official.vercel.app 주소 남아 있음. 출판사/판매처 관리 권한 필요, 공식 도메인 변경 권고. 등록 근거는 작품과 홈페이지의 연관성을 뒷받침하나 전체 저작권 또는 비복제 증명은 아님. Amazon robots 차단, 영풍문고 이번 배치 미조회. 사이트 소스/main 변경 없음.
+
+## R15-03I Apple Music 공개 발매 근거
+- 2026-12-11 공개 Apple Music 자료 8건 확인. 아티스트 Chris LEE.PAPA 및 ℗ 10387362 Records DK 공통. Apple Music album IDs: 1842618721 Sister Squad EP01 (2025-09-26,8곡), 1843231386 EP01 Inst (2025-09-29,8곡), 1859632793 사랑한다고 (2025-12-08,3곡), 1872785503 벽력일섬 (2026-01-28,4곡), 1881432039 사랑으로 (2026-03-01,4곡), 1896016177 나의 찬양 vol 2 (2026-04-27,10곡), 6807388288 Ryouiki Tenkai(ver. Jpop) (2026-09-01,7곡), 6813954384 Move Tonight (2026-09-18,4곡). 각 https://music.apple.com/us/album/{ID} 식별자.
+- develop music.html musicData 재조회. 벽력일섬 4곡 및 사랑한다고 3곡 제목/순서 Apple Music 일치. JPOP ver.1과 Ryouiki Tenkai 동일 음반 여부 미확정, 임의 매핑 금지. Spotify 원본 및 Shout/Look to Him 미확인. 공개 유통은 아티스트 연관 근거이지 원본 권리 전체 증명 아님. 소스/main 변경 없음.

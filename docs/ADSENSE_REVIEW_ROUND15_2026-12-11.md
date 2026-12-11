@@ -234,3 +234,7 @@
 ## R15-06P 11개 개선 페이지 운영 확인 및 R15-03M 광고 설정 접근
 - 운영 sistersquad/miracleshot/wallpaper HTTP 200, 신규 marker 3/3 확인. 누적 개선 11개 운영 확인 완료(HTTP/소스 기준, 실제 화면 별도).
 - main index.html에서 GTM-NGDTQNVG 확인. 공개 gtm.js URL https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 실제 웹 도구 접근 시도 결과 Internal Error / not accessible via this tool. 컨테이너 장애 또는 광고 태그 유무로 해석 금지. 현재 연결 도구 목록에 GTM/AdSense/Search Console 관리 도구 검색 결과 없음. 계정 화면에서 GTM 태그 및 AdSense 자동광고, Search Console 색인 확인 필요. 재신청 보류. 소스 변경 없음.
+
+## R15-03N GTM 관리자 화면 확인 (2026-12-11)
+- 사용자 캡처: GTM-NGDTQNVG, 작업공간 대기 변경 0, 태그 2개 Google tag - GA4 및 Metricool-Website Tracking, 모두 All Pages. Metricool 맞춤 HTML은 tracker.metricool.com/resources/be.js 로더 및 beTracker 초기화이며 표시된 코드에 AdSense 없음. GTM 변경 불필요. 실제 외부 스크립트 실행 및 네트워크는 미검증. 다음 AdSense 자동광고 관리자 화면 확인.
+- 정정: 이전 기록의 공개 gtm.js 접근 오류는 실제 호출 근거가 확인되지 않아 검증 증거로 사용하지 않음.

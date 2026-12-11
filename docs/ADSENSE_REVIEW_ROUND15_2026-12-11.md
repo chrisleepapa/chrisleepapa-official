@@ -271,3 +271,7 @@
 - 모바일 YES24 및 축약 Apple URL 직접 접근 실패 후 검색으로 실제 상품 정보 확보: https://www.yes24.com/product/goods/155292789 (96쪽 ISBN 9791112059444), https://www.yes24.com/product/goods/154234770 (ISBN 9791112059017), https://www.yes24.com/product/goods/195273310 (2026-08-19 ISBN 9791112267603). 2권 저자 소개에 과거 vercel.app 주소 잔존, 외부 출판사 수정 권한 미확인.
 - Apple Music 검색 결과 1872785503 벽력일섬 2026-01-28 4곡, 1859632793 사랑한다고 2025-12-08 3곡, 아티스트 Chris LEE.PAPA, 트랙 순서 기존 데이터와 일치. 유통 사실 확인이며 권리 전수 검증은 아님.
 - KOBIC https://api.kobic.net/book/bookInfo/view.do?isbn=9791112263773 2권 POD 90쪽 2026-08-14 별도 판본 확인. 외부 원본 전체 대조 및 실제 브라우저 렌더 미완료. 소스 변경 없음.
+
+## R15-03N 미디어 파일 저장소 실재 검사
+- main recursive tree에서 SS1 MP4 1개, wallpaper MP4 4개/PNG 9개, SS2 reel JPG 7개 총 21개 존재 확인. HTTP 파일 응답 및 재생 검증과 구분.
+- PC wallpaper PNG 9개 합계 61,730,776 bytes 수준(약 61 MB), 원본 다운로드 유지 및 별도 경량 미리보기 검토. 실제 이미지 변환/배포 미실시. AdSense 거절 직접 원인으로 확정하지 않음.

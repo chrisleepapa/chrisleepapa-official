@@ -252,3 +252,7 @@
 
 ## R15-04K 찬송가 임시 삭제 기존 조치 확인
 - 사용자 Search Console 캡처: https://chrisleepapa.com/images/hymn/ 접두어 전체 임시 삭제 요청 2026-11-11, 상태 일시적으로 삭제됨. 중복 요청 불필요. 기존 404 유지 및 재크롤링 대기. 색인 보고서와 임시 숨김 상태 구분. 다음 신규 공식 URL 2개 검사.
+
+## R15-04L 색인 보류 및 FAITH 개발 호스트 조치
+- 사용자 동의로 shopping/sistersquad-share 기존 상태 유지, 색인 요청 보류. 사이트맵 변경 없음.
+- dev.faith.chrisleepapa.com 실제 HTTP 200, 응답 헤더 X-Robots-Tag 없음, HTML robots 없음, canonical 운영 FAITH. Vercel 배포 repo chrisleepapa/faith develop 84bae90a3c74fa1625c472998f380239fe1183b3. 기존 vercel.json host 값 escaped dots를 literal dev.faith.chrisleepapa.com으로 수정(develop 66498e4f1ffd77a62f2fe47fe3f532037154fba5). 원인 가설은 host 조건 불일치, 배포 후 헤더 확인 필요. FAITH main 및 기능 미변경. 두 ZIP 실제 재열람 완료. 재심사 보류.

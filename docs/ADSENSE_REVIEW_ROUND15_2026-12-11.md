@@ -169,3 +169,7 @@
 ## R15-06G About 운영 확인 및 음악 발매 출처 개선
 - About 운영 f407fd4, dpl_5VJ4y9gaLWTDddfdJBTvr1qDVMGD READY, HTTP 200, 신규 section 및 4개 출처, canonical 확인.
 - music.html develop bef5ea1389f31d77c39e55b8f4ce858e76730940: 벽력일섬/사랑한다고 기존 창작 이야기 카드에 발매일, 곡 수, Apple Music 링크 추가. 개발 dpl_J7hCYNCuY4ybbq3y7i9TxP9LXuB9 READY, HTTP 200, 신규 기록 2개, 링크 2개 및 canonical 확인. 실제 외부 클릭/화면 미검증. 운영 병합 진행.
+
+## R15-06H 음악 운영 및 Shop 판본 정보
+- music 운영 HTTP 200, 신규 release-catalog 2건 확인. PR #195 main 137a2b7a56b35431bb9a676b94831874033d3318.
+- Shop develop 3f2b0b27784997a131b598867d98575c1a628e5e: 기존 판본 설명에 ISBN 3건 한영 추가, 기존 가격/구매 링크 유지. R15-03H 기록 기반. 소스 기록 3개 확인. 개발 HTTP 200, served records 0. 외부 재접속 및 화면 미검증.

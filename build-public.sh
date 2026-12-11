@@ -45,5 +45,38 @@ for html in Path("dist").glob("*.html"):
             return tag
     updated = re.sub(r'<img\b[^>]*>', replace_img, original, flags=re.I)
     if updated != original: html.write_text(updated, encoding="utf-8")
+# Optimize large local CSS image URLs while preserving originals.
+def replace_background(match, base):
+    raw = match.group(2).strip()
+    if raw.startswith(("http:", "https:", "//", "data:", "#")): return match.group(0)
+    rel = unquote(raw.split("?")[0])
+    src = (Path(rel.lstrip("/")) if rel.startswith("/") else base / rel).resolve()
+    root = Path.cwd().resolve()
+    if not src.is_relative_to(root): return match.group(0)
+    src = src.relative_to(root)
+    if not src.parts or src.parts[0] not in ("images", "assets") or "spritesheet" in str(src).lower(): return match.group(0)
+    if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 1000000: return match.group(0)
+    out = Path("dist") / src.with_name(src.stem + src.suffix.replace(".", "-") + "-background.webp")
+    try:
+        if not out.exists():
+            with Image.open(src) as im:
+                if getattr(im, "is_animated", False): return match.group(0)
+                im.thumbnail((1920, 1920), Image.Resampling.LANCZOS)
+                im.save(out, "WEBP", quality=85)
+        if out.stat().st_size >= src.stat().st_size: return match.group(0)
+        return 'url("/' + quote(str(out.relative_to("dist")), safe="/") + '")'
+    except Exception as exc:
+        print("Background skipped:", src, exc)
+        return match.group(0)
+
+pattern = re.compile(r"""url\(\s*(["']?)([^"')]+)\1\s*\)""", re.I)
+for css in Path("dist/css").rglob("*.css"):
+    original = css.read_text(encoding="utf-8")
+    updated = pattern.sub(lambda m: replace_background(m, css.relative_to("dist").parent), original)
+    if updated != original: css.write_text(updated, encoding="utf-8")
+for html in Path("dist").glob("*.html"):
+    original = html.read_text(encoding="utf-8")
+    updated = re.sub(r"<style\b[^>]*>.*?</style>", lambda m: pattern.sub(lambda u: replace_background(u, Path(".")), m.group(0)), original, flags=re.I | re.S)
+    if updated != original: html.write_text(updated, encoding="utf-8")
 PY
 fi

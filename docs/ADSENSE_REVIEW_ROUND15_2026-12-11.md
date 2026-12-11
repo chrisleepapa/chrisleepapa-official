@@ -131,3 +131,33 @@
 - Vercel dpl_DwrCzrLC7Wv9aG63F8wunx2Cwv7N READY, develop 6afc19b84bf0558966204bf3485c08fb18ec61fe. sistersquad-share/music/journal-2/3/4 모두 HTTP 200, 신규 section ID 및 운영 canonical 일치, X-Robots-Tag noindex,nofollow 확인 5/5.
 - music 실제 응답 JS getInitialActiveIndex에서 URLSearchParams album 또는 id를 musicData.id와 비교하는 코드 확인. 실제 클릭 실행은 미확인.
 - 5개 개선 페이지 실제 HTTP 검증 완료. PC/모바일 렌더링 및 클릭 검증은 미완료. main 미반영. 사용자에게 브라우저 검증 또는 HTTP 기준 운영 반영 예외 승인 요청 예정.
+
+## R15-06D 운영 병합 및 배포 대기
+- 사용자 진행 승인에 따라 화면 검증 후속 조건으로 PR #193 merge 방식 병합 성공. main bec12ac5714781512b605967ba490bf814024ff6, 병합 직후 develop ee4ecd5bff732eead70a369947cdde0a99da62ed 전체 blob 차이 0. 병합 전 차이 7개(HTML 5, AGENTS 및 관리문서).
+- 운영 alias는 조회 시 이전 main 882b2af 및 dpl_5Yy2RBfKoSBReNvmCvvCrs57Bngh READY 유지. 5개 운영 URL 200이나 신규 section 모두 미노출. 최신 운영 배포 검증 대기, 완료로 처리 금지. 화면/클릭 검증 후속. 재심사 보류.
+
+## R15-06E 운영 배포 검증 완료
+- Vercel production dpl_CrvsBoDE8W51jpmkjKZpxkVUxuXV READY, main bec12ac5714781512b605967ba490bf814024ff6, alias chrisleepapa.com 확인.
+- 운영 sistersquad-share/music/journal-2/3/4 전수 HTTP 200, 신규 section ID 5/5, canonical 일치 5/5, X-Robots-Tag 없음 5/5. 운영 콘텐츠 반영 확인 완료. PC/모바일 실제 렌더링 및 클릭, GTM/자동광고, 외부 원본 및 Search Console 검증은 남음. 재심사 보류. 이번 기록은 develop 문서만 변경.
+
+## R15-03F 운영 배포 후 광고 경로 전수 검사
+- 운영 사이트맵 23개 및 guestbook 총 24개 HTTP 200. GTM-NGDTQNVG 22개, sistersquad-share 및 shopping에는 GTM 문자열 없음. 직접 Google 광고 관련 코드 journal-1~5만 5개, 명시적 data-ad-slot/ins.adsbygoogle 0/24. Coupang 동적 광고 스크립트 shopping만 1개. 직접 코드 기준 shopping에는 Google 광고 및 GTM 모두 없음.
+- 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 웹 조회 시 도구 접근 불가. 게시된 태그 구성 및 실제 네트워크 실행 미확인. HTML 검사와 런타임 검증 구분. 광고 코드 추가/삭제 없음. main 변경 없음.
+
+## R15-03G 외부 출처 대조 및 작품 연결 검사
+- journal-1 외부 SELF 기사 실제 공개 원문 조회 성공: Haley Goldberg, 2016-04-15, https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter . 기사에서 HuffPost 인터뷰를 인용하여 Soosh의 아버지 관계 및 사랑/보호를 그림에 표현한 동기를 설명. journal-1 한국어 요약의 핵심과 일치, 자체 가족 창작 성찰이 주된 본문이며 main 영역 외부 이미지 없음. SELF가 직접 인터뷰한 것은 아님. 출처 링크 유지. 전체 외부 복제 여부 확정 아님.
+- wallpaper 본문 외부 URL 없음, 자체 영상 재구성 및 개인 사용 조건 명시. 실제 생성 원본/권리 미검증.
+- sistersquad2 Drive 본편/썸네일/NG/댄스 연결 및 자체 줄거리, 작가 해설, 독후 질문 확인. Drive 파일 소유 및 실제 영상 미검증.
+- shop 외부 판매처/미리듣기 링크와 자체 작품 설명, 읽는 순서, 제작기 연결 확인. KDP 소개 문구의 수정 기록 표현은 journal-6 최종 승인 미확인과 구분 필요. 판매처 실제 원본 미검증.
+- 이번 배치 소스 변경 없음. main 미변경. 다음은 실제 판매처 및 영상 출처 접근 가능한 항목부터 확인.
+
+## R15-03H 외부 출판 등록 근거 (2026-12-11)
+- YES24 공개 상품 5건 확인: https://www.yes24.com/product/goods/154234770 (1권 PDF, Chris Lee, 2025-09-16, ISBN 9791112059017, 5000원), https://www.yes24.com/product/goods/155292789 (1권 POD, Chris Lee, 96쪽, ISBN 9791112059444), https://m.yes24.com/goods/detail/195273310 (2권 PDF, 2026-08-19, ISBN 9791112267603), https://www.yes24.com/product/goods/195412514 (2권 POD 줄거리 확인), https://www.yes24.com/product/goods/194490242 (Miracle Shot PDF 소개 및 저자 소개 확인). 기존 shop 링크 상품번호와 일치.
+- 2권 및 Miracle Shot 저자 소개에 이전 chrisleepapa-official.vercel.app 주소 남아 있음. 출판사/판매처 관리 권한 필요, 공식 도메인 변경 권고. 등록 근거는 작품과 홈페이지의 연관성을 뒷받침하나 전체 저작권 또는 비복제 증명은 아님. Amazon robots 차단, 영풍문고 이번 배치 미조회. 사이트 소스/main 변경 없음.
+
+## R15-03I Apple Music 공개 발매 근거
+- 2026-12-11 공개 Apple Music 자료 8건 확인. 아티스트 Chris LEE.PAPA 및 ℗ 10387362 Records DK 공통. Apple Music album IDs: 1842618721 Sister Squad EP01 (2025-09-26,8곡), 1843231386 EP01 Inst (2025-09-29,8곡), 1859632793 사랑한다고 (2025-12-08,3곡), 1872785503 벽력일섬 (2026-01-28,4곡), 1881432039 사랑으로 (2026-03-01,4곡), 1896016177 나의 찬양 vol 2 (2026-04-27,10곡), 6807388288 Ryouiki Tenkai(ver. Jpop) (2026-09-01,7곡), 6813954384 Move Tonight (2026-09-18,4곡). 각 https://music.apple.com/us/album/{ID} 식별자.
+- develop music.html musicData 재조회. 벽력일섬 4곡 및 사랑한다고 3곡 제목/순서 Apple Music 일치. JPOP ver.1과 Ryouiki Tenkai 동일 음반 여부 미확정, 임의 매핑 금지. Spotify 원본 및 Shout/Look to Him 미확인. 공개 유통은 아티스트 연관 근거이지 원본 권리 전체 증명 아님. 소스/main 변경 없음.
+
+## R15-05H About 출판·음원 공개 기록
+- develop about.html a41e4bc6027f5053aadf48055999071e2e4e3a03. 기존 milestone grid 재사용, 한영 출판/발매 기록 3카드, YES24 2개 및 Apple Music 2개, 내부 작품 링크 3개. 이전 R15-03H/I 기록 기반, 권리 보증 문구 없음. 소스 재조회 section/링크/canonical 확인. 외부 링크 재접속 및 실제 화면/개발 HTTP 검증 대기. main 미반영.

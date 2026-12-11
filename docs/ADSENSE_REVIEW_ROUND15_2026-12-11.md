@@ -113,3 +113,7 @@
 - 실제 운영 sitemap.xml, robots.txt, ads.txt 모두 200. 사이트맵 공식 도메인 23개, 삭제/개발 URL 없음. robots 전체 허용 및 공식 sitemap 지정. ads.txt Google pub-3207219520058740 DIRECT 확인.
 - 사이트맵 23개 전수 HTTP 조회: 23/23 200, 23/23 canonical 요청 URL 일치. 20개 명시 index/follow, yul/jung/shopping 3개 robots meta 없음(기본 색인 허용, 오류 아님). 실제 Google 색인 및 HTTP robots 헤더는 이번 검사 범위 아님.
 - 실제 운영 HTML 직접 AdSense 로더 journal-1~5 5개만 확인, 나머지 18개 없음. GTM/자동 광고 실행 미확인. 이번 배치 문서만 변경, main 미반영.
+
+## R15-05D 제작기 3 독자용 출판 점검표
+- develop dd914ff50ffd2485b67b36a1856b2b8ceffb0ea1: journal-3.html에 제작기 6의 기존 96쪽/47·48쪽 비교 기록 기반 한영 독자용 빈칸 점검표 5항목 추가. 실제 제출 결과로 오인하지 않도록 명시. 기존 본문 번역 영역 밖에 추가, 기존 광고 및 링크 유지. 새로운 경험/심사 결과 주장 없음.
+- 재조회 검사 {"rows":5,"caseLink":true,"originalBody":true,"canonical":true,"ads":true}. 원본 PDF 독립 재검증 및 화면/배포 검증 미완료. main 미반영.

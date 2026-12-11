@@ -108,3 +108,8 @@
 ## R15-04C 운영 과거 URL 실제 HTTP 검사
 - Vercel HTTP 조회: /movie, /ost, /today, /worship, /worship_eng, /bible 모두 404. /journal-7 및 /world-lore는 동일 출처 리디렉션 추적 후 200 응답, 각각 KDP 제작기 및 SISTER SQUAD 제목 확인. 중간 HTTP 상태는 도구가 노출하지 않아 301/308 실측으로 기록하지 않음.
 - 운영 과거 삭제 URL 6개 실제 404 확인. 검색 색인 상태는 별도 미확인. 이번 배치 문서만 변경, main 미반영.
+
+## R15-04D 운영 사이트맵 전수 HTTP 및 canonical 검사
+- 실제 운영 sitemap.xml, robots.txt, ads.txt 모두 200. 사이트맵 공식 도메인 23개, 삭제/개발 URL 없음. robots 전체 허용 및 공식 sitemap 지정. ads.txt Google pub-3207219520058740 DIRECT 확인.
+- 사이트맵 23개 전수 HTTP 조회: 23/23 200, 23/23 canonical 요청 URL 일치. 20개 명시 index/follow, yul/jung/shopping 3개 robots meta 없음(기본 색인 허용, 오류 아님). 실제 Google 색인 및 HTTP robots 헤더는 이번 검사 범위 아님.
+- 실제 운영 HTML 직접 AdSense 로더 journal-1~5 5개만 확인, 나머지 18개 없음. GTM/자동 광고 실행 미확인. 이번 배치 문서만 변경, main 미반영.

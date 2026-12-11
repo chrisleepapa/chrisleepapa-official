@@ -198,3 +198,8 @@
 ## R15-04G 내부 본문 유사도 추가 표본 및 이용 안내
 - music/wallpaper/miracleshot/journal/journal-3/5/6/shopping/shop 9개 main, 동일 5토큰 방식 36쌍. 최대 journal↔journal-3 및 journal-5 1.76%, journal↔journal-6 1.51%, journal-3↔5 1.32%. 공통 제목/공유/목록 링크가 주요 일치 사례. 이전 12개 표본과 shop 중복 포함, 합계 20개 고유 main 페이지 검사, 102쌍(전체 253쌍 전수 아님).
 - contact/privacy/terms는 main 태그 없어 body 별도 검토. 문의 목적, 개인정보 처리 및 약관 각각 독립 기능. privacy 이전 Faith 등 기록 관련 고지 유지, 실제 보유/삭제 확인 없이 수정 금지. 세 페이지 정량 비교 제외. 내부 중복 근거로 삭제할 페이지 확인되지 않음. 외부 복제 및 동적 콘텐츠 검증 별도. 이번 소스 변경 없음.
+
+## R15-03K 외부 원문 재접근 및 비교
+- YES24 https://www.yes24.com/product/goods/155292789 실제 웹 원문 확인: Chris Lee, BOOKK, 2025-09-16, 96쪽, ISBN 9791112059444. 책소개/목차/저자 소개와 develop sistersquad main 비교. 공통 줄거리/주제 외 공식 사이트 독서 가이드, 가족 질문, 캐릭터 해설, 제작기 연결 확인. 단순 복제 근거 없음(정성 비교, 전체 외부 웹 전수 아님).
+- SELF https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter 실제 원문 확인: Haley Goldberg, 2016-04-15, HuffPost 인터뷰 소개. journal-1 main의 한 문장 요약 및 개인적 해설, 출처 링크 확인. 외부 삽화 본문 게시 없음(정적 소스 기준). 유지.
+- YES24 2권 PDF 195273310 모바일/PC 모두 도구 접근 실패. 링크 장애 또는 내용 불일치로 확정하지 않음. sistersquad2 자체 제작 해설과 독후 질문 확인, 외부 원문 대조 보류. 이번 소스 변경 없음. 재심사 보류.

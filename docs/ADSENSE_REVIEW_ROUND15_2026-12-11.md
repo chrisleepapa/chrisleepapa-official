@@ -150,3 +150,7 @@
 - sistersquad2 Drive 본편/썸네일/NG/댄스 연결 및 자체 줄거리, 작가 해설, 독후 질문 확인. Drive 파일 소유 및 실제 영상 미검증.
 - shop 외부 판매처/미리듣기 링크와 자체 작품 설명, 읽는 순서, 제작기 연결 확인. KDP 소개 문구의 수정 기록 표현은 journal-6 최종 승인 미확인과 구분 필요. 판매처 실제 원본 미검증.
 - 이번 배치 소스 변경 없음. main 미변경. 다음은 실제 판매처 및 영상 출처 접근 가능한 항목부터 확인.
+
+## R15-03H 외부 출판 등록 근거 (2026-12-11)
+- YES24 공개 상품 5건 확인: https://www.yes24.com/product/goods/154234770 (1권 PDF, Chris Lee, 2025-09-16, ISBN 9791112059017, 5000원), https://www.yes24.com/product/goods/155292789 (1권 POD, Chris Lee, 96쪽, ISBN 9791112059444), https://m.yes24.com/goods/detail/195273310 (2권 PDF, 2026-08-19, ISBN 9791112267603), https://www.yes24.com/product/goods/195412514 (2권 POD 줄거리 확인), https://www.yes24.com/product/goods/194490242 (Miracle Shot PDF 소개 및 저자 소개 확인). 기존 shop 링크 상품번호와 일치.
+- 2권 및 Miracle Shot 저자 소개에 이전 chrisleepapa-official.vercel.app 주소 남아 있음. 출판사/판매처 관리 권한 필요, 공식 도메인 변경 권고. 등록 근거는 작품과 홈페이지의 연관성을 뒷받침하나 전체 저작권 또는 비복제 증명은 아님. Amazon robots 차단, 영풍문고 이번 배치 미조회. 사이트 소스/main 변경 없음.

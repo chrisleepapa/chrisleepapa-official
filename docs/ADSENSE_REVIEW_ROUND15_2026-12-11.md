@@ -217,3 +217,6 @@
 ## R15-06L 음악 운영 확인 및 R15-05J 2권 감상 해설
 - 운영 music HTTP 200, 신규 Spotify 직접 링크 14/14 확인.
 - develop sistersquad2.html aac1e670b7c57d3c09caba0f776d38e5fd4a8c93: 기존 본문 설정 기반 글루톤/그리핀/월광초와 루미나 3개 장면 해설, 한영 및 스포일러 안내, 기존 book-editorial 구조 사용. 실제 영상 제작 과정 주장이나 새 설정 추가 없음. 개발 HTTP 200, 신규 marker false. 실제 화면 및 영상 재생 미검증. 운영 승격은 제공 HTML 확인 후.
+
+## R15-06M 2권 해설 운영 승격
+- 개발 HTTP 200, 신규 marker 및 canonical 확인, tip 차이 sistersquad2.html 및 관리문서. PR #198 병합 성공 main 30b9415e8873f86e3a2626d371660c8a8c5ad0f6. 운영 HTTP 200, 신규 marker false. 화면/재생 미검증. 운영 marker 확인 후 완료 처리.

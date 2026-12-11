@@ -161,3 +161,11 @@
 
 ## R15-05H About 출판·음원 공개 기록
 - develop about.html a41e4bc6027f5053aadf48055999071e2e4e3a03. 기존 milestone grid 재사용, 한영 출판/발매 기록 3카드, YES24 2개 및 Apple Music 2개, 내부 작품 링크 3개. 이전 R15-03H/I 기록 기반, 권리 보증 문구 없음. 소스 재조회 section/링크/canonical 확인. 외부 링크 재접속 및 실제 화면/개발 HTTP 검증 대기. main 미반영.
+
+## R15-06F About 운영 병합
+- 사용자 지시: 검증된 개선 건은 별도 요청 대기 없이 즉시 운영 병합. 기존 HTTP 우선 예외 적용, 화면 검증 후속.
+- 개발 dpl_eEGKuGBY1pskRgaNSvUa3jm2asxB READY, 33f6e63, About HTTP 200, section/canonical/출처 링크 4개 확인. PR #194 merge 성공 main f407fd4ab9bf937175b870618424e438c41ead1f. 운영 조회는 이전 bec12ac READY, 신규 section 미노출. 최신 운영 배포 확인 대기.
+
+## R15-06G About 운영 확인 및 음악 발매 출처 개선
+- About 운영 f407fd4, dpl_5VJ4y9gaLWTDddfdJBTvr1qDVMGD READY, HTTP 200, 신규 section 및 4개 출처, canonical 확인.
+- music.html develop bef5ea1389f31d77c39e55b8f4ce858e76730940: 벽력일섬/사랑한다고 기존 창작 이야기 카드에 발매일, 곡 수, Apple Music 링크 추가. 개발 dpl_J7hCYNCuY4ybbq3y7i9TxP9LXuB9 READY, HTTP 200, 신규 기록 2개, 링크 2개 및 canonical 확인. 실제 외부 클릭/화면 미검증. 운영 병합 진행.

@@ -194,3 +194,7 @@
 ## R15-04F 내부 본문 유사도 표본 검사
 - develop 12개(index, hub, sistersquad, sistersquad2, yul, jung, share, shop, about, journal-1/2/4) main 정적 텍스트, 공백 단위 연속 5토큰 고유 집합, 교집합/작은 집합 크기 기준 66쌍 비교. yul/jung 78개 19.55%, journal1/2 1.87%, journal1/4 1.64%, index/shop 1.04%, journal2/4 1.02%, 나머지 최대 0.57%. Google 판정 기준 아님.
 - yul/jung 전체 정적 main 재조회: 공통 공유/섹션 제목/갤러리 번호/내부 링크 존재, 인물별 능력·성장·영문 해설은 서로 다름. 정적 본문만으로 통합/삭제 필요 근거 없음. jung hero 순수의 활 vs 본문 교감의 활 명칭 불일치 후보는 공식 설정 확인 후 수정 검토. 동적 본문, 이미지, 외부 중복 미검증. 23개 일괄 시도는 도구 호출 제한으로 실패, 12개 표본만 완료. 문서만 변경.
+
+## R15-04G 내부 본문 유사도 추가 표본 및 이용 안내
+- music/wallpaper/miracleshot/journal/journal-3/5/6/shopping/shop 9개 main, 동일 5토큰 방식 36쌍. 최대 journal↔journal-3 및 journal-5 1.76%, journal↔journal-6 1.51%, journal-3↔5 1.32%. 공통 제목/공유/목록 링크가 주요 일치 사례. 이전 12개 표본과 shop 중복 포함, 합계 20개 고유 main 페이지 검사, 102쌍(전체 253쌍 전수 아님).
+- contact/privacy/terms는 main 태그 없어 body 별도 검토. 문의 목적, 개인정보 처리 및 약관 각각 독립 기능. privacy 이전 Faith 등 기록 관련 고지 유지, 실제 보유/삭제 확인 없이 수정 금지. 세 페이지 정량 비교 제외. 내부 중복 근거로 삭제할 페이지 확인되지 않음. 외부 복제 및 동적 콘텐츠 검증 별도. 이번 소스 변경 없음.

@@ -245,3 +245,7 @@
 
 ## R15-04I 중복 URL 203건 원본 전수 분류
 - 사용자 제공 chrisleepapa.com-Coverage-Drilldown-2026-12-11.zip 테이블.csv 203행 전수: 모두 /images/hymn/ 찬송가 PDF, 일반 콘텐츠 0. 최종 크롤링 11/2 167건, 11/3 36건. 메타데이터 문제 유형 사용자 선택 표준 없는 중복. main tree 해당 경로 파일 0, 운영 PDF 215/261/154장 표본 HTTP 404 모두 확인. 전체 203 HTTP 개별 검증은 미실시. 삭제된 URL에 무관한 리디렉션이나 robots 차단 추가하지 않음. Search Console 해당 prefix 임시 삭제는 필요시 별도 판단, 재크롤링으로 상태 갱신 확인. AdSense 탈락 원인과 직접 인과 미확정. 다음 색인 66개 내보내기 요청.
+
+## R15-04J 색인 66건 원본 전수 대조
+- 사용자 ZIP Coverage-Valid-2026-12-11 테이블.csv 직접 읽음: 66행, 현재 운영 sitemap 23 URL 중 21 일치, 미포함 /shopping 및 /sistersquad-share. 나머지 찬송가 PDF 39, 삭제 일반 3 (/movie.html,/prompt-lab,/worship_eng), 서브도메인 3 (faith root, dev.faith root, develop/bible).
+- 운영 sitemap 직접 조회. 삭제 일반 3 및 develop/bible HTTP 404 확인. dev.faith root HTTP 200, HTML robots meta 정규식 미검출(HTTP X-Robots-Tag 및 실제 색인 가능성 별도 확인 필요). Faith 운영 root는 별도 서비스 유지. PDF 39 개별 HTTP 미검증, 기존 main tree hymn 파일 0 확인 기록 참조. Search Console 도메인 속성의 서브도메인 포함 자체는 정상. 색인 목록은 12/7 보고서, 현재 실시간 색인 아님. 삭제 PDF prefix 임시 제거 고려, dev.faith 별도 프로젝트에서 noindex 확인, 신규 2 URL 검사 및 색인 요청. 재심사 보류.

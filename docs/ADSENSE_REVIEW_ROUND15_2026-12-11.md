@@ -143,3 +143,10 @@
 ## R15-03F 운영 배포 후 광고 경로 전수 검사
 - 운영 사이트맵 23개 및 guestbook 총 24개 HTTP 200. GTM-NGDTQNVG 22개, sistersquad-share 및 shopping에는 GTM 문자열 없음. 직접 Google 광고 관련 코드 journal-1~5만 5개, 명시적 data-ad-slot/ins.adsbygoogle 0/24. Coupang 동적 광고 스크립트 shopping만 1개. 직접 코드 기준 shopping에는 Google 광고 및 GTM 모두 없음.
 - 공개 GTM JS https://www.googletagmanager.com/gtm.js?id=GTM-NGDTQNVG 웹 조회 시 도구 접근 불가. 게시된 태그 구성 및 실제 네트워크 실행 미확인. HTML 검사와 런타임 검증 구분. 광고 코드 추가/삭제 없음. main 변경 없음.
+
+## R15-03G 외부 출처 대조 및 작품 연결 검사
+- journal-1 외부 SELF 기사 실제 공개 원문 조회 성공: Haley Goldberg, 2016-04-15, https://www.self.com/story/this-artists-heartwarming-illustrations-show-the-love-between-a-father-and-daughter . 기사에서 HuffPost 인터뷰를 인용하여 Soosh의 아버지 관계 및 사랑/보호를 그림에 표현한 동기를 설명. journal-1 한국어 요약의 핵심과 일치, 자체 가족 창작 성찰이 주된 본문이며 main 영역 외부 이미지 없음. SELF가 직접 인터뷰한 것은 아님. 출처 링크 유지. 전체 외부 복제 여부 확정 아님.
+- wallpaper 본문 외부 URL 없음, 자체 영상 재구성 및 개인 사용 조건 명시. 실제 생성 원본/권리 미검증.
+- sistersquad2 Drive 본편/썸네일/NG/댄스 연결 및 자체 줄거리, 작가 해설, 독후 질문 확인. Drive 파일 소유 및 실제 영상 미검증.
+- shop 외부 판매처/미리듣기 링크와 자체 작품 설명, 읽는 순서, 제작기 연결 확인. KDP 소개 문구의 수정 기록 표현은 journal-6 최종 승인 미확인과 구분 필요. 판매처 실제 원본 미검증.
+- 이번 배치 소스 변경 없음. main 미변경. 다음은 실제 판매처 및 영상 출처 접근 가능한 항목부터 확인.

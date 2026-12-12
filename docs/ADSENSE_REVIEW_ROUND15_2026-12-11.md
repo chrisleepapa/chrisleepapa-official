@@ -347,3 +347,8 @@
 - 사용자 제공 순서 기준 SHOP 영문판 1권 https://a.co/d/0bPURMDO, 2권 https://a.co/d/0ikj0PLm 으로 교체(develop ae1194815b60724793cd4ee5a60a7ccc6e72d95b). 사용자 URL 자체를 반영하며 제휴 단축 링크 자동 클릭이나 실제 상품 랜딩 검증은 하지 않음. 별도 영문 시리즈 Amazon 직접 링크는 판매 대상 확인 없이 변경하지 않음.
 - 사용자 YouTube playlist OLAK5uy_kmoWB2g7y9KqX45Zfj7IB293OlpVhjkCY는 기존 js/sistersquad2-ost.js eng 항목과 정확히 일치. sistersquad-share의 BOOK 02 ENGLISH OST 검색 링크를 제공한 직접 재생목록으로 변경(242d84b57f62f0ceba4a01807d1247a7dada02af)하고 링크 설명 정정(770b6a876caa143e9b0e9ca8e295b0fc9f06ebf4). 기존 임베드 플레이어 ID·Spotify·1권 OST 변경 없음. 공개 검색은 재생목록 실제 랜딩 반환하지 않아 재생 자체는 미확인.
 - 개발 사이트 공개 Chrome 1363×936: SHOP 1·2권 구매 다이얼로그 열기→영문판 탭 선택→두 새 href 일치 및 표시 확인, 표지 574/537 naturalWidth, 가로 overflow 없음, canonical 운영 SHOP 유지. 공유 페이지 새 href 일치, 홍보 이미지 naturalWidth1097 및 가로 overflow 없음. 제휴 링크 클릭 없음. 모바일 격리 브라우저 로컬 Chromium 실행 파일 부재로 시작 불가; cloud browser는 데스크톱 크기만 제공. 모바일 실제 버튼 검증 미완료, 저장소 AGENTS.md에 따라 main 승격 보류. 심사 상태/광고 설정에는 변경 없음.
+
+
+## R15-10 2권 영문 OST 버튼 추가 및 운영 즉시 적용 요청 (2026-12-12)
+- SHOP 2권 영문판 구매 다이얼로그에 1권과 동일한 book-action secondary 및 한/영 표시 '영문 시리즈 · OST' 버튼 추가(ec176b01a2930b847d504d8c23574a0935bf1ba4), 공유 페이지 2권 카드에 id book-02-english-ost 부여(fa52219df8e0e71510828e31dc5451e975d7a86e). 기존 1권 버튼/다른 구매 경로/스타일 유지.
+- 개발 Vercel dpl_Ehz1veaNFKYpFXwQ4tgFV3chz4Vv READY. 공개 PC 1363×936 SHOP 2권 구매→영문판 버튼 실제 표시, 두 버튼 높이 44px, OST 내부 링크 클릭 후 공유 페이지 #book-02-english-ost 정상 이동. document.readyState complete에서 카드 top576/bottom790, viewport936, 해당 YouTube href 제공값 일치. 1·2권 새 Amazon href 이전 배치 확인 유지. 외부 재생과 모바일 격리 검증은 미실시(Chromium 설치 경로 파일 부재). 사용자가 이전 검증 제한 안내 후 '당장 운영에 적용해'라고 명시했으므로 이번 배치에 한해 모바일 실검증 미완료 상태를 공개하고 즉시 PR #210 승격 진행. 실제 심사 승인 여부와 별개.

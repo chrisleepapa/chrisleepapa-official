@@ -366,3 +366,5 @@
 ## R15-12 SHOP 영문판 OST 버튼 직접 연결 (2026-12-12)
 - 사용자 정정 요청에 따라 shop.html의 1·2권 영문판 OST 버튼을 중간 공유 페이지 대신 사용자 제공 각 유튜브 재생목록으로 직접 연결, 새 탭 target=_blank rel=noopener noreferrer 및 한/영 라벨 영문판 OST/English OST. 두 Amazon href·동일 CSS 및 다른 콘텐츠 유지. develop 105e7d5ad9431e6c3a7e0e07366bbf27513879b5; Vercel dpl_HVEbdUarDr9K18iukK2rqfeJQnBQ READY.
 - 공개 개발 PC 1363×936에서 1·2권 구매 다이얼로그→영문판 탭 클릭, 각각 Amazon·영문판 OST 버튼 44px 높이 및 정확한 href 확인. OST 버튼 각각 실제 클릭 후 유튜브 새 탭 2개 생성 및 도착 URL playlist ID와 제목 SISTER SQUAD(Amazing Sisters). EP01. Eng / SISTER SQUAD. EP02. THE CURSE_ENG (The Soundtrack to the Book) 일치 확인. 음원 실제 재생 미실시, 모바일 검증 환경 제한 유지. 직전 즉시 운영 적용 지시와 정정 요청에 따른 링크만 수정하는 동일 배치로 승격.
+
+- 운영 PR #212 merge 5985a960925331e2f0d3dcab0bd6f1e310505e07, Vercel dpl_7H8mZE9wkr3cqgz8nrFqPahjsC5L READY. 운영 PC SHOP 1·2권 영문판 버튼 높이44px/새 탭/제공값 href 확인, 각 실제 클릭으로 유튜브 앨범 EP01 Eng 및 EP02 THE CURSE_ENG 제목과 정확한 playlist ID 도착 확인. 중간 페이지 없음. 음원 재생과 모바일 실기기 미검증, 광고 설정/구매 링크 변경 없음.

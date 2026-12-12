@@ -341,3 +341,9 @@
 ## R15-08 재심사 요청 접수 (2026-12-12)
 - 1·2권 영문판 Amazon 상품 링크 확인: 기존 출판 자료 및 메일·공개 검색에서 2권 ISBN 9798142252852와 별도 시리즈 홍보용 직접 링크 B0HHNPCRTP 확인. 각각의 1·2권 직접 상품 주소에 대응한다는 근거는 확보하지 못함. 기존 링크 변경 없음; HEAD404만으로 실제 장애 확정하지 않음. 제휴 단축 링크 자동 GET 재시도 없음.
 - 사용자 후속 진행 요청에 따라 AdSense 관리자에서 사이트 chrisleepapa.com의 이전 '주의 필요' 및 정책 사유를 확인 후 수정 확인 체크 및 검토 요청 제출. 화면이 '준비 중', '사이트의 광고 게재 가능 여부 검토 중', '리뷰가 요청됨'으로 변경된 것을 확인. 신청 접수 완료이며 승인 자체는 미확정. 별도의 광고 설정/색인 요청/소스 변경 없음. Amazon 직접 주소 확인은 추후 별도 개선 사항으로 유지.
+
+
+## R15-09 사용자 제공 링크 교체 (2026-12-12)
+- 사용자 제공 순서 기준 SHOP 영문판 1권 https://a.co/d/0bPURMDO, 2권 https://a.co/d/0ikj0PLm 으로 교체(develop ae1194815b60724793cd4ee5a60a7ccc6e72d95b). 사용자 URL 자체를 반영하며 제휴 단축 링크 자동 클릭이나 실제 상품 랜딩 검증은 하지 않음. 별도 영문 시리즈 Amazon 직접 링크는 판매 대상 확인 없이 변경하지 않음.
+- 사용자 YouTube playlist OLAK5uy_kmoWB2g7y9KqX45Zfj7IB293OlpVhjkCY는 기존 js/sistersquad2-ost.js eng 항목과 정확히 일치. sistersquad-share의 BOOK 02 ENGLISH OST 검색 링크를 제공한 직접 재생목록으로 변경(242d84b57f62f0ceba4a01807d1247a7dada02af)하고 링크 설명 정정(770b6a876caa143e9b0e9ca8e295b0fc9f06ebf4). 기존 임베드 플레이어 ID·Spotify·1권 OST 변경 없음. 공개 검색은 재생목록 실제 랜딩 반환하지 않아 재생 자체는 미확인.
+- 개발 사이트 공개 Chrome 1363×936: SHOP 1·2권 구매 다이얼로그 열기→영문판 탭 선택→두 새 href 일치 및 표시 확인, 표지 574/537 naturalWidth, 가로 overflow 없음, canonical 운영 SHOP 유지. 공유 페이지 새 href 일치, 홍보 이미지 naturalWidth1097 및 가로 overflow 없음. 제휴 링크 클릭 없음. 모바일 격리 브라우저 로컬 Chromium 실행 파일 부재로 시작 불가; cloud browser는 데스크톱 크기만 제공. 모바일 실제 버튼 검증 미완료, 저장소 AGENTS.md에 따라 main 승격 보류. 심사 상태/광고 설정에는 변경 없음.

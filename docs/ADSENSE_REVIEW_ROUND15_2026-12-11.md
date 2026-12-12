@@ -359,3 +359,10 @@
 ## R15-11 영문 1권 OST 직접 링크 (2026-12-12)
 - 사용자 제공 1권 YouTube playlist OLAK5uy_kzvIrAGa36Fee3epzQvfZY6AeKfqHivc0는 기존 js/sistersquad1-ost.js eng ID 일치. 공유 페이지 1권 YouTube 검색 href 및 접근성 라벨만 직접 링크로 교체(develop ef38ec7b1ceddf448b5f8d337eee1c21e9c70243, Vercel dpl_BHNR54VeXGrc8tXiuzdVUECx8gdo READY). 2권 링크/Spotify/SHOP/임베드 소스/레이아웃 불변.
 - 개발 공개 PC Chrome 1363×936에서 1·2권 링크 모두 표시 및 사용자 URL 일치, 홍보 이미지 naturalWidth1097, 가로 overflow 없음. 외부 재생 및 모바일 실검증 미완료(이전 환경 제한); 직전 즉시 운영 적용 지시에 이어 동일 링크 교체 배치로 승격. 실제 광고 심사 승인 여부와 별개.
+
+- 운영 PR #211 merge 74b0c6069a1207e62f1053909b5a5c0d196dcbe8, Vercel dpl_H6YTTFTYPGYYBkSKWHwb2t9JE6Na READY. 운영 공개 PC 실제 페이지에서 'Listen to English OST Book 1/2 on YouTube' 두 링크 모두 표시, 제공한 두 href 정확히 일치, 이미지 naturalWidth1097/가로 넘침 없음. 모바일 실기기 및 플랫폼 실재생 미검증. 다른 링크/광고 설정 변경 없음.
+
+
+## R15-12 SHOP 영문판 OST 버튼 직접 연결 (2026-12-12)
+- 사용자 정정 요청에 따라 shop.html의 1·2권 영문판 OST 버튼을 중간 공유 페이지 대신 사용자 제공 각 유튜브 재생목록으로 직접 연결, 새 탭 target=_blank rel=noopener noreferrer 및 한/영 라벨 영문판 OST/English OST. 두 Amazon href·동일 CSS 및 다른 콘텐츠 유지. develop 105e7d5ad9431e6c3a7e0e07366bbf27513879b5; Vercel dpl_HVEbdUarDr9K18iukK2rqfeJQnBQ READY.
+- 공개 개발 PC 1363×936에서 1·2권 구매 다이얼로그→영문판 탭 클릭, 각각 Amazon·영문판 OST 버튼 44px 높이 및 정확한 href 확인. OST 버튼 각각 실제 클릭 후 유튜브 새 탭 2개 생성 및 도착 URL playlist ID와 제목 SISTER SQUAD(Amazing Sisters). EP01. Eng / SISTER SQUAD. EP02. THE CURSE_ENG (The Soundtrack to the Book) 일치 확인. 음원 실제 재생 미실시, 모바일 검증 환경 제한 유지. 직전 즉시 운영 적용 지시와 정정 요청에 따른 링크만 수정하는 동일 배치로 승격.

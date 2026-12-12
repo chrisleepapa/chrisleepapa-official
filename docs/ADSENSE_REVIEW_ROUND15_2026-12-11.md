@@ -352,3 +352,5 @@
 ## R15-10 2권 영문 OST 버튼 추가 및 운영 즉시 적용 요청 (2026-12-12)
 - SHOP 2권 영문판 구매 다이얼로그에 1권과 동일한 book-action secondary 및 한/영 표시 '영문 시리즈 · OST' 버튼 추가(ec176b01a2930b847d504d8c23574a0935bf1ba4), 공유 페이지 2권 카드에 id book-02-english-ost 부여(fa52219df8e0e71510828e31dc5451e975d7a86e). 기존 1권 버튼/다른 구매 경로/스타일 유지.
 - 개발 Vercel dpl_Ehz1veaNFKYpFXwQ4tgFV3chz4Vv READY. 공개 PC 1363×936 SHOP 2권 구매→영문판 버튼 실제 표시, 두 버튼 높이 44px, OST 내부 링크 클릭 후 공유 페이지 #book-02-english-ost 정상 이동. document.readyState complete에서 카드 top576/bottom790, viewport936, 해당 YouTube href 제공값 일치. 1·2권 새 Amazon href 이전 배치 확인 유지. 외부 재생과 모바일 격리 검증은 미실시(Chromium 설치 경로 파일 부재). 사용자가 이전 검증 제한 안내 후 '당장 운영에 적용해'라고 명시했으므로 이번 배치에 한해 모바일 실검증 미완료 상태를 공개하고 즉시 PR #210 승격 진행. 실제 심사 승인 여부와 별개.
+
+- 운영 PR #210 merge e57c82698e68089b7daa95743ca6867dda6e5117, Vercel dpl_AAmQ4Xsv3s1y6LTYbYiyE6W7xarp READY. 운영 공개 PC 1363×936에서 1·2권 구매 다이얼로그→영문판 열기, 각 Amazon href 새 주소 일치 및 OST 버튼 둘 다 높이 44px 표시. 2권 OST 버튼 실제 클릭→운영 /sistersquad-share#book-02-english-ost 도달 및 앵커 ID/YouTube href 일치, overflow 없음. 운영 브라우저 자동 앵커 스크롤 뒤 대상 카드가 viewport 아래(top1110, viewport936)로 남아 있어 추가 스크롤이 필요할 수 있음; 링크 자체 정상. 모바일 및 외부 실재생 미검증을 공개함. 광고·심사·다른 콘텐츠 변경 없음.

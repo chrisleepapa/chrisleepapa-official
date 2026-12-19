@@ -14,7 +14,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=0, must-revalidate"
         },
         {
           "key": "Content-Type",
@@ -31,7 +31,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=0, must-revalidate"
         },
         {
           "key": "Content-Type",
@@ -173,7 +173,13 @@
   "redirects": [
     {
       "source": "/journal-7",
-      "destination": "/journal-6",
+      "has": [
+        {
+          "type": "host",
+          "value": "chrisleepapa-official.vercel.app"
+        }
+      ],
+      "destination": "https://chrisleepapa.com/journal-6",
       "permanent": true
     },
     {
@@ -196,6 +202,11 @@
         }
       ],
       "destination": "https://chrisleepapa.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/journal-7",
+      "destination": "/journal-6",
       "permanent": true
     },
     {

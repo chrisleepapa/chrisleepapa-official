@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
 
       return response;
     } catch (error) {
-      return new Response('인터넷 연결이 원활하지 않습니다.', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      return new Response('인터넷 연결이 원활하지 않습니다.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
   })());
 });

@@ -5,6 +5,24 @@ mkdir -p dist
 cp -- ./*.html ads.txt manifest.json robots.txt sitemap.xml sw.js dist/
 cp -R -- assets components css images js dist/
 
+# Render a single common navigation/footer into every standard page at build time.
+# This keeps links crawlable and visible even if the client-side fetch fails.
+python3 - <<'PY'
+from pathlib import Path
+import re
+header = Path('components/header.html').read_text(encoding='utf-8')
+footer = Path('components/footer.html').read_text(encoding='utf-8')
+for page in Path('dist').glob('*.html'):
+    html = page.read_text(encoding='utf-8')
+    html = re.sub(r'<(header|div) id="site-nav">.*?</\1>', lambda m: f'<{m[1]} id="site-nav" data-shared-prerendered="true">{header}</{m[1]}>', html, count=1, flags=re.S)
+    html = re.sub(r'<div id="site-footer">.*?</div>', lambda m: f'<div id="site-footer" data-shared-prerendered="true">{footer}</div>', html, count=1, flags=re.S)
+    # Refresh the shared script URL to prevent stale client translations.
+    html = re.sub(r'((?:/|\b)js/main\.js)(?:\?[^"\']*)?(?=["\'])', r'\1?v=20261219-adsense', html)
+    # Normalize the article-template skip link for both languages.
+    html = html.replace('<a class="skip-to-main" href="#main-content">본문 바로가기</a>', '<a class="skip-to-main" href="#main-content"><span class="nav-label-ko" lang="ko">본문 바로가기</span><span class="nav-label-en" lang="en">Skip to content</span></a>')
+    page.write_text(html, encoding='utf-8')
+PY
+
 # Optional lightweight wallpaper previews; originals remain untouched.
 if command -v python3 >/dev/null 2>&1; then
   python3 -c 'import PIL' 2>/dev/null || python3 -m pip install --target /tmp/chris-image-tools Pillow==11.3.0 || true

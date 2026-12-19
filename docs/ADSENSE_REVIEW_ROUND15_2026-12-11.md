@@ -415,3 +415,57 @@
 - 공식 도메인 Search Console 실제 URL 검사: 신규 저널 10편 /journal-english-edition, /journal-soundtrack, /journal-three-vocal-roles, /journal-pov-video, /journal-book-formats, /journal-story-film, /journal-popo-storyboard, /journal-site-navigation, /journal-image-optimization, /journal-robot-war-story 모두 발견됨-현재 미색인. 기존 사이트맵 12/19 제출/마지막 읽기/성공, 발견 URL 33. 전체 도메인 66 indexed/256 excluded 종합 집계는 12/14 기준, 다른 하위 도메인/이전 URL 포함. 신규 페이지가 발견됐으므로 추가 제출/개별 색인 요청 없음.
 - CMP: 실제 AdSense 개인정보 보호 및 메시지 페이지 본문 공백(새로고침 1회에도 동일), 설정 여부 확정 불가. 운영 HTML 5페이지(홈/개인정보/약관/제작기/문의) Google Tag Manager 태그 확인, 정적 HTML에서 fundingchoices, __tcfapi, googlefc 및 대표 CMP 스크립트 감지 안 됨. 동적 GTM 및 지역별 메시지 동작 여부는 미확인. Google 인증 CMP는 EEA/영국/스위스 맞춤 광고 게재 시 필요(https://support.google.com/adsense/answer/13554116). 임의 배너 추가 또는 광고 로더 활성화하지 않음.
 - Ahrefs 대시보드 로그인 필요, 연결 메일 검색에는 최신 결과 없음. 12/17 사용자 제공 83점이 마지막 확인값; 최신 재크롤/개별 이슈 데이터 미확보. 유료 서비스 결제나 계정 변경 없음. 다음 확인 권장 12/22~26(자동화 신규 설정 없음).
+
+### R15-15 로컬 개선 배치 (2026-12-19 KST, develop 로컬 커밋만 — push/배포 전)
+- 기준 커밋 3be91c4. 로컬 커밋: 185b819(홈 제작기 라벨·shop 히어로 SS2 표지·PWA 닫기/팝업 가드), 8e51ffd(짧은 메타 설명 보강), 04a2d3e(저널 02 패딩 제거·10 실제 EP.01 프레임·13 포포 아트·15 실측 표), bd8823f(저널 08 실제 OST 앨범명), a221a7f(og/twitter 이미지 표시본 WebP), 8bb0dd6(표시본 임계값 300KB), 01a006c(저널 15 수치 정합).
+- 라이브 확인: 리디렉션 6건 영구(301/308)+Location 정상, /hymn 및 /hymn/*.pdf 404(정상 폐기, 내부 링크·사이트맵 잔존 없음), assets/sistersqaud1_01.mp4 200(파일명 유지), 저널 04·06·08 본문 이미지 실제 존재·200.
+- 메타 설명 전수 측정: 본 설명 101~156자(guestbook 36자만 예외였고 보강 완료). hreflang은 저장소·라이브·사이트맵 어디에도 없음(단일 URL JS 전환)이라 Ahrefs 1건은 수정 대상 없음으로 판단.
+- 미검증: push 후 develop 배포 QA(공개 방문자 PC/모바일, 영상 재생), Ahrefs 재크롤, 해상도별 화면·콘솔 오류. AdSense 심사 상태 변경 없음.
+
+### R15-16 이미지 전수 목록·빌드 시뮬레이션 (2026-12-19 KST, 로컬)
+- 디렉터리별 `git ls-tree -l`로 전수 확보: 이미지 166개 총 406.8MB(300KB 이상 127개, 1MB 이상 91개). HTML/JS/CSS/JSON/XML/MD/SH 텍스트 참조 기준 참조됨 114개(234.7MB), 미참조 52개(172.1MB). 동적 경로 조립 코드는 발견되지 않았으나 외부 핫링크·SNS 공유 이미지일 수 있어 **미참조 파일은 삭제하지 않음**.
+- 미참조 1MB 이상 42개:
+- 14.53MB `images/darkteam.png`
+- 12.31MB `images/darknight.png`
+- 8.64MB `images/sistersquad2_banner.png`
+- 7.29MB `images/jeong_spritesheet.png`
+- 7.23MB `images/fairyteam.png`
+- 7.20MB `images/sistersquad1_banner.png`
+- 7.12MB `images/main-bg.png`
+- 6.59MB `images/sister01.png`
+- 6.46MB `images/chris04.jpg`
+- 5.97MB `images/sister03.png`
+- 5.40MB `images/brook.png`
+- 4.95MB `images/image.png`
+- 4.95MB `images/grandmagic.png`
+- 4.78MB `images/bookstore.jpg`
+- 4.76MB `images/darknight_spritesheet.png`
+- 4.03MB `images/angel.jpeg`
+- 3.26MB `images/magicbook.jpeg`
+- 3.18MB `images/magiccurling.png`
+- 2.98MB `images/town.jpg`
+- 2.95MB `images/goal.png`
+- 2.94MB `images/superyul.jpeg`
+- 2.72MB `images/superjung.jpeg`
+- 2.49MB `images/shout.png`
+- 2.38MB `images/dynamicomok.png`
+- 2.36MB `images/mom.jpeg`
+- 2.21MB `images/tutupupupipi.png`
+- 2.15MB `images/chris02.png`
+- 2.13MB `images/fairy.png`
+- 2.08MB `images/badukeasy.png`
+- 2.05MB `images/tetris.png`
+- 1.97MB `images/crown.jpg`
+- 1.96MB `images/guest.png`
+- 1.88MB `images/booktop.png`
+- 1.78MB `images/chris05.jpg`
+- 1.78MB `images/griffin-fire.png`
+- 1.71MB `images/griffin-ice.png`
+- 1.65MB `images/bluemarblegame.png`
+- 1.49MB `images/papa00.jpg`
+- 1.45MB `images/mom00.jpg`
+- 1.21MB `images/chris06.jpg`
+- 1.06MB `images/game_yul.png`
+- 1.01MB `images/game_jung.png`
+- 빌드 시뮬레이션(축소 자산으로 build-public.sh 전체 실행): 성공. 헤더/푸터 프리렌더, main.js?v=20261219-pwa, wallpaper og:image→wallpaper01-preview.webp, popo.jpg 표시본 교체, 300KB 임계값 변환, 저널 프레임 유지 확인. 전체 자산 빌드와 develop 배포 QA는 push 후 필요.
+- 저널 03에 실제 ISBN·쪽수 추가(d1792f9).

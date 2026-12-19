@@ -17,7 +17,7 @@ for page in Path('dist').glob('*.html'):
     html = re.sub(r'<(header|div) id="site-nav">.*?</\1>', lambda m: f'<{m[1]} id="site-nav" data-shared-prerendered="true">{header}</{m[1]}>', html, count=1, flags=re.S)
     html = re.sub(r'<div id="site-footer">.*?</div>', lambda m: f'<div id="site-footer" data-shared-prerendered="true">{footer}</div>', html, count=1, flags=re.S)
     # Refresh the shared script URL to prevent stale client translations.
-    html = re.sub(r'((?:/|\b)js/main\.js)(?:\?[^"\']*)?(?=["\'])', r'\1?v=20261219-adsense', html)
+    html = re.sub(r'((?:/|\b)js/main\.js)(?:\?[^"\']*)?(?=["\'])', r'\1?v=20261219-pwa', html)
     # Normalize the article-template skip link for both languages.
     html = html.replace('<a class="skip-to-main" href="#main-content">본문 바로가기</a>', '<a class="skip-to-main" href="#main-content"><span class="nav-label-ko" lang="ko">본문 바로가기</span><span class="nav-label-en" lang="en">Skip to content</span></a>')
     page.write_text(html, encoding='utf-8')
@@ -47,7 +47,7 @@ for html in Path("dist").glob("*.html"):
         rel = unquote(url.split("?")[0]).lstrip("/")
         if not rel.startswith(("images/", "assets/")) or "spritesheet" in rel.lower() or re.search(r"wallpaper0[1-9]\.png$", rel): return tag
         src = Path(rel)
-        if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 1000000: return tag
+        if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 300000: return tag
         out = Path("dist") / src.with_name(src.stem + src.suffix.replace(".", "-") + "-display.webp")
         try:
             if not out.exists():
@@ -62,6 +62,32 @@ for html in Path("dist").glob("*.html"):
             print("Preview skipped:", rel, exc)
             return tag
     updated = re.sub(r'<img\b[^>]*>', replace_img, original, flags=re.I)
+    # Same display-WebP treatment for social-share meta images (og:image /
+    # twitter:image), which the img pass above does not reach. Originals stay.
+    def replace_meta(match):
+        tag = match.group(0)
+        attr = re.search(r'\bcontent="(https://chrisleepapa\.com/[^"]+)"', tag)
+        if not attr: return tag
+        rel = unquote(attr.group(1).split("?")[0].removeprefix("https://chrisleepapa.com/"))
+        if not rel.startswith(("images/", "assets/")) or "spritesheet" in rel.lower(): return tag
+        src = Path(rel)
+        if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 300000: return tag
+        if re.search(r"wallpaper0[1-9]\.png$", rel):
+            out = Path("dist") / src.with_name(src.stem + "-preview.webp")
+        else:
+            out = Path("dist") / src.with_name(src.stem + src.suffix.replace(".", "-") + "-display.webp")
+        try:
+            if not out.exists():
+                with Image.open(src) as im:
+                    if getattr(im, "is_animated", False): return tag
+                    im.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+                    im.save(out, "WEBP", quality=85)
+            if out.stat().st_size >= src.stat().st_size: return tag
+            return tag[:attr.start(1)] + "https://chrisleepapa.com/" + quote(str(out.relative_to("dist")), safe="/") + tag[attr.end(1):]
+        except Exception as exc:
+            print("Meta preview skipped:", rel, exc)
+            return tag
+    updated = re.sub(r'<meta\b[^>]*(?:property="og:image"|name="twitter:image")[^>]*>', replace_meta, updated, flags=re.I)
     if updated != original: html.write_text(updated, encoding="utf-8")
 # Optimize large local CSS image URLs while preserving originals.
 def replace_background(match, base):
@@ -73,7 +99,7 @@ def replace_background(match, base):
     if not src.is_relative_to(root): return match.group(0)
     src = src.relative_to(root)
     if not src.parts or src.parts[0] not in ("images", "assets") or "spritesheet" in str(src).lower(): return match.group(0)
-    if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 1000000: return match.group(0)
+    if src.suffix.lower() not in (".png", ".jpg", ".jpeg") or not src.is_file() or src.stat().st_size < 300000: return match.group(0)
     out = Path("dist") / src.with_name(src.stem + src.suffix.replace(".", "-") + "-background.webp")
     try:
         if not out.exists():

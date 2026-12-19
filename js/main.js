@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  if (location.origin !== 'https://chrisleepapa.com') return;
+  if (location.origin !== 'https://chrisleepapa.com' || !/^\/(?:index\.html)?$/.test(location.pathname)) return;
 
   const standalone = window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)');
   const installedMode = () => standalone.matches || navigator.standalone === true;
@@ -43,6 +43,7 @@
   let nativeOffer = null;
   let detectedInstall = false;
   let manualReady = false;
+  let readingTimeElapsed = false;
   let dismissedThisPage = false;
   let instructionsOpen = false;
   let asking = false;
@@ -68,7 +69,7 @@
   function render() {
     const stored = readPreference();
     const manual = manualReady && manualHelp;
-    if (detectedInstall || installedMode() || dismissedThisPage || stored === 'already-added'
+    if (!readingTimeElapsed || detectedInstall || installedMode() || dismissedThisPage || stored === 'already-added'
       || Number(stored) > Date.now() || (!nativeOffer && !manual)) {
       hideCard();
       return;
@@ -152,12 +153,11 @@
   });
 
   async function start() {
-    if (manualHelp) {
-      window.setTimeout(() => {
-        manualReady = true;
-        render();
-      }, 1600);
-    }
+    window.setTimeout(() => {
+      readingTimeElapsed = true;
+      manualReady = manualHelp;
+      render();
+    }, 20000);
     try {
       const apps = await navigator.getInstalledRelatedApps?.();
       detectedInstall ||= apps?.some(app => app.platform === 'webapp'
@@ -198,14 +198,14 @@ let i18n={ko:{...BASE_I18N.ko},en:{...BASE_I18N.en}};
 
 function getSiteRoot(){const script=document.querySelector('script[src*="main.js"]');if(script&&script.src){try{return new URL('../',script.src).href}catch(_){}}return new URL('/',document.baseURI).href;}
 function getSiteFileUrl(file){return new URL(String(file).replace(/^\//,''),getSiteRoot()).href;}
-async function loadComponent(id,file){const target=document.getElementById(id);if(!target)return false;try{const response=await fetch(getSiteFileUrl(file),{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);target.innerHTML=await response.text();return true;}catch(error){console.warn(`[main.js] component load failed: ${file}`,error);return false;}}
+async function loadComponent(id,file){const target=document.getElementById(id);if(!target)return false;if(target.dataset.sharedPrerendered==='true')return true;try{const response=await fetch(getSiteFileUrl(file),{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);target.innerHTML=await response.text();return true;}catch(error){console.warn(`[main.js] component load failed: ${file}`,error);return false;}}
 function getSavedLanguage(){try{const saved=localStorage.getItem('pref-lang');return saved==='en'||saved==='ko'?saved:'ko';}catch(_){return'ko';}}
 function getCurrentPageKey(){let path=(window.location.pathname||'/').split('?')[0].split('#')[0].replace(/\/+$/,'');if(!path)return'index';return((path.split('/').pop()||'index').replace(/\.html$/i,'')||'index').toLowerCase();}
 function loadScriptOnce(src,id){if(id&&document.getElementById(id))return;if([...document.scripts].some(script=>script.src===new URL(src,document.baseURI).href))return;const script=document.createElement('script');if(id)script.id=id;script.src=src;script.defer=true;document.head.appendChild(script);}
 
 function normalizeInternalLinks(){
   const page=getCurrentPageKey();
-  if(/^journal(?:-\d+)?$/.test(page)){
+  if(/^journal(?:-[a-z0-9-]+)?$/.test(page)){
     document.querySelectorAll('a[href="book"],a[href="/book"],a[href="book/"]').forEach(link=>{
       link.setAttribute('href','/sistersquad-hub');
       if((link.textContent||'').toLowerCase().includes('book')) link.setAttribute('aria-label','SISTER SQUAD HUB — BOOK archive');
@@ -213,7 +213,7 @@ function normalizeInternalLinks(){
   }
   document.querySelectorAll('a.back-link').forEach(link=>{
     const text=(link.textContent||'').toLowerCase();
-    if(text.includes('journal') && /^journal(?:-\d+)?$/.test(page)) link.setAttribute('href','/journal');
+    if(text.includes('journal') && /^journal(?:-[a-z0-9-]+)?$/.test(page)) link.setAttribute('href','/journal');
   });
 }
 
@@ -223,13 +223,13 @@ function loadPageSpecificScripts(){const page=getCurrentPageKey();
   if(page==='music'||page==='movie') loadScriptOnce('/js/play-mobile-responsive.js?v=20260915-1');
   if(page==='sistersquad-hub'){const card=document.querySelector('.sq-links .sq-link:nth-child(1)');if(card)card.style.backgroundImage="url('/images/sistersquad1.png?v=20260828')";loadScriptOnce('/js/sistersquad-hub-i18n.js?v=20261117-seo','sistersquad-hub-i18n');return;}if(page==='sistersquad2'){loadScriptOnce('/js/sistersquad2-ost.js?v=20261115-language','sistersquad2-ost');return;}}
 
-async function loadComponents(){if(window.PAGE_I18N){i18n.ko={...BASE_I18N.ko,...(window.PAGE_I18N.ko||{})};i18n.en={...BASE_I18N.en,...(window.PAGE_I18N.en||{})};}/* Apply the saved language before waiting for async header/footer components. */setLanguage(currentLang);await Promise.all([loadComponent('site-nav','components/header.html?v=creative'),loadComponent('site-footer','components/footer.html?v=creative')]);/* Re-apply after async components so Home content and newly injected UI always use the saved language. */setLanguage(currentLang);initScrollProgress();initNavScroll();initActiveNavLink();initWorksNavigation();initLangDropdown();initThemeToggle();loadScriptOnce('/js/site-share.js?v=7','site-share-ui');initSecurity();normalizeInternalLinks();loadPageSpecificScripts();if(typeof window.onMainReady==='function')window.onMainReady();}
+async function loadComponents(){if(window.PAGE_I18N){i18n.ko={...BASE_I18N.ko,...(window.PAGE_I18N.ko||{})};i18n.en={...BASE_I18N.en,...(window.PAGE_I18N.en||{})};}/* Apply the saved language before waiting for async header/footer components. */setLanguage(currentLang);await Promise.all([loadComponent('site-nav','components/header.html?v=20261219'),loadComponent('site-footer','components/footer.html?v=20261219')]);/* Re-apply after async components so Home content and newly injected UI always use the saved language. */setLanguage(currentLang);initScrollProgress();initNavScroll();initActiveNavLink();initWorksNavigation();initLangDropdown();initThemeToggle();loadScriptOnce('/js/site-share.js?v=7','site-share-ui');initSecurity();normalizeInternalLinks();loadPageSpecificScripts();if(typeof window.onMainReady==='function')window.onMainReady();}
 function initScrollProgress(){const bar=document.getElementById('scroll-progress');if(!bar)return;const update=()=>{const scroll=window.scrollY||window.pageYOffset||0,max=document.documentElement.scrollHeight-window.innerHeight,percent=max>0?Math.max(0,Math.min(100,(scroll/max)*100)):0;bar.style.width=`${percent}%`;};window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();}
 function initNavScroll(){const nav=document.getElementById('main-nav');if(!nav)return;const update=()=>nav.classList.toggle('scrolled',(window.scrollY||0)>40);window.addEventListener('scroll',update,{passive:true});update();}
 function initWorksNavigation(){const desk=document.querySelector('.nav-works-wrapper'),trigger=document.querySelector('.nav-works-trigger'),mobile=document.getElementById('mobileWorksTrigger'),menu=document.getElementById('mobileWorksMenu'),close=document.getElementById('mobileWorksClose');if(!desk||!trigger||!mobile||!menu||!close)return;function closeAll(){desk.classList.remove('open');trigger.setAttribute('aria-expanded','false');menu.hidden=true;mobile.setAttribute('aria-expanded','false')}trigger.addEventListener('click',e=>{e.stopPropagation();const open=!desk.classList.contains('open');closeAll();if(open){desk.classList.add('open');trigger.setAttribute('aria-expanded','true')}});mobile.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;closeAll();if(open){menu.hidden=false;mobile.setAttribute('aria-expanded','true')}});close.addEventListener('click',closeAll);document.addEventListener('click',e=>{if(!desk.contains(e.target)&&!menu.contains(e.target)&&!mobile.contains(e.target))closeAll()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeAll))}
 function initActiveNavLink(){
   const page = getCurrentPageKey();
-  const journal = /^journal(?:-\d+)?$/.test(page);
+  const journal = /^journal(?:-[a-z0-9-]+)?$/.test(page);
   const work = /^(?:sistersquad(?:-hub|2)?|yul|jung|miracleshot|music|movie|wallpaper)$/.test(page);
   const section = journal ? 'journal' : work ? 'works' : page;
   function update(){
@@ -245,7 +245,9 @@ function initActiveNavLink(){
   if (page === 'index') window.addEventListener('hashchange', update);
 }
 function initLangDropdown(){[['langWrapper','langToggleBtn'],['mobileLangWrapper','mobileLangToggleBtn']].forEach(([wrapperId,toggleId])=>{const wrapper=document.getElementById(wrapperId),toggle=document.getElementById(toggleId);if(!wrapper||!toggle)return;toggle.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const open=!wrapper.classList.contains('active');document.querySelectorAll('.lang-dropdown-wrapper').forEach(w=>w.classList.remove('active'));wrapper.classList.toggle('active',open);toggle.setAttribute('aria-expanded',String(open));});wrapper.querySelectorAll('.lang-btn').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();setLanguage(button.dataset.lang);}));});document.addEventListener('click',event=>document.querySelectorAll('.lang-dropdown-wrapper').forEach(wrapper=>{if(!wrapper.contains(event.target)){wrapper.classList.remove('active');const toggle=wrapper.querySelector('.lang-current');if(toggle)toggle.setAttribute('aria-expanded','false');}}));}
-function setLanguage(lang){currentLang=i18n[lang]?lang:'ko';document.documentElement.lang=currentLang;try{localStorage.setItem('pref-lang',currentLang);}catch(_){}const pageDict=(window.PAGE_I18N&&window.PAGE_I18N[currentLang])||{};const dict={...(i18n[currentLang]||{}),...pageDict};document.querySelectorAll('[data-i18n]').forEach(element=>{const key=element.dataset.i18n;if(dict[key]!==undefined)element.innerHTML=dict[key];});['placeholder','aria-label','title','alt'].forEach(attribute=>{const marker='data-i18n-'+attribute;document.querySelectorAll('['+marker+']').forEach(element=>{const key=element.getAttribute(marker);if(dict[key]!==undefined)element.setAttribute(attribute,dict[key]);});});if(dict.meta_title)document.title=dict.meta_title;[['meta[name="description"]','meta_description'],['meta[property="og:title"]','og_title'],['meta[property="og:description"]','og_description'],['meta[name="twitter:title"]','twitter_title'],['meta[name="twitter:description"]','twitter_description']].forEach(([selector,key])=>{const element=document.querySelector(selector);if(element&&dict[key])element.setAttribute('content',dict[key]);});document.querySelectorAll('.lang-btn').forEach(button=>button.classList.toggle('active',button.dataset.lang===currentLang));const text=currentLang==='ko'?'KOR':'ENG',desktop=document.getElementById('currentLangText'),mobile=document.getElementById('mobileCurrentLangText');if(desktop)desktop.textContent=text;if(mobile)mobile.textContent=text;document.querySelectorAll('.lang-dropdown-wrapper').forEach(wrapper=>wrapper.classList.remove('active'));document.querySelectorAll('.lang-current').forEach(toggle=>toggle.setAttribute('aria-expanded','false'));if(typeof window.onLangChange==='function')window.onLangChange(currentLang);}
+const initialTranslations = new WeakMap();
+function originalValue(element, key, read){let fields=initialTranslations.get(element);if(!fields){fields={};initialTranslations.set(element,fields);}if(!Object.prototype.hasOwnProperty.call(fields,key))fields[key]=read();return fields[key];}
+function setLanguage(lang){currentLang=i18n[lang]?lang:'ko';document.documentElement.lang=currentLang;try{localStorage.setItem('pref-lang',currentLang);}catch(_){}const pageDict=(window.PAGE_I18N&&window.PAGE_I18N[currentLang])||{};const dict={...(i18n[currentLang]||{}),...pageDict};document.querySelectorAll('[data-i18n]').forEach(element=>{const key=element.dataset.i18n;const original=originalValue(element,'html',()=>element.innerHTML);if(dict[key]!==undefined)element.innerHTML=dict[key];else if(currentLang==='ko')element.innerHTML=original;});['placeholder','aria-label','title','alt'].forEach(attribute=>{const marker='data-i18n-'+attribute;document.querySelectorAll('['+marker+']').forEach(element=>{const key=element.getAttribute(marker);const original=originalValue(element,attribute,()=>element.getAttribute(attribute));if(dict[key]!==undefined)element.setAttribute(attribute,dict[key]);else if(currentLang==='ko'){if(original===null)element.removeAttribute(attribute);else element.setAttribute(attribute,original);}});});const originalTitle=originalValue(document,'title',()=>document.title);if(dict.meta_title)document.title=dict.meta_title;else if(currentLang==='ko')document.title=originalTitle;[['meta[name="description"]','meta_description'],['meta[property="og:title"]','og_title'],['meta[property="og:description"]','og_description'],['meta[name="twitter:title"]','twitter_title'],['meta[name="twitter:description"]','twitter_description']].forEach(([selector,key])=>{const element=document.querySelector(selector);if(element){const original=originalValue(element,'content',()=>element.getAttribute('content'));if(dict[key])element.setAttribute('content',dict[key]);else if(currentLang==='ko'&&original!==null)element.setAttribute('content',original);}});document.querySelectorAll('.lang-btn').forEach(button=>button.classList.toggle('active',button.dataset.lang===currentLang));const text=currentLang==='ko'?'KOR':'ENG',desktop=document.getElementById('currentLangText'),mobile=document.getElementById('mobileCurrentLangText');if(desktop)desktop.textContent=text;if(mobile)mobile.textContent=text;document.querySelectorAll('.lang-dropdown-wrapper').forEach(wrapper=>wrapper.classList.remove('active'));document.querySelectorAll('.lang-current').forEach(toggle=>toggle.setAttribute('aria-expanded','false'));if(typeof window.onLangChange==='function')window.onLangChange(currentLang);}
 window.setLanguage=setLanguage;
 function initThemeToggle(){
   const buttons=document.querySelectorAll('#themeToggleBtn,#mobileThemeToggleBtn');

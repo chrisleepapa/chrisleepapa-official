@@ -2,7 +2,7 @@
 set -euo pipefail
 
 mkdir -p dist
-cp -- ./*.html ads.txt manifest.json robots.txt sitemap.xml sw.js dist/
+cp -- ./*.html ads.txt manifest.json robots.txt sitemap.xml sw.js 7a6cee036ed6482b9ac4d89a35bf8f5f.txt dist/
 cp -R -- assets components css images js dist/
 
 # Render a single common navigation/footer into every standard page at build time.

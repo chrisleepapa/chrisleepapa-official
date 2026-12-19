@@ -200,6 +200,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .title { font-size: 2.2rem; }
 
         }
+
+.clp-skip{position:fixed;z-index:2147483001;left:12px;top:12px;padding:10px 15px;border-radius:8px;color:#fff;background:#202329;transform:translateY(-160%)}.clp-skip:focus{transform:translateY(0);outline:2px solid #b18a35;outline-offset:2px}html:not([lang="en"]) .clp-skip .nav-label-en,html[lang="en"] .clp-skip .nav-label-ko{display:none!important}
+
+.inquiry-compose{max-width:520px;margin:32px auto 0;padding:24px;background:var(--contact-paper);border:1px solid var(--contact-line);border-radius:18px;text-align:left}.inquiry-compose[hidden]{display:none!important}.inquiry-compose h2{color:var(--contact-ink);font-size:1.2rem;margin:0 0 10px}.inquiry-compose p{color:var(--contact-muted);font-size:.88rem;line-height:1.65;margin:0 0 16px}.inquiry-compose label{display:block;color:var(--contact-ink);font-weight:650;font-size:.9rem;margin:14px 0 7px}.inquiry-compose input,.inquiry-compose textarea{width:100%;min-width:0;background:var(--contact-soft);color:var(--contact-ink);border:1px solid var(--contact-line);border-radius:9px;padding:11px 12px;font-size:16px;line-height:1.5}.inquiry-compose textarea{min-height:125px;resize:vertical}.inquiry-compose input:focus,.inquiry-compose textarea:focus{outline:2px solid #b18a35;outline-offset:2px}.inquiry-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.inquiry-actions button{flex:1 1 150px;min-height:46px;border:1px solid #8c6a20;border-radius:9px;background:#8c6a20;color:#fff;padding:9px 12px;font-weight:650;cursor:pointer}.inquiry-actions button.secondary{background:var(--contact-soft);border-color:var(--contact-line);color:var(--contact-ink)}.inquiry-compose .inquiry-note{font-size:.8rem;margin:13px 0 0}.inquiry-note a{text-decoration:underline}@media(max-width:480px){.inquiry-compose{padding:18px}.inquiry-actions button{flex-basis:100%}}
     </style>
   <meta name="robots" content="index, follow">
   <meta name="twitter:card" content="summary_large_image">
@@ -215,10 +219,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
     <!-- ★ 공통 헤더 (components/header.html) -->
+    <a class="clp-skip" href="#main-content"><span class="nav-label-ko" lang="ko">본문 바로가기</span><span class="nav-label-en" lang="en">Skip to content</span></a>
     <div id="site-nav"></div>
 
     <!-- ── 본문 ── -->
-    <div class="page-wrapper">
+    <main class="page-wrapper" id="main-content" tabindex="-1">
 <div class="site-share-content-tools"><button class="site-share-page-action" type="button" data-site-share-action aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.5 10.8 7-4.2m-7 6.6 7 4.2"/></svg><span class="nav-label-ko" lang="ko">이 페이지 공유</span><span class="nav-label-en" lang="en">Share this page</span></button></div>
         <div class="glass-card">
             <h1 class="title" data-i18n="page_title">CONTACT</h1>
@@ -246,8 +251,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </section>
 
+<form class="inquiry-compose" id="contact-inquiry-form" hidden aria-labelledby="inquiry-title">
+<h2 id="inquiry-title"><span class="nav-label-ko" lang="ko">이메일 문의 작성</span><span class="nav-label-en" lang="en">Compose an inquiry</span></h2>
+<p><span class="nav-label-ko" lang="ko">제목과 문의 내용을 작성하면 메일 앱에서 이어서 보낼 수 있습니다.</span><span class="nav-label-en" lang="en">Write a subject and message, then continue in your email app.</span></p>
+<label for="inquiry-subject"><span class="nav-label-ko" lang="ko">제목</span><span class="nav-label-en" lang="en">Subject</span></label><input id="inquiry-subject" type="text" maxlength="120" required autocomplete="off">
+<label for="inquiry-message"><span class="nav-label-ko" lang="ko">문의 내용</span><span class="nav-label-en" lang="en">Message</span></label><textarea id="inquiry-message" rows="5" maxlength="700" required></textarea>
+<div class="inquiry-actions"><button type="submit"><span class="nav-label-ko" lang="ko">메일 앱에서 작성 계속</span><span class="nav-label-en" lang="en">Continue in email app</span></button><button type="button" class="secondary" id="inquiry-copy"><span class="nav-label-ko" lang="ko">문의 내용 복사</span><span class="nav-label-en" lang="en">Copy message</span></button></div>
+<p class="inquiry-note"><span class="nav-label-ko" lang="ko">이 화면에서 메일이 자동 발송되거나 문의 내용이 사이트에 저장되지 않습니다. 메일 앱에서 직접 발송해 주세요.</span><span class="nav-label-en" lang="en">This form does not send email automatically or store your message on the site. Send it yourself in your email app.</span> <a href="/privacy"><span class="nav-label-ko" lang="ko">개인정보처리방침</span><span class="nav-label-en" lang="en">Privacy policy</span></a></p><p id="inquiry-status" class="inquiry-note" role="status" aria-live="polite"></p>
+</form>
+
         </div>
-    </div>
+    </main>
 
     <!-- ★ 공통 푸터 (components/footer.html) -->
     <div id="site-footer"></div>
@@ -309,5 +323,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ★ 공통 스크립트 -->
     <script src="js/main.js?v=20261119-content-share"></script>
 
+<script id="inquiry-composer-script">
+(function(){'use strict';
+var form=document.getElementById('contact-inquiry-form'); if(!form)return;
+var subject=document.getElementById('inquiry-subject'),message=document.getElementById('inquiry-message'),status=document.getElementById('inquiry-status'),copy=document.getElementById('inquiry-copy');
+function note(ko,en){status.textContent=document.documentElement.lang==='en'?en:ko;}
+form.addEventListener('submit',function(e){e.preventDefault();if(!subject.value.trim()||!message.value.trim()){note('제목과 문의 내용을 입력해 주세요.','Please enter a subject and message.');return;}
+var url='mailto:papamunglog@gmail.com?subject='+encodeURIComponent(subject.value.trim().replace(/[\r\n]+/g,' '))+'&body='+encodeURIComponent(message.value.trim());
+note('메일 앱이 열리면 내용을 확인한 뒤 직접 발송해 주세요. 앱이 열리지 않으면 문의 내용을 복사해 이메일로 보내 주세요.','Review and send the message in your email app. If it does not open, copy your message and email it directly.');window.location.href=url;});
+copy.addEventListener('click',async function(){if(!message.value.trim()){note('복사할 문의 내용을 입력해 주세요.','Enter a message to copy.');return;}try{await navigator.clipboard.writeText(message.value);note('문의 내용을 복사했습니다.','Message copied.');}catch(_){message.focus();message.select();note('문의 내용을 선택했습니다. 복사해 주세요.','The message is selected. Please copy it.');}});form.hidden=false;
+})();
+</script>
 </body>
 </html>

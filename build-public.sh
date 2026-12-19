@@ -18,6 +18,8 @@ for page in Path('dist').glob('*.html'):
     html = re.sub(r'<div id="site-footer">.*?</div>', lambda m: f'<div id="site-footer" data-shared-prerendered="true">{footer}</div>', html, count=1, flags=re.S)
     # Refresh the shared script URL to prevent stale client translations.
     html = re.sub(r'((?:/|\b)js/main\.js)(?:\?[^"\']*)?(?=["\'])', r'\1?v=20261219-adsense', html)
+    # Normalize the article-template skip link for both languages.
+    html = html.replace('<a class="skip-to-main" href="#main-content">본문 바로가기</a>', '<a class="skip-to-main" href="#main-content"><span class="nav-label-ko" lang="ko">본문 바로가기</span><span class="nav-label-en" lang="en">Skip to content</span></a>')
     page.write_text(html, encoding='utf-8')
 PY
 

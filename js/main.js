@@ -21,7 +21,7 @@
   const copy = {
     ko: {
       title: '홈 화면에 추가', description: '아이콘을 눌러 바로 열어 보세요.',
-      install: '추가하기', later: '나중에', installed: '이미 추가했어요',
+      install: '추가하기', later: '나중에', installed: '이미 추가했어요', close: '홈 화면 추가 안내 닫기',
       ios: 'Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜고 추가하세요.',
       iosExternal: '이 페이지를 Safari에서 열고, 공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.',
       android: '브라우저 메뉴에서 ‘홈 화면에 추가’, ‘앱 설치’ 또는 ‘설치 및 바로가기 만들기’를 선택하세요.',
@@ -30,7 +30,7 @@
     },
     en: {
       title: 'Add to your home screen', description: 'Open it in one tap from its icon.',
-      install: 'Add app', later: 'Not now', installed: 'Already added',
+      install: 'Add app', later: 'Not now', installed: 'Already added', close: 'Dismiss add-to-home-screen prompt',
       ios: 'In Safari, open Share and choose Add to Home Screen. Turn on Open as Web App if shown, then tap Add.',
       iosExternal: 'Open this page in Safari, then open Share and choose Add to Home Screen.',
       android: 'Open the browser menu and choose Add to Home screen, Install app, or Install and create shortcut.',
@@ -69,7 +69,8 @@
   function render() {
     const stored = readPreference();
     const manual = manualReady && manualHelp;
-    if (!readingTimeElapsed || detectedInstall || installedMode() || dismissedThisPage || stored === 'already-added'
+    const promoOpen = document.getElementById('ss-promo')?.hidden === false;
+    if (!readingTimeElapsed || detectedInstall || installedMode() || dismissedThisPage || promoOpen || stored === 'already-added'
       || Number(stored) > Date.now() || (!nativeOffer && !manual)) {
       hideCard();
       return;
@@ -83,6 +84,7 @@
     parts.add.textContent = words.install;
     parts.later.textContent = words.later;
     parts.installed.textContent = words.installed;
+    parts.close.setAttribute('aria-label', words.close);
     parts.help.textContent = words[manualHelp] || '';
     parts.help.hidden = !manual || !instructionsOpen;
     parts.installed.hidden = !manual;
@@ -118,7 +120,8 @@
     card.className = 'home-install home-install--creative';
     card.setAttribute('aria-labelledby', 'home-install-title');
     card.hidden = true;
-    card.innerHTML = '<img class="home-install-icon" alt="" width="44" height="44">'
+    card.innerHTML = '<button class="home-install-close" type="button" aria-label="">\u00d7</button>'
+      + '<img class="home-install-icon" alt="" width="44" height="44">'
       + '<div class="home-install-copy"><strong id="home-install-title"></strong><p></p></div>'
       + '<div class="home-install-actions"><button class="home-install-add" type="button"></button>'
       + '<button class="home-install-later" type="button"></button>'
@@ -128,13 +131,16 @@
     select('img').src = '/images/icon-192.png?v=studio-blue';
     parts = {
       title: select('strong'), description: select('.home-install-copy p'), add: select('.home-install-add'),
-      later: select('.home-install-later'), installed: select('.home-install-done'), help: select('.home-install-help')
+      later: select('.home-install-later'), installed: select('.home-install-done'), help: select('.home-install-help'), close: select('.home-install-close')
     };
     parts.add.addEventListener('click', add);
+    parts.close.addEventListener('click', () => dismiss());
     parts.later.addEventListener('click', () => dismiss());
     parts.installed.addEventListener('click', () => dismiss(true));
     document.body.append(card);
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    const promo = document.getElementById('ss-promo');
+    if (promo) new MutationObserver(render).observe(promo, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   window.addEventListener('beforeinstallprompt', event => {

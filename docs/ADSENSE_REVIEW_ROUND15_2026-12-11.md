@@ -469,3 +469,9 @@
 - 1.01MB `images/game_jung.png`
 - 빌드 시뮬레이션(축소 자산으로 build-public.sh 전체 실행): 성공. 헤더/푸터 프리렌더, main.js?v=20261219-pwa, wallpaper og:image→wallpaper01-preview.webp, popo.jpg 표시본 교체, 300KB 임계값 변환, 저널 프레임 유지 확인. 전체 자산 빌드와 develop 배포 QA는 push 후 필요.
 - 저널 03에 실제 ISBN·쪽수 추가(d1792f9).
+
+### R15-17 저널 번호 당기기 + 몰입형 디자인 (2026-12-20 KST, 로컬 develop)
+- 저널 09 삭제 후 번호 당김: 10→09(pov-video), 11→10(book-formats), 12→11(story-film), 13→12(popo), 14→13(site-navigation), 15→14(image-optimization), 16→15(robot-war). URL 슬러그 유지. journal.html 메타 16편→15편.
+- css/immersive.css 신설: hero-visual(큰 시네마틱 이미지+캡션 오버레이), 저널 카드 썸네일/호버, 주요 페이지 히어로 확대.
+- 저널 15편 중 14편에 큰 히어로 비주얼 적용(pov-video는 기존 포스터 유지), 목록 카드 15개 전부 아트워크 썸네일, 주요 7페이지 히어로 스케일 강화.
+- 검증: PAGE_I18N node 파싱, ld+json 파싱, 히어로 이미지 라이브 200. 브라우저 실기기 QA는 push 후 필요(미검증).

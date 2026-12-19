@@ -1,0 +1,31 @@
+/* Immersive visuals: large cinematic imagery shared across journals and main pages. */
+.hero-visual{position:relative;margin:26px 0 8px;border-radius:20px;overflow:hidden;border:1px solid var(--rule,var(--border,rgba(201,168,76,.25)));box-shadow:0 24px 60px rgba(0,0,0,.35);background:#0a0a0c}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero-visual figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;color:#f5f1e6;font-size:.86rem;line-height:1.55;background:linear-gradient(180deg,transparent,rgba(3,3,5,.82))}
+.hero-visual--portrait img{aspect-ratio:4/5;object-position:center 22%}
+@media(max-width:640px){.hero-visual{margin:20px 0 4px;border-radius:16px}.hero-visual img{aspect-ratio:4/3}.hero-visual--portrait img{aspect-ratio:3/4}}
+
+/* Journal list: cinematic cards with artwork */
+.journal-grid{gap:20px}
+.journal-card{overflow:hidden;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.journal-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.32)}
+.journal-card .card-thumb{display:block;margin:calc(-1 * clamp(15px,2vw,25px)) calc(-1 * clamp(15px,2vw,25px)) 16px;overflow:hidden}
+.journal-card .card-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.journal-card:hover .card-thumb img{transform:scale(1.05)}
+.journal-card--featured .card-thumb img{aspect-ratio:21/10}
+@media(max-width:640px){.journal-grid{gap:16px}.journal-card .card-thumb img{aspect-ratio:16/9}}
+
+/* Main pages: larger hero imagery and breathing room */
+.immersive-page section{scroll-margin-top:96px}
+.immersive-page .hero-visual{margin-top:18px}
+@media(prefers-reduced-motion:reduce){.journal-card,.journal-card .card-thumb img{transition:none}.journal-card:hover{transform:none}.journal-card:hover .card-thumb img{transform:none}}
+
+/* Main pages: more cinematic heroes and cards */
+.hero-art{height:clamp(460px,52vw,660px);border-radius:26px;box-shadow:0 32px 80px rgba(0,0,0,.4)}
+@media(max-width:760px){.hero-art{height:clamp(380px,86vw,520px)}}
+.work-card img,.music-cover img,.wallpaper-hero-media img{transition:transform .6s ease}
+.work-card:hover img,.music-cover:hover img{transform:scale(1.05)}
+.sq-hero{padding-top:72px}
+.shop-hero-art > .shop-hero-original{width:min(100%,520px);max-height:460px}
+@media(max-width:760px){.shop-hero-art > .shop-hero-original{width:min(100%,340px);max-height:340px}}
+.about-hero-art img{border-radius:22px;box-shadow:0 28px 64px rgba(0,0,0,.38)}

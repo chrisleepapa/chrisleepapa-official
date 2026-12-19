@@ -340,3 +340,60 @@ body.creator-home #site-footer footer {
   body.creator-home .archive-path:hover,
   body.creator-home .note-row:hover { transform: none; }
 }
+
+/* ---------- Force cinematic palette in both site themes ----------
+   common.css light-theme rules (html[data-theme="light"] body, [class*="card"])
+   outrank body.creator-home, so restate with higher specificity. */
+html[data-theme] body.creator-home {
+  --bg: #07070c;
+  --card-bg: #10101a;
+  --text: #f4f1ea;
+  --text-soft: rgba(244, 241, 234, .72);
+  --text-muted: rgba(244, 241, 234, .5);
+  --border: rgba(255, 255, 255, .14);
+  --border-strong: rgba(255, 210, 63, .4);
+  background:
+    radial-gradient(1100px 520px at 85% -5%, rgba(255, 210, 63, .13), transparent 60%),
+    radial-gradient(900px 560px at -10% 32%, rgba(139, 123, 255, .14), transparent 60%),
+    radial-gradient(800px 480px at 110% 68%, rgba(255, 92, 57, .10), transparent 60%),
+    #07070c;
+  color: #f4f1ea;
+}
+html[data-theme] body.creator-home .creator-section-heading h2,
+html[data-theme] body.creator-home .creator-intro h2,
+html[data-theme] body.creator-home .work-copy h3,
+html[data-theme] body.creator-home .note-copy h3,
+html[data-theme] body.creator-home .archive-path h3 {
+  color: #f4f1ea;
+}
+html[data-theme] body.creator-home .work-copy p,
+html[data-theme] body.creator-home .note-copy p,
+html[data-theme] body.creator-home .archive-path p,
+html[data-theme] body.creator-home .creator-intro p {
+  color: #b8b2a4;
+}
+html[data-theme] body.creator-home .work-card,
+html[data-theme] body.creator-home .archive-path,
+html[data-theme] body.creator-home .note-row {
+  color: #f4f1ea;
+}
+html[data-theme] body.creator-home #main-nav {
+  background: rgba(7, 7, 12, .92);
+  border-bottom-color: rgba(255, 210, 63, .22);
+  backdrop-filter: blur(16px);
+}
+html[data-theme] body.creator-home .brand-logo-main { color: #f4f1ea; }
+html[data-theme] body.creator-home .brand-logo-sub { color: rgba(255, 210, 63, .75); }
+html[data-theme] body.creator-home .desktop-nav-link { color: rgba(244, 241, 234, .78); }
+html[data-theme] body.creator-home .desktop-nav-link:hover,
+html[data-theme] body.creator-home .desktop-nav-link.active { color: #ffd23f; }
+html[data-theme] body.creator-home .lang-current,
+html[data-theme] body.creator-home .share-trigger,
+html[data-theme] body.creator-home .theme-toggle { color: rgba(244, 241, 234, .85); }
+html[data-theme] body.creator-home .mobile-bottom-nav {
+  background: rgba(7, 7, 12, .96);
+  border-top-color: rgba(255, 210, 63, .25);
+}
+html[data-theme] body.creator-home .mobile-nav-item { color: rgba(244, 241, 234, .55); }
+html[data-theme] body.creator-home .mobile-nav-item.active,
+html[data-theme] body.creator-home .mobile-nav-item:hover { color: #ffd23f; }

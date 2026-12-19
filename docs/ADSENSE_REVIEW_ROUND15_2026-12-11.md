@@ -366,3 +366,40 @@
 ## R15-12 SHOP 영문판 OST 버튼 직접 연결 (2026-12-12)
 - 사용자 정정 요청에 따라 shop.html의 1·2권 영문판 OST 버튼을 중간 공유 페이지 대신 사용자 제공 각 유튜브 재생목록으로 직접 연결, 새 탭 target=_blank rel=noopener noreferrer 및 한/영 라벨 영문판 OST/English OST. 두 Amazon href·동일 CSS 및 다른 콘텐츠 유지. develop 105e7d5ad9431e6c3a7e0e07366bbf27513879b5; Vercel dpl_HVEbdUarDr9K18iukK2rqfeJQnBQ READY.
 - 공개 개발 PC 1363×936에서 1·2권 구매 다이얼로그→영문판 탭 클릭, 각각 Amazon·영문판 OST 버튼 44px 높이 및 정확한 href 확인. OST 버튼 각각 실제 클릭 후 유튜브 새 탭 2개 생성 및 도착 URL playlist ID와 제목 SISTER SQUAD(Amazing Sisters). EP01. Eng / SISTER SQUAD. EP02. THE CURSE_ENG (The Soundtrack to the Book) 일치 확인. 음원 실제 재생 미실시, 모바일 검증 환경 제한 유지. 직전 즉시 운영 적용 지시와 정정 요청에 따른 링크만 수정하는 동일 배치로 승격.
+
+- 운영 PR #212 merge 5985a960925331e2f0d3dcab0bd6f1e310505e07, Vercel dpl_7H8mZE9wkr3cqgz8nrFqPahjsC5L READY. 운영 PC SHOP 1·2권 영문판 버튼 높이44px/새 탭/제공값 href 확인, 각 실제 클릭으로 유튜브 앨범 EP01 Eng 및 EP02 THE CURSE_ENG 제목과 정확한 playlist ID 도착 확인. 중간 페이지 없음. 음원 재생과 모바일 실기기 미검증, 광고 설정/구매 링크 변경 없음.
+
+## R15-13 GSC·Ahrefs·Gemini 통합 정비 (2026-12-19)
+- 사용자 승인 범위: 공식 chrisleepapa.com만. FaithDay/앱, AdSense 심사 신청·취소·광고 설정, Google 색인 요청 변경 없음. 12/19 기존 사이트맵 재제출 후 발견 33개는 색인 완료 수 아님. 12/17 Ahrefs 44 URL/83점/35 errors/20 warnings/36 notices는 과거 스냅샷이며 신규 크롤링 미확인.
+- 기준 main 919839936a9c39118e7d2b218af3454cd212e8c4; develop 19aea2808d0f5d84b3d1316b51be8a9147f53be4은 main보다 89 commits behind/2 ahead. develop 고유 index business-profile-verification 메타는 main에 이미 포함되어 있고, 고유 운영 검증 문서 PR #212 로그는 보존. main의 모든 소스/자산을 기반으로 두 부모를 가진 develop 병합 커밋 생성, force push 없음.
+- 실제 운영 curl: 구 Vercel root 301 → 공식 root; 구 Vercel /journal-7 첫 301 → 공식 /journal-7 → 최종 /journal-6 HTTP 200 (2 redirects). Vercel Domains의 구 Vercel host 301 및 www 308 설정 확인, 작동하는 설정 유지. vercel.json 구 host /journal-7 직접 목적지 규칙을 catch-all 앞에 추가; 도메인 레벨 301이 선행하면 과거 별칭 2 hop은 유지됨. URL 무관 홈 리디렉션/robots 차단 없음. 기존 404와 12/17 보고서 개별 URL 목록 아직 미대조.
+- 33개 sitemap 소스 canonical/og:url 전수 일치, title/description 각각 33개 고유. 자체 기준 70자 미만 14개 description을 각각 94~108자 한글 및 140~154자 영문으로 내용에 맞게 정비(쇼핑 페이지 기존 한글 전용). journal-1~6 모두 실제 최초 소스 이력 대조: 1~3 2026-08-25 최초 기록(정확한 게시 시각은 별도 미확인), 4 기존 신앙 글을 캐릭터 제작기로 교체한 2026-09-11 커밋, 5 최초 2026-08-28, 6 KDP 공개 2026-11-15. 16편 datePublished/dateModified, HTML time 및 JSON-LD 설명/URL 일치; 16편 현재 수정일 12/19. 신규 10편 원래 게시 날짜 유지. journal 목록 CollectionPage/ItemList, 폐기된 중복 Journal 6 신앙 번역 키 제거; 원래 글과 링크/GA/GTM/광고/원본 이미지 유지. Article 대표 이미지 중 기입 가능한 작품 관련 기존 1권 표지/인물 삽화/포포 이미지 사용, 실제 새 원본 제작 증빙은 추가하지 않음. sitemap lastmod 실제 변경 21 URL에 반영; 불확실한 12 URL은 공란 유지.
+- 배포 전 로컬 정적 HTMLParser/JSON/XML 검증 33/33 canonical, 33/33 og:url, 33/33 unique description/title, 16/16 Article, 16/16 표시 날짜 일치, 인라인 i18n node --check 및 journal-i18n.js node --check PASS. 브라우저 실행 파일 /usr/lib/chromium/chromium 부재로 로컬 Playwright 실행 불가; 개발 실제 HTTP 및 공개 데스크톱/모바일 브라우저 검증 후 승격. 영향 HTML은 저널 목록/16편/privacy/terms/shopping. 외부 제휴 구매 링크 자동 클릭 금지. 신규 외부 창작 증거·법률/CMP 계정 상태는 미확인. Pending development deployment and release QA; main 아직 미변경.
+
+### R15-13A 개발 검증 및 실제 GSC URL 분류
+- develop 72e5a142c84ee8a5e2f922b8a914a5485ec2486e / dpl_GVa17M3W2MUvbR88u41iv8j3MfNK READY. 비로그인 격리 브라우저 PC 1363×936, 모바일 390×844 각 20/20 실제 로딩, 공통 nav/footer, 가로 넘침 0, X-Robots-Tag noindex,nofollow 40/40. 모바일 실제 스크롤→16개 이미지 decode 성공. 저널4/이미지 최적화 PC 및 모바일 KOR→ENG→KOR 전환, 날짜 유지/설명 변경/제목 복원 확인. 본문 미디어 링크 및 제휴 링크 변경 0, 신규 재생 대상 없음; 제휴 구매/광고 클릭 안 함. 실제 영상 전수 재생 재검증 범위 제외. 운영 기준 사이트맵 33/33 HTTP200, robots/sitemap/ads 3/3 HTTP200, 임의 경로 진짜 404 확인.
+| 개발 URL | PC/모바일 HTTP | 날짜 | meta ko | 레이아웃 |
+|---|---|---|---|---|
+| /journal | 200/200 | 해당 없음 | 103자 | PASS |
+| /journal-1 | 200/200 | 2026-08-25 / 2026-12-19 | 99자 | PASS |
+| /journal-2 | 200/200 | 2026-08-25 / 2026-12-19 | 85자 | PASS |
+| /journal-3 | 200/200 | 2026-08-25 / 2026-12-19 | 101자 | PASS |
+| /journal-4 | 200/200 | 2026-09-11 / 2026-12-19 | 86자 | PASS |
+| /journal-5 | 200/200 | 2026-08-28 / 2026-12-19 | 74자 | PASS |
+| /journal-6 | 200/200 | 2026-11-15 / 2026-12-19 | 90자 | PASS |
+| /journal-english-edition | 200/200 | 2026-12-19 | 97자 | PASS |
+| /journal-soundtrack | 200/200 | 2026-12-19 | 97자 | PASS |
+| /journal-three-vocal-roles | 200/200 | 2026-12-19 | 72자 | PASS |
+| /journal-pov-video | 200/200 | 2026-12-19 | 97자 | PASS |
+| /journal-book-formats | 200/200 | 2026-12-19 | 106자 | PASS |
+| /journal-story-film | 200/200 | 2026-12-19 | 107자 | PASS |
+| /journal-popo-storyboard | 200/200 | 2026-12-19 | 98자 | PASS |
+| /journal-site-navigation | 200/200 | 2026-12-19 | 94자 | PASS |
+| /journal-image-optimization | 200/200 | 2026-12-19 | 108자 | PASS |
+| /journal-robot-war-story | 200/200 | 2026-12-19 | 106자 | PASS |
+| /privacy | 200/200 | 해당 없음 | 107자 | PASS |
+| /terms | 200/200 | 해당 없음 | 101자 | PASS |
+| /shopping | 200/200 | 해당 없음 | 108자 | PASS |
+- GSC 실제 관리자 12/14 보고서: 공식 도메인 전체 66 indexed/256 excluded(별도 서비스 및 과거 주소 포함). 404 17개=삭제 hymn PDF 14, /tutupupupipi 운영·개발 2, /bible 1; 실제 17/17 HTTP404(정상적인 폐기 주소). 다른 canonical 1=/worship 최종 11/9, 실제 404. 리디렉션 7개 중 index.html/music.html?album=6rZBdEFTJ5mLwINtn9C8KZ/http apex/http www/https www/jung.html 6개 최종 200, 개발 worship_eng 404로 폐기 정상. http www 2 hop HTTPS 전환. 제출 sitemap 33 URLs 성공 확인.
+- 구 Vercel GSC 12/14 보고서 4 indexed/18 excluded, 사이트가 chrisleepapa.com으로 이전 중 표시; 타 canonical 2: /journal-2(최종 크롤 9/29), /jung(8/28) 실제 각각 301 한 번 후 공식 200. 404 3=/booktop,/worship,/book 모두 공식 도메인 404로 이동. /booktop 삭제 게임(7dcc815), /worship 폐기 콘텐츠 유지. /book의 삭제 전 실제 Books & Universe 페이지(38256976)에서 SS1/SS2/MIRACLE SHOT 링크 확인; 현재 동일 책 소개와 판매처가 있는 /shop으로만 308 추가. 구 도메인 전역 301 우선이므로 /book도 최대 2 hop 후 목적지. 기존 도메인 설정 변경 없음. GSC 검증 요청/색인 요청/AdSense 신청 없음.
+- 사이트맵의 나머지 12 URL은 실제 main Git 파일별 수정 이력 중 주요 콘텐츠/링크/갤러리/사용성 조치 일자를 KST로 반영(index:2026-12-19, music:2026-12-19, wallpaper:2026-12-19, sistersquad-hub:2026-12-12, sistersquad:2026-12-11, sistersquad2:2026-12-19, yul:2026-12-12, jung:2026-12-12, sistersquad-share:2026-12-12, miracleshot:2026-12-12, shop:2026-12-12, about:2026-12-11). 33/33 lastmod. 모든 URL을 오늘 날짜로 허위 갱신하지 않음. develop 후속 /book 리디렉션 및 sitemap 검증 대기. Ahrefs URL별 새 크롤링 및 CMP 미확인 유지.

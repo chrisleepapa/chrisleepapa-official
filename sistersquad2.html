@@ -1006,10 +1006,11 @@ body.ss2-video-open{overflow:hidden}
                 event.preventDefault();
                 title.textContent = clip.querySelector('strong').innerText;
                 dialog.showModal();
-                const frame = document.createElement('video');
+                const frame = document.createElement('iframe');
                 frame.title = title.textContent;
-                frame.controls = true; frame.playsInline = true; frame.autoplay = true;
-                frame.src = 'https://drive.google.com/uc?export=download&id=' + clip.dataset.driveId;
+                frame.allow = 'autoplay; fullscreen';
+                frame.allowFullscreen = true;
+                frame.src = 'https://drive.google.com/file/d/' + clip.dataset.driveId + '/preview';
                 player.replaceChildren(frame);
             });
             const story = document.getElementById('ss2-story-player');

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOP — CHRIS LEE.PAPA</title>
+<meta name="description" content="Chris LEE.PAPA 공식 스토어. 오리지널 음원, SISTER SQUAD, MIRACLE SHOT, 도서와 이모티콘을 만나보세요. 한국어판과 영문판의 책 구매처, 권별 OST 감상 링크와 디지털 작품을 확인할 수 있습니다.">
+<script>(function(){try{var t=localStorage.getItem('clp-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';var l=localStorage.getItem('pref-lang');document.documentElement.lang=(l==='en')?'en':'ko';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 12px}
+.rail::-webkit-scrollbar{display:none}.rail>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.p-card .cover{width:100%;aspect-ratio:1/1;object-fit:cover}
+.p-card .book-cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--paper);padding:20px;box-sizing:border-box}
+.p-card .sticker{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.p-card .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.p-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.p-body h3{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--ink)}
+.p-body p{color:var(--muted);font-size:.95rem;line-height:1.7}
+.p-body .btn{margin-top:auto;text-align:center}
+.price{font-size:1.7rem;font-weight:900;color:var(--ink);line-height:1.2}
+.price small{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-top:4px}
+.num{font-family:var(--serif);font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1.1}
+.hero-art{margin-top:36px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero-art img{max-height:420px;width:auto;max-width:100%;object-fit:contain}
+.hero-art figcaption{font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--muted);text-align:center}
+.hero-photo{margin-top:36px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.hero-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.index-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.endnote{color:var(--muted);font-size:.92rem}
+dialog.p-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;width:min(620px,calc(100% - 32px));max-height:85dvh;overflow:auto;margin:auto}
+dialog.p-dialog::backdrop{background:rgba(0,0,0,.65)}
+.p-dialog h3{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin-bottom:6px}
+.p-dialog .sub{color:var(--muted);margin-bottom:8px}
+.edition{border-top:1px solid var(--line);padding:18px 0}
+.edition h4{font-size:1.05rem;margin-bottom:6px;color:var(--ink)}
+.edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
+.dialog-close{display:block;margin:0 0 14px auto}
+@media(max-width:760px){.rail{gap:14px}.rail>*{flex-basis:78%}.p-body{padding:20px}.hero-art{padding:20px}}
+</style>
+</head>
+<body class="home-v3">
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">CHRIS LEE.PAPA</a>
+<nav class="main-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><a href="/works" data-ko="작품" data-en="Works">작품</a><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a><a class="shop-link" href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a></nav>
+<div class="header-tools">
+<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
+<button class="tool-btn lang-btn" id="langToggleBtn" type="button" aria-label="Switch language"><span id="currentLangText">KOR</span><span aria-hidden="true">▾</span></button>
+</div>
+</div></header>
+<main>
+
+<section class="page-hero"><div class="wrap">
+<p class="eyebrow">Official Store · Chris Lee.Papa</p>
+<h1><span data-ko="공식<br>스토어" data-en="Official<br>Store">공식<br>스토어</span></h1>
+<p class="lead"><span data-ko="Chris LEE.PAPA의 오리지널 음악, 이야기와 창작 상품을 만나보세요. 대표작 SISTER SQUAD 2 〈저주받은 요정마을〉부터 디지털 음원과 이모티콘까지 한곳에 모았습니다." data-en="Discover original music, books and creative products by Chris LEE.PAPA, from SISTER SQUAD 2 to digital albums and stickers.">Chris LEE.PAPA의 오리지널 음악, 이야기와 창작 상품을 만나보세요. 대표작 SISTER SQUAD 2 〈저주받은 요정마을〉부터 디지털 음원과 이모티콘까지 한곳에 모았습니다.</span></p>
+<div class="hero-actions">
+<a class="btn btn-accent" href="#shop-sister-squad-2"><span data-ko="2권 구매처 보기 ↓" data-en="Find Book 2 at a bookstore ↓">2권 구매처 보기 ↓</span></a>
+<a class="btn btn-ghost" href="/sistersquad2"><span data-ko="작품 소개 보기 ↗" data-en="Explore the book ↗">작품 소개 보기 ↗</span></a>
+<a class="btn btn-ghost" href="/shopping"><span data-ko="쇼핑 파트너스 ↗" data-en="Shopping Partners ↗">쇼핑 파트너스 ↗</span></a></div>
+<div class="index-row">
+<a class="chip" href="#shop-music-title-section"><span data-ko="디지털 음원" data-en="Digital Music">디지털 음원</span></a>
+<a class="chip" href="#shop-books-title"><span data-ko="도서 컬렉션" data-en="Books">도서 컬렉션</span></a>
+<a class="chip" href="#shop-sister-squad">SISTER SQUAD 1</a><a class="chip" href="#shop-sister-squad-2">SISTER SQUAD 2</a>
+<a class="chip" href="#shop-miracle-shot">MIRACLE SHOT</a>
+<a class="chip" href="#ogq-market"><span data-ko="이모티콘 · OGQ 마켓" data-en="Stickers · OGQ Market">이모티콘 · OGQ 마켓</span></a></div>
+<figure class="hero-art"><img src="/assets/shop/sistersquad_book.png" alt="SISTER SQUAD" fetchpriority="high"><figcaption>SISTER SQUAD 2 · <span data-ko="저주받은 요정마을" data-en="The Cursed Fairy Village">저주받은 요정마을</span></figcaption></figure>
+</div></section>
+<div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>MUSIC ✦ BOOKS ✦ STICKERS ✦ OFFICIAL STORE ✦&nbsp;</span><span>MUSIC ✦ BOOKS ✦ STICKERS ✦ OFFICIAL STORE ✦&nbsp;</span></div></div>
+<section class="page-section" id="shop-music-title-section"><div class="wrap">
+<div class="section-head"><h2><span data-ko="디지털 음원" data-en="Digital Music">디지털 음원</span></h2></div>
+<div class="rail">
+<article class="p-card"><a href="https://ko-fi.com/s/5567019059" target="_blank" rel="noopener noreferrer"><img class="cover" src="/assets/shop/Christmas%20Song%20Chrisleepapa.png" alt="Christmas Music Collection Vol. 1" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="시즌 추천 · 디지털 음원" data-en="SEASONAL PICK · DIGITAL MUSIC">시즌 추천 · 디지털 음원</span></p><h3>Christmas Music Collection Vol. 1</h3>
+<p class="meta"><span data-ko="13곡 · 40분 · WAV · ZIP" data-en="13 TRACKS · 40 MIN · WAV · ZIP">13곡 · 40분 · WAV · ZIP</span></p>
+<p><span data-ko="따뜻한 크리스마스를 위한 오리지널 음악 13곡. 고음질 WAV 앨범을 소장하세요." data-en="Own 13 original Christmas songs in lossless WAV format.">따뜻한 크리스마스를 위한 오리지널 음악 13곡. 고음질 WAV 앨범을 소장하세요.</span></p>
+<p class="price">$4.99<small><span data-ko="USD / 13곡 전체" data-en="USD / Full album">USD / 13곡 전체</span></small></p>
+<a class="btn btn-accent" href="https://ko-fi.com/s/5567019059" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy full album ↗">전체 앨범 구매 ↗</span></a>
+<div class="chip-row"><a class="chip" href="https://open.spotify.com/track/1dKGdbacsZuCul7XvdkEBl" target="_blank" rel="noopener noreferrer"><span data-ko="대표곡 미리듣기 ↗" data-en="Preview on Spotify ↗">대표곡 미리듣기 ↗</span></a><a class="chip" href="https://youtu.be/YcOI2d3vOs4" target="_blank" rel="noopener noreferrer"><span data-ko="플레이리스트 감상 ↗" data-en="Listen on PAPA RADIO ↗">플레이리스트 감상 ↗</span></a></div>
+<p><span data-ko="Ko-fi에서 결제 및 다운로드 · 개인 감상용" data-en="Checkout and download via Ko-fi · Personal listening only">Ko-fi에서 결제 및 다운로드 · 개인 감상용</span></p>
+</div></article>
+<article class="p-card"><a href="https://ko-fi.com/s/0c486fd483" target="_blank" rel="noopener noreferrer"><img class="cover" src="https://i.ytimg.com/vi/5u8tbC-QutU/hqdefault.jpg" alt="Whispers of Worship — Chris LEE.PAPA" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="신규 앨범 · 디지털 음원" data-en="NEW ALBUM · DIGITAL MUSIC">신규 앨범 · 디지털 음원</span></p><h3>Whispers of Worship</h3>
+<p class="meta"><span data-ko="17곡 · 60분 · WAV · ZIP" data-en="17 TRACKS · 1 HOUR · WAV · ZIP">17곡 · 60분 · WAV · ZIP</span></p>
+<p><span data-ko="하나님과 함께하는 평온한 시간. 기도와 묵상, 성경 읽기를 위한 은혜로운 찬양 연주곡 17곡을 소장하세요." data-en="Peaceful moments with God. Own 17 beautiful worship instrumentals for prayer, devotion and Bible reading.">하나님과 함께하는 평온한 시간. 기도와 묵상, 성경 읽기를 위한 은혜로운 찬양 연주곡 17곡을 소장하세요.</span></p>
+<p class="price">$4.99<small><span data-ko="USD / 17곡 전체" data-en="USD / Full album">USD / 17곡 전체</span></small></p>
+<a class="btn btn-accent" href="https://ko-fi.com/s/0c486fd483" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy full album ↗">전체 앨범 구매 ↗</span></a>
+<div class="chip-row"><a class="chip" href="https://youtu.be/5u8tbC-QutU" target="_blank" rel="noopener noreferrer"><span data-ko="플레이리스트 감상 ↗" data-en="Listen on PAPA RADIO ↗">플레이리스트 감상 ↗</span></a></div>
+<p><span data-ko="Ko-fi에서 결제 및 다운로드 · 개인 감상용" data-en="Checkout and download via Ko-fi · Personal listening only">Ko-fi에서 결제 및 다운로드 · 개인 감상용</span></p>
+</div></article>
+<article class="p-card"><a href="https://ko-fi.com/s/6d4833e948" target="_blank" rel="noopener noreferrer"><img class="cover" src="/assets/shop/shout_look_to_him.png" alt="SHOUT! &amp; LOOK TO HIM — English Worship Collection" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="신규 앨범 · 디지털 음원" data-en="NEW ALBUM · DIGITAL MUSIC">신규 앨범 · 디지털 음원</span></p><h3>SHOUT! &amp; LOOK TO HIM</h3>
+<p class="meta"><span data-ko="25곡 · 93분 · WAV · ZIP" data-en="25 TRACKS · 93 MIN 37 SEC · WAV · ZIP">25곡 · 93분 · WAV · ZIP</span></p>
+<p><span data-ko="영어 찬양 1집과 2집을 한 앨범으로. 하나님을 향한 기쁨과 감사의 고백을 담은 영어 찬양 25곡을 소장하세요." data-en="Two albums. One faith. All for His Glory. Own 25 uplifting English worship and praise songs.">영어 찬양 1집과 2집을 한 앨범으로. 하나님을 향한 기쁨과 감사의 고백을 담은 영어 찬양 25곡을 소장하세요.</span></p>
+<p class="price">$4.99<small><span data-ko="USD / 25곡 전체" data-en="USD / Full collection">USD / 25곡 전체</span></small></p>
+<a class="btn btn-accent" href="https://ko-fi.com/s/6d4833e948" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy full album ↗">전체 앨범 구매 ↗</span></a>
+<div class="chip-row"><a class="chip" href="https://open.spotify.com/album/3XaG1yonPrJiyVPwExgVBm" target="_blank" rel="noopener noreferrer"><span data-ko="1집 Spotify 감상 ↗" data-en="Listen to Vol. 1 on Spotify ↗">1집 Spotify 감상 ↗</span></a></div>
+<p><span data-ko="Ko-fi에서 결제 및 다운로드 · 개인 감상용" data-en="Checkout and download via Ko-fi · Personal listening only">Ko-fi에서 결제 및 다운로드 · 개인 감상용</span></p>
+</div></article>
+</div></div></section>
+<section class="page-section" id="shop-books-title"><div class="wrap">
+<div class="section-head"><h2><span data-ko="도서 컬렉션" data-en="Books">도서 컬렉션</span></h2></div>
+<div class="rail">
+<article class="p-card" id="shop-sister-squad"><a href="/sistersquad"><img class="book-cover" src="/assets/shop/sister-squad-1.webp" alt="SISTER SQUAD 1" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="판타지 · 시리즈 1권" data-en="Fantasy · Book 1">판타지 · 시리즈 1권</span></p>
+<h3>SISTER SQUAD 1<br><span data-ko="놀라운 자매들" data-en="Amazing Sisters">놀라운 자매들</span></h3>
+<p><span data-ko="오래된 마법 책 ‘속삭이는 책’을 펼친 두 자매가 요정 마을로 들어가 어둠의 세력에 맞서는 첫 번째 모험입니다. 서로 다른 능력을 지닌 율과 정이가 가족과 친구를 지키기 위해 함께 성장합니다." data-en="Two sisters open an old magical book, the Book of Whispers, and enter Fairy Town to face a growing darkness. Yul and Jung discover how their different strengths can help protect the people they love.">오래된 마법 책 ‘속삭이는 책’을 펼친 두 자매가 요정 마을로 들어가 어둠의 세력에 맞서는 첫 번째 모험입니다. 서로 다른 능력을 지닌 율과 정이가 가족과 친구를 지키기 위해 함께 성장합니다.</span></p>
+<button class="btn btn-accent" type="button" data-open-dialog="buy-ss1" aria-haspopup="dialog"><span data-ko="도서 구매하기" data-en="Buy book">도서 구매하기</span></button>
+<div class="chip-row"><a class="chip" href="/sistersquad"><span data-ko="작품 소개 보기 ↗" data-en="Explore the story ↗">작품 소개 보기 ↗</span></a></div></div>
+<dialog class="p-dialog" id="buy-ss1" aria-label="SISTER SQUAD 1">
+<button class="chip dialog-close" type="button" data-close-dialog><span data-ko="닫기" data-en="Close">닫기</span></button>
+<h3>SISTER SQUAD 1<br><span data-ko="놀라운 자매들" data-en="Amazing Sisters">놀라운 자매들</span></h3>
+<p class="sub"><span data-ko="도서 형태를 선택하세요" data-en="Choose your edition">도서 형태를 선택하세요</span></p><div class="edition"><h4><span data-ko="종이책" data-en="PRINT BOOK">종이책</span></h4><p><span data-ko="놀라운 자매들의 첫 번째 모험을 종이책으로 만나보세요." data-en="Discover the sisters’ first amazing adventure in print.">놀라운 자매들의 첫 번째 모험을 종이책으로 만나보세요.</span></p><p><span data-ko="ISBN 9791112059444 · 96쪽" data-en="ISBN 9791112059444 · 96 pages">ISBN 9791112059444 · 96쪽</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/155292789" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://m.ypbooks.co.kr/books/202602064848442972" target="_blank" rel="noopener noreferrer"><span data-ko="영풍문고 ↗" data-en="Yeongpung Bookstore ↗">영풍문고 ↗</span></a></div></div><div class="edition"><h4><span data-ko="전자책" data-en="E-BOOK">전자책</span></h4><p><span data-ko="5,000원 · 구매 후 바로 읽기. 언제 어디서나 이어지는 자매들의 이야기." data-en="₩5,000 · Instant download. The sisters’ story, ready to travel wherever you go.">5,000원 · 구매 후 바로 읽기. 언제 어디서나 이어지는 자매들의 이야기.</span></p><p><span data-ko="ISBN 9791112059017 · PDF 전자책" data-en="ISBN 9791112059017 · PDF eBook">ISBN 9791112059017 · PDF 전자책</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/154234770" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://short.millie.co.kr/urb3yb5" target="_blank" rel="noopener noreferrer"><span data-ko="밀리의 서재 ↗" data-en="Millie ↗">밀리의 서재 ↗</span></a></div></div><div class="edition"><h4><span data-ko="컬러링북" data-en="COLORING BOOK">컬러링북</span></h4><p><span data-ko="좋아하는 장면을 나만의 색으로 완성해보세요." data-en="Bring your favorite scenes to life with your own colors.">좋아하는 장면을 나만의 색으로 완성해보세요.</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/165140479" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://m.ypbooks.co.kr/books/202602064860013047" target="_blank" rel="noopener noreferrer"><span data-ko="영풍문고 ↗" data-en="Yeongpung Bookstore ↗">영풍문고 ↗</span></a></div></div><div class="edition"><h4><span data-ko="영문판" data-en="ENGLISH EDITION">영문판</span></h4><p><span data-ko="두 자매의 첫 번째 모험을 영어로 만나보세요." data-en="The first magical adventure of two sisters, now in English.">두 자매의 첫 번째 모험을 영어로 만나보세요.</span></p><div class="chip-row"><a class="chip" href="https://a.co/d/0bPURMDO" target="_blank" rel="noopener noreferrer"><span data-ko="아마존 ↗" data-en="Amazon ↗">아마존 ↗</span></a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kzvIrAGa36Fee3epzQvfZY6AeKfqHivc0&amp;si=I1d67sFIP-NTg_Zk" target="_blank" rel="noopener noreferrer"><span data-ko="영문판 OST ↗" data-en="English OST ↗">영문판 OST ↗</span></a></div></div><div class="edition"><h4><span data-ko="오디오북" data-en="AUDIOBOOK">오디오북</span></h4><p><span data-ko="귀로 듣고 상상하는 자매들의 신나는 모험." data-en="Listen and imagine the sisters’ exciting adventure.">귀로 듣고 상상하는 자매들의 신나는 모험.</span></p><div class="chip-row"><a class="chip" href="https://play.google.com/store/audiobooks/details/Chris_Lee_Sister_Squad_%EB%86%80%EB%9D%BC%EC%9A%B4_%EC%9E%90%EB%A7%A4%EB%93%A4?id=AQAAAEBqoTPhSM" target="_blank" rel="noopener noreferrer"><span data-ko="Google Play ↗" data-en="Google Play ↗">Google Play ↗</span></a></div></div></dialog></article>
+<article class="p-card" id="shop-sister-squad-2"><a href="/sistersquad2"><img class="book-cover" src="/assets/shop/sister-squad-2.webp" alt="SISTER SQUAD 2" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="판타지 · 시리즈 2권" data-en="Fantasy · Book 2">판타지 · 시리즈 2권</span></p>
+<h3>SISTER SQUAD 2<br><span data-ko="저주받은 요정마을" data-en="The Cursed Fairy Village">저주받은 요정마을</span></h3>
+<p><span data-ko="잿빛 저주에 휩싸인 루미나를 되살리기 위해 율이와 정이, 아빠 크리스가 죽음의 늪과 고요의 계곡을 지나 고대 도시 아르카디아로 향합니다. 서로의 다름을 인정하고 함께 선택하는 가족의 여정을 그립니다." data-en="To restore Lumina from a grey curse, Yul, Jung, and their father Chris travel through dangerous lands toward the ancient city of Arcadia. Their journey explores family, courage, and learning to embrace their differences.">잿빛 저주에 휩싸인 루미나를 되살리기 위해 율이와 정이, 아빠 크리스가 죽음의 늪과 고요의 계곡을 지나 고대 도시 아르카디아로 향합니다. 서로의 다름을 인정하고 함께 선택하는 가족의 여정을 그립니다.</span></p>
+<button class="btn btn-accent" type="button" data-open-dialog="buy-ss2" aria-haspopup="dialog"><span data-ko="도서 구매하기" data-en="Buy book">도서 구매하기</span></button>
+<div class="chip-row"><a class="chip" href="/sistersquad2"><span data-ko="작품 소개 보기 ↗" data-en="Explore the story ↗">작품 소개 보기 ↗</span></a><a class="chip" href="/sistersquad-hub"><span data-ko="작품 세계 더 알아보기 ↗" data-en="Explore the story world ↗">작품 세계 더 알아보기 ↗</span></a><a class="chip" href="https://youtu.be/sKkPYaMM75A" target="_blank" rel="noopener noreferrer"><span data-ko="스토리 영상 보기 ↗" data-en="Watch the story video ↗">스토리 영상 보기 ↗</span></a></div></div>
+<dialog class="p-dialog" id="buy-ss2" aria-label="SISTER SQUAD 2">
+<button class="chip dialog-close" type="button" data-close-dialog><span data-ko="닫기" data-en="Close">닫기</span></button>
+<h3>SISTER SQUAD 2<br><span data-ko="저주받은 요정마을" data-en="The Cursed Fairy Village">저주받은 요정마을</span></h3>
+<p class="sub"><span data-ko="도서 형태를 선택하세요" data-en="Choose your edition">도서 형태를 선택하세요</span></p><div class="edition"><h4><span data-ko="종이책" data-en="PRINT BOOK">종이책</span></h4><p><span data-ko="저주받은 요정마을 — 두 번째 여정." data-en="The Cursed Fairy Village — The Second Journey.">저주받은 요정마을 — 두 번째 여정.</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/195412514" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://m.ypbooks.co.kr/books/202608256736714951" target="_blank" rel="noopener noreferrer"><span data-ko="영풍문고 ↗" data-en="Yeongpung Bookstore ↗">영풍문고 ↗</span></a></div></div><div class="edition"><h4><span data-ko="전자책" data-en="E-BOOK">전자책</span></h4><p><span data-ko="두 번째 모험을 디지털 에디션으로 만나보세요." data-en="Experience the second adventure in digital edition.">두 번째 모험을 디지털 에디션으로 만나보세요.</span></p><p><span data-ko="ISBN 9791112267603 · 2026.08.19 발행" data-en="ISBN 9791112267603 · Published 2026.08.19">ISBN 9791112267603 · 2026.08.19 발행</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/195273310" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://short.millie.co.kr/4s5igsl" target="_blank" rel="noopener noreferrer"><span data-ko="밀리의 서재 ↗" data-en="Millie ↗">밀리의 서재 ↗</span></a></div></div><div class="edition"><h4><span data-ko="영문판" data-en="ENGLISH EDITION">영문판</span></h4><p><span data-ko="두 자매의 두 번째 모험을 영어로 만나보세요." data-en="Read the sisters’ second adventure in English.">두 자매의 두 번째 모험을 영어로 만나보세요.</span></p><div class="chip-row"><a class="chip" href="https://a.co/d/0ikj0PLm" target="_blank" rel="noopener noreferrer"><span data-ko="아마존 ↗" data-en="Amazon ↗">아마존 ↗</span></a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kmoWB2g7y9KqX45Zfj7IB293OlpVhjkCY&amp;si=ZHu4eTcY0jdKV5VF" target="_blank" rel="noopener noreferrer"><span data-ko="영문판 OST ↗" data-en="English OST ↗">영문판 OST ↗</span></a></div></div></dialog></article>
+<article class="p-card" id="shop-miracle-shot"><a href="/miracleshot"><img class="book-cover" src="/assets/shop/miracle-shot.webp" alt="MIRACLE SHOT" loading="lazy"></a>
+<div class="p-body"><p class="meta"><span data-ko="스포츠 판타지" data-en="Sports fantasy">스포츠 판타지</span></p>
+<h3>MIRACLE SHOT<br><span data-ko="미라클 샷" data-en="MIRACLE SHOT">미라클 샷</span></h3>
+<p><span data-ko="네 소년과 이 코치가 풋살을 통해 실패와 도전을 마주하며 성장하는 스포츠 판타지. 승패를 넘어 팀워크와 신뢰, 포기하지 않고 다시 시도하는 용기를 담았습니다." data-en="A sports fantasy about four boys and Coach Lee growing through futsal, setbacks, and new challenges. Beyond wins and losses, it celebrates teamwork, trust, and the courage to try again.">네 소년과 이 코치가 풋살을 통해 실패와 도전을 마주하며 성장하는 스포츠 판타지. 승패를 넘어 팀워크와 신뢰, 포기하지 않고 다시 시도하는 용기를 담았습니다.</span></p>
+<button class="btn btn-accent" type="button" data-open-dialog="buy-miracle" aria-haspopup="dialog"><span data-ko="도서 구매하기" data-en="Buy book">도서 구매하기</span></button>
+<div class="chip-row"><a class="chip" href="/miracleshot"><span data-ko="작품 소개 보기 ↗" data-en="Explore the story ↗">작품 소개 보기 ↗</span></a></div></div>
+<dialog class="p-dialog" id="buy-miracle" aria-label="MIRACLE SHOT">
+<button class="chip dialog-close" type="button" data-close-dialog><span data-ko="닫기" data-en="Close">닫기</span></button>
+<h3>MIRACLE SHOT<br><span data-ko="미라클 샷" data-en="MIRACLE SHOT">미라클 샷</span></h3>
+<p class="sub"><span data-ko="도서 형태를 선택하세요" data-en="Choose your edition">도서 형태를 선택하세요</span></p><div class="edition"><h4><span data-ko="종이책" data-en="PRINT BOOK">종이책</span></h4><p><span data-ko="네 소년과 이 코치의 풋살 성장 이야기." data-en="A futsal coming-of-age story of four boys and Coach Lee.">네 소년과 이 코치의 풋살 성장 이야기.</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/193866386" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://m.ypbooks.co.kr/books/202607202831775434" target="_blank" rel="noopener noreferrer"><span data-ko="영풍문고 ↗" data-en="Yeongpung Bookstore ↗">영풍문고 ↗</span></a></div></div><div class="edition"><h4><span data-ko="전자책" data-en="E-BOOK">전자책</span></h4><p><span data-ko="실패에서 기적을 쏘아 올리는 스포츠 판타지." data-en="A sports fantasy about turning setbacks into miracles.">실패에서 기적을 쏘아 올리는 스포츠 판타지.</span></p><div class="chip-row"><a class="chip" href="https://m.yes24.com/goods/detail/194490242" target="_blank" rel="noopener noreferrer"><span data-ko="YES24 ↗" data-en="YES24 ↗">YES24 ↗</span></a><a class="chip" href="https://short.millie.co.kr/yx5glvl" target="_blank" rel="noopener noreferrer"><span data-ko="밀리의 서재 ↗" data-en="Millie ↗">밀리의 서재 ↗</span></a></div></div></dialog></article>
+</div></div></section>
+<section class="page-section" id="ogq-market"><div class="wrap">
+<div class="section-head"><h2><span data-ko="이모티콘 · OGQ 마켓" data-en="Stickers · OGQ Market">이모티콘 · OGQ 마켓</span></h2></div>
+<div class="prose" style="margin-bottom:24px"><p><span data-ko="Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커를 만나보세요." data-en="Discover emoji and sticker collections featuring the characters and creative spirit of Chris LEE.PAPA.">Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커를 만나보세요.</span></p></div>
+<div class="rail">
+<article class="p-card"><a href="/assets/shop/sister001.png" target="_blank" rel="noopener noreferrer"><img class="sticker" src="/assets/shop/sister001.png" alt="SISTER SQUAD sticker collection 01" loading="lazy"></a>
+<div class="p-body"><p class="meta">OGQ MARKET · 01</p><h3><span data-ko="이모티콘 컬렉션 01" data-en="Sticker Collection 01">이모티콘 컬렉션 01</span></h3>
+<p><span data-ko="Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다." data-en="Emoji and stickers featuring the characters and creative spirit of Chris LEE.PAPA.">Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다.</span></p>
+<a class="btn btn-accent" href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer"><span data-ko="OGQ 마켓에서 구매 ↗" data-en="Buy on OGQ Market ↗">OGQ 마켓에서 구매 ↗</span></a></div></article>
+<article class="p-card"><a href="/assets/shop/sister002.png" target="_blank" rel="noopener noreferrer"><img class="sticker" src="/assets/shop/sister002.png" alt="SISTER SQUAD sticker collection 02" loading="lazy"></a>
+<div class="p-body"><p class="meta">OGQ MARKET · 02</p><h3><span data-ko="이모티콘 컬렉션 02" data-en="Sticker Collection 02">이모티콘 컬렉션 02</span></h3>
+<p><span data-ko="Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다." data-en="Emoji and stickers featuring the characters and creative spirit of Chris LEE.PAPA.">Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다.</span></p>
+<a class="btn btn-accent" href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer"><span data-ko="OGQ 마켓에서 구매 ↗" data-en="Buy on OGQ Market ↗">OGQ 마켓에서 구매 ↗</span></a></div></article>
+<article class="p-card"><a href="/assets/shop/sister003.png" target="_blank" rel="noopener noreferrer"><img class="sticker" src="/assets/shop/sister003.png" alt="SISTER SQUAD sticker collection 03" loading="lazy"></a>
+<div class="p-body"><p class="meta">OGQ MARKET · 03</p><h3><span data-ko="이모티콘 컬렉션 03" data-en="Sticker Collection 03">이모티콘 컬렉션 03</span></h3>
+<p><span data-ko="Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다." data-en="Emoji and stickers featuring the characters and creative spirit of Chris LEE.PAPA.">Chris LEE.PAPA의 캐릭터와 감성을 담은 이모티콘과 스티커입니다.</span></p>
+<a class="btn btn-accent" href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer"><span data-ko="OGQ 마켓에서 구매 ↗" data-en="Buy on OGQ Market ↗">OGQ 마켓에서 구매 ↗</span></a></div></article>
+</div></div></section>
+<section class="page-section"><div class="wrap">
+<p class="eyebrow"><span data-ko="읽는 순서" data-en="Reading order">읽는 순서</span></p>
+<div class="section-head"><h2><span data-ko="어떤 이야기부터 읽을까요?" data-en="Where should I begin?">어떤 이야기부터 읽을까요?</span></h2></div>
+<div class="rail">
+<article class="p-card"><div class="p-body"><p class="num">01</p><h3><span data-ko="SISTER SQUAD 1" data-en="SISTER SQUAD 1">SISTER SQUAD 1</span></h3><p><span data-ko="율이와 정이를 처음 만난다면 첫 번째 모험부터 시작해 보세요. 두 자매의 성격과 마법 세계의 출발점을 이해할 수 있습니다." data-en="Meet Yuli and Jung in their first adventure and discover where their magical world begins.">율이와 정이를 처음 만난다면 첫 번째 모험부터 시작해 보세요. 두 자매의 성격과 마법 세계의 출발점을 이해할 수 있습니다.</span></p><a class="btn btn-ghost" href="/sistersquad"><span data-ko="첫 번째 이야기 알아보기 ↗" data-en="Explore book one ↗">첫 번째 이야기 알아보기 ↗</span></a></div></article>
+<article class="p-card"><div class="p-body"><p class="num">02</p><h3><span data-ko="SISTER SQUAD 2" data-en="SISTER SQUAD 2">SISTER SQUAD 2</span></h3><p><span data-ko="첫 모험 이후 더 넓어진 세계를 만나고 싶다면 두 번째 이야기로 이어가세요. 저주받은 루미나와 가족의 선택이 중심입니다." data-en="Continue into a wider world as the family faces a curse over Lumina and difficult choices.">첫 모험 이후 더 넓어진 세계를 만나고 싶다면 두 번째 이야기로 이어가세요. 저주받은 루미나와 가족의 선택이 중심입니다.</span></p><a class="btn btn-ghost" href="/sistersquad2"><span data-ko="두 번째 이야기 알아보기 ↗" data-en="Explore book two ↗">두 번째 이야기 알아보기 ↗</span></a></div></article>
+<article class="p-card"><div class="p-body"><p class="num">03</p><h3><span data-ko="MIRACLE SHOT" data-en="MIRACLE SHOT">MIRACLE SHOT</span></h3><p><span data-ko="마법 판타지보다 스포츠와 팀워크가 끌린다면 이 작품을 추천합니다. 풋살을 통해 실패와 도전을 마주하는 성장 이야기입니다." data-en="Prefer sports and teamwork? Follow a futsal story about setbacks, trust, and trying again.">마법 판타지보다 스포츠와 팀워크가 끌린다면 이 작품을 추천합니다. 풋살을 통해 실패와 도전을 마주하는 성장 이야기입니다.</span></p><a class="btn btn-ghost" href="/miracleshot"><span data-ko="작품 배경 알아보기 ↗" data-en="Explore the story ↗">작품 배경 알아보기 ↗</span></a></div></article>
+</div></div></section>
+<section class="page-section"><div class="wrap">
+<p class="eyebrow"><span data-ko="작품 뒤의 실제 기록" data-en="Behind the books">작품 뒤의 실제 기록</span></p>
+<div class="section-head"><h2><span data-ko="책은 어떻게 만들어졌을까요?" data-en="How were these books made?">책은 어떻게 만들어졌을까요?</span></h2></div>
+<div class="rail">
+<article class="p-card"><div class="p-body"><p class="num">01</p><h3><span data-ko="이야기의 시작" data-en="The first story">이야기의 시작</span></h3><p><span data-ko="두 딸에게서 시작한 SISTER SQUAD의 첫 구상과 글을 쓰기까지의 과정을 읽어보세요." data-en="Read how the idea for Sister Squad grew from family life into a story.">두 딸에게서 시작한 SISTER SQUAD의 첫 구상과 글을 쓰기까지의 과정을 읽어보세요.</span></p><a class="btn btn-ghost" href="/journal-1"><span data-ko="창작의 시작 읽기 ↗" data-en="Read the origin story ↗">창작의 시작 읽기 ↗</span></a></div></article>
+<article class="p-card"><div class="p-body"><p class="num">02</p><h3><span data-ko="캐릭터와 삽화" data-en="Characters &amp; art">캐릭터와 삽화</span></h3><p><span data-ko="율이와 정이의 성격을 시각적으로 표현하며 고민한 부분을 살펴보세요." data-en="Explore the decisions behind the sisters’ character illustrations.">율이와 정이의 성격을 시각적으로 표현하며 고민한 부분을 살펴보세요.</span></p><a class="btn btn-ghost" href="/journal-4"><span data-ko="캐릭터 제작기 읽기 ↗" data-en="Read the art notes ↗">캐릭터 제작기 읽기 ↗</span></a></div></article>
+<article class="p-card"><div class="p-body"><p class="num">03</p><h3><span data-ko="인쇄 과정의 시행착오" data-en="Lessons from printing">인쇄 과정의 시행착오</span></h3><p><span data-ko="KDP 제출 과정에서 실제로 겪은 재단 여백 문제와 PDF 수정 기록입니다." data-en="A real KDP trim-margin issue, with PDF checks and revisions.">KDP 제출 과정에서 실제로 겪은 재단 여백 문제와 PDF 수정 기록입니다.</span></p><a class="btn btn-ghost" href="/journal-6"><span data-ko="KDP 반려 사례 읽기 ↗" data-en="Read the KDP case study ↗">KDP 반려 사례 읽기 ↗</span></a></div></article>
+</div>
+<p class="endnote" style="margin-top:28px"><span data-ko="각 구매 버튼은 해당 공식 서점 또는 플랫폼의 상품 페이지로 연결됩니다." data-en="Each purchase link opens the corresponding official bookstore or platform.">각 구매 버튼은 해당 공식 서점 또는 플랫폼의 상품 페이지로 연결됩니다.</span></p>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><span data-ko="CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상." data-en="CHRIS LEE.PAPA — A story that began with two daughters: books, music, and film.">CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상.</span></div>
+<nav class="footer-links">
+<a href="/privacy"><span data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</span></a><a href="/terms"><span data-ko="이용약관" data-en="Terms">이용약관</span></a><a href="/contact"><span data-ko="문의" data-en="Contact">문의</span></a><a href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a>
+</nav></div></footer>
+<nav class="mobile-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><button type="button" class="mobile-nav-works" id="worksSheetTrigger" aria-controls="worksSheet" aria-expanded="false" data-ko="작품 ▴" data-en="Works ▴">작품 ▴</button><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a></nav>
+<div class="works-sheet" id="worksSheet" hidden>
+<div class="works-sheet-head"><strong><span data-ko="작품 둘러보기" data-en="Explore Works">작품 둘러보기</span></strong><button type="button" class="works-sheet-close" id="worksSheetClose" aria-label="작품 메뉴 닫기">✕</button></div>
+<a href="/sistersquad-hub"><span>SISTER SQUAD</span><span aria-hidden="true">↗</span></a>
+<a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span><span aria-hidden="true">↗</span></a>
+<a href="/works#emoticons"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span><span aria-hidden="true">↗</span></a>
+<a href="/music"><span data-ko="음악" data-en="Music">음악</span><span aria-hidden="true">↗</span></a>
+<a href="/wallpaper"><span data-ko="배경화면" data-en="Wallpaper">배경화면</span><span aria-hidden="true">↗</span></a>
+</div>
+<script>
+(function(){
+  var themeBtn=document.getElementById('themeToggleBtn');
+  function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
+    var light=t==='light';themeBtn.querySelector('.theme-toggle-icon').textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=light?'Dark mode':'Light mode';}
+  applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+  themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');});
+  var langBtn=document.getElementById('langToggleBtn');
+  function applyLang(l){document.documentElement.lang=l;try{localStorage.setItem('pref-lang',l);}catch(e){}
+    document.getElementById('currentLangText').textContent=(l==='en')?'ENG':'KOR';
+    document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}
+  applyLang(document.documentElement.lang==='en'?'en':'ko');
+  langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
+})();
+</script>
+<script>
+(function(){
+  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
+  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('[data-open-dialog]').forEach(function(b){
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.openDialog);if(d&&d.showModal)d.showModal();});});
+  document.querySelectorAll('dialog.p-dialog').forEach(function(d){
+    var c=d.querySelector('[data-close-dialog]');
+    if(c)c.addEventListener('click',function(){d.close();});
+    d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});});
+})();
+</script>
+</body>
+</html>

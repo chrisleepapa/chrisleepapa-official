@@ -842,3 +842,35 @@ html[data-theme="light"] body #main-nav .brand-logo-main{-webkit-text-fill-color
 /* papa-universe-26: miracleshot link */
 html[data-theme="light"] body .mobile-works-menu a[href="/miracleshot"],
 html[data-theme="light"] body #main-nav a[href="/miracleshot"]{-webkit-text-fill-color:#241f18!important;color:#241f18!important;opacity:1!important}
+
+/* papa-universe-27: shop dark album cards + works sheet visibility
+   Cause (cards): v18 forced dark h3/p text on all of body.shop-page,
+   including the navy .music-shop cards (#101e32) and .music-dialog.
+   Restore light text inside those dark surfaces in light mode. */
+html[data-theme="light"] body.shop-page .music-shop,
+html[data-theme="light"] body.shop-page .music-dialog{color:#f9f2e5!important}
+html[data-theme="light"] body.shop-page .music-shop h2,
+html[data-theme="light"] body.shop-page .music-shop h3,
+html[data-theme="light"] body.shop-page .music-dialog h3,
+html[data-theme="light"] body.shop-page .music-shop .music-price,
+html[data-theme="light"] body.shop-page .music-shop .music-price small{color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important}
+html[data-theme="light"] body.shop-page .music-shop p,
+html[data-theme="light"] body.shop-page .music-dialog p,
+html[data-theme="light"] body.shop-page .music-shop .music-note,
+html[data-theme="light"] body.shop-page .music-dialog .music-note{color:#e6e0d6!important}
+html[data-theme="light"] body.shop-page .music-shop .music-kicker,
+html[data-theme="light"] body.shop-page .music-shop .music-kicker *{color:#e6c58a!important}
+html[data-theme="light"] body.shop-page .music-shop .music-detail-open,
+html[data-theme="light"] body.shop-page .music-dialog .music-dialog-close{color:#fff4dc!important}
+/* book purchase dialog is dark navy too */
+html[data-theme="light"] body.shop-page .book-purchase-dialog{color:#f1f4f8!important}
+html[data-theme="light"] body.shop-page .book-purchase-dialog h2,
+html[data-theme="light"] body.shop-page .book-purchase-dialog h3,
+html[data-theme="light"] body.shop-page .book-purchase-dialog p,
+html[data-theme="light"] body.shop-page .book-purchase-dialog li{color:#f1f4f8!important}
+
+/* Works sheet: guarantee it renders above everything when opened.
+   JS toggles [hidden]; make the open state win over any display rule. */
+@media(max-width:760px){
+  .mobile-works-menu:not([hidden]){display:block!important;position:fixed!important;left:12px!important;right:12px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;z-index:9999!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+}

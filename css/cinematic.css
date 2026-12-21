@@ -895,3 +895,48 @@ html[data-theme="light"] body.shop-page .book-purchase-dialog .book-edition-tab{
 html[data-theme="light"] body.shop-page .book-purchase-dialog .book-edition-tab[aria-pressed="true"]{background:#253b59!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#253b59!important}
 html[data-theme="light"] body.shop-page .book-purchase-dialog .book-action,
 html[data-theme="light"] body.shop-page .book-purchase-dialog .book-action span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+
+/* papa-universe-29: unify legacy mobile bottom navigation with the new
+   home tab bar — text only (no icons), same type, surface and active color.
+   Menu items themselves are unchanged. */
+@media(max-width:760px){
+  html body #mobileBottomNav.mobile-bottom-nav{
+    display:grid!important;grid-template-columns:repeat(5,1fr)!important;
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    min-height:0!important;height:auto!important;padding:0!important;margin:0!important;
+    background:rgba(10,10,16,.94)!important;backdrop-filter:blur(8px)!important;
+    -webkit-backdrop-filter:blur(8px)!important;
+    border-top:1px solid #262633!important;box-shadow:none!important;z-index:50!important;
+  }
+  html body #mobileBottomNav .mobile-nav-item{
+    display:block!important;appearance:none!important;-webkit-appearance:none!important;
+    width:auto!important;min-height:0!important;height:auto!important;
+    padding:12px 0 14px!important;margin:0!important;
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;text-align:center!important;text-decoration:none!important;
+    font-family:"Pretendard","Noto Sans KR",-apple-system,sans-serif!important;
+    font-size:.78rem!important;font-weight:800!important;line-height:1.7!important;
+    letter-spacing:normal!important;color:#a49d8f!important;
+    -webkit-text-fill-color:#a49d8f!important;opacity:1!important;cursor:pointer!important;
+  }
+  html body #mobileBottomNav .mobile-nav-item .mobile-nav-icon{display:none!important}
+  html body #mobileBottomNav .mobile-nav-item .nav-label-ko,
+  html body #mobileBottomNav .mobile-nav-item .nav-label-en{
+    font:inherit!important;letter-spacing:inherit!important;color:inherit!important;
+    -webkit-text-fill-color:currentColor!important;opacity:1!important;
+  }
+  html body #mobileBottomNav .mobile-nav-item.active,
+  html body #mobileBottomNav .mobile-nav-item[aria-current]{
+    color:#ffd23f!important;-webkit-text-fill-color:#ffd23f!important;
+  }
+  html[data-theme="light"] body #mobileBottomNav.mobile-bottom-nav{
+    background:rgba(250,247,241,.96)!important;border-top-color:#e4ddd0!important;
+  }
+  html[data-theme="light"] body #mobileBottomNav .mobile-nav-item{
+    color:#6f6a61!important;-webkit-text-fill-color:#6f6a61!important;
+  }
+  html[data-theme="light"] body #mobileBottomNav .mobile-nav-item.active,
+  html[data-theme="light"] body #mobileBottomNav .mobile-nav-item[aria-current]{
+    color:#b8860b!important;-webkit-text-fill-color:#b8860b!important;
+  }
+}

@@ -150,6 +150,7 @@ html[lang="ko"] .afterword-en,html[lang="en"] .afterword-ko{display:none!importa
  .portrait .essay-body p,.portrait .author-afterword p{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 }
 </style>
+<link rel="stylesheet" href="/css/cinematic.css?v=papa-universe-29">
 </head><body><div id="site-nav"></div>
 <main class="portrait">
 <div class="site-share-content-tools"><button class="site-share-page-action" type="button" data-site-share-action aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.5 10.8 7-4.2m-7 6.6 7 4.2"/></svg><span class="nav-label-ko" lang="ko">이 페이지 공유</span><span class="nav-label-en" lang="en">Share this page</span></button></div>
@@ -322,4 +323,25 @@ window.PAGE_I18N.ko=Object.assign(window.PAGE_I18N.ko,{"story_kicker":"인물의
 window.PAGE_I18N.en=Object.assign(window.PAGE_I18N.en,{"story_kicker":"A CHARACTER PORTRAIT","story_heading":"The girl who leads with reason","story_lead":"The greatest answers are the ones we discover together.","story_about":"Her story","story_powers":"More than magic","story_insight":"Behind the character","story_bond":"What the sisters teach each other","story_making":"A note from the author","story_gallery":"Moments in pictures","story_gallery_hint":"Select an image to view it larger.","story_next":"CONTINUE READING","story_other":"Meet Jung","story_hub":"Explore Sister Squad","story_quote":"IN HER WORDS","story_about_label":"THE STORY","story_power_label":"THE POWER","story_gallery_label":"THE GALLERY","story_making_label":"THE CREATOR","story_bond_label":"THE SISTERS","seo_level1_label":"First spark","seo_level1_desc":"The first flicker of her ability to move objects.","seo_level2_label":"Awakening","seo_level2_desc":"Her love for her sister unlocks hidden strength.","seo_level3_label":"Beyond limits","seo_level3_desc":"She grows stronger by learning to trust others."});
 </script>
 <script src="/js/main.js?v=20261119-content-share"></script>
+<script>
+/* simple works submenu unify */
+(function(){
+var items=[["SISTER SQUAD","/sistersquad-hub"],["OST","/works#ost"],["이모티콘","/works#emoticons"],["음악","/music"],["배경화면","/wallpaper"]];
+var css=".simple-works-list{display:flex;flex-direction:column}.simple-works-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:18px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.25);color:#241f18!important;-webkit-text-fill-color:#241f18!important}html[data-theme='dark'] .simple-works-list a{color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important}.simple-works-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;padding:4px}.simple-works-head button{background:none;border:0;font-size:22px;cursor:pointer;color:inherit}";
+function build(menu,isMobile){
+ if(menu.dataset.simpleWorks)return; menu.dataset.simpleWorks="1";
+ var head=isMobile?'<div class="simple-works-head"><span>작품 둘러보기</span><button type="button" id="mobileWorksClose" aria-label="닫기">×</button></div>':'';
+ menu.innerHTML=head+'<nav class="simple-works-list">'+items.map(function(i){return '<a href="'+i[1]+'"><span>'+i[0]+'</span><span>↗</span></a>'}).join('')+'</nav>';
+ var c=menu.querySelector('#mobileWorksClose');
+ if(c)c.addEventListener('click',function(){menu.hidden=true;var t=document.querySelector('.mobile-works-trigger');if(t)t.setAttribute('aria-expanded','false')});
+}
+function run(){
+ if(!document.getElementById('simple-works-style')){var s=document.createElement('style');s.id='simple-works-style';s.textContent=css;document.head.appendChild(s)}
+ document.querySelectorAll('.mobile-works-menu').forEach(function(m){build(m,true)});
+ document.querySelectorAll('.nav-works-menu').forEach(function(m){build(m,false)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>

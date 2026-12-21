@@ -176,6 +176,24 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .edition h4{font-size:1.05rem;margin-bottom:6px}
 .edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
 .dialog-close{display:block;margin:0 0 14px auto}
+
+/* ---------- v4.1 : horizontal sliders everywhere ---------- */
+.s4-books-track{display:flex;gap:clamp(16px,3vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px var(--pad) clamp(50px,7vw,90px);cursor:grab}
+.s4-books-track::-webkit-scrollbar{display:none}
+.s4-books-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4-books-track .s4-book{flex:0 0 min(88vw,1020px);scroll-snap-align:center;min-height:0;border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card))}
+.s4-sticker-row{animation:none;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px var(--pad);justify-content:flex-start}
+.s4-sticker-row::-webkit-scrollbar{display:none}
+.s4-sticker-row a{scroll-snap-align:center;width:clamp(240px,72vw,380px)}
+.s4-sticker-cta{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,22px);max-width:760px;margin:0 auto}
+.s4-sticker-cta .btn{aspect-ratio:1/1;border-radius:clamp(18px,3vw,30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;font-size:clamp(.95rem,3.4vw,1.25rem);line-height:1.25;white-space:normal}
+.s4-sticker-cta .btn .num{font-size:clamp(1.8rem,7vw,3rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+.s4-index{display:flex;gap:clamp(16px,3vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.s4-index::-webkit-scrollbar{display:none}
+.s4-index.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4-index .s4-row{flex:0 0 min(82vw,540px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;gap:18px;border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,48px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card))}
+.s4-index .s4-row:hover{padding-left:clamp(28px,5vw,48px)}
+.s4-index .s4-endnote{flex:0 0 min(60vw,320px);align-self:center}
 </style>
 </head>
 <body class="home-v3">
@@ -193,9 +211,9 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <!-- HERO -->
 <section class="s4-hero">
 <div class="s4-hero-media" aria-hidden="true">
-<video class="pc" autoplay muted loop playsinline preload="metadata" poster="/assets/dance/dance03-poster.jpg" src="/assets/dance/dance03-loop.mp4"></video>
-<video autoplay muted loop playsinline preload="metadata" poster="/assets/dance/dance01-poster.jpg" src="/assets/dance/dance01-loop.mp4"></video>
-<video class="pc" autoplay muted loop playsinline preload="metadata" poster="/assets/dance/dance05-poster.jpg" src="/assets/dance/dance05-loop.mp4"></video>
+<video class="pc" autoplay muted loop playsinline preload="metadata" poster="/assets/story/story-02-thumb.jpg" src="/assets/story/story-02.mp4"></video>
+<video autoplay muted loop playsinline preload="metadata" poster="/assets/story/story-01-thumb.jpg" src="/assets/story/story-01.mp4"></video>
+<video class="pc" autoplay muted loop playsinline preload="metadata" poster="/assets/story/story-03-thumb.jpg" src="/assets/story/story-03.mp4"></video>
 </div>
 <div class="s4-hero-shade" aria-hidden="true"></div>
 <figure class="s4-hero-book" data-parallax="0.06"><img src="/assets/shop/sistersquad_book.png" alt="SISTER SQUAD 2" fetchpriority="high"></figure>
@@ -252,6 +270,8 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <div class="s4-head rv"><span class="ghost" aria-hidden="true">Books</span>
 <p class="s4-no">02 — Books</p>
 <h2><span data-ko="이야기를 <em>손에</em>" data-en="Stories in <em>your hands</em>">이야기를 <em>손에</em></span></h2></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="s4-books-track" data-drag>
 
 <article class="s4-book" id="shop-sister-squad"><span class="bgword" aria-hidden="true">SISTER</span>
 <div class="s4-book-art rv-l"><a href="/sistersquad"><img src="/assets/shop/sister-squad-1.webp" alt="SISTER SQUAD 1 놀라운 자매들" loading="lazy"></a></div>
@@ -280,7 +300,7 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <p><span data-ko="네 소년과 이 코치가 풋살을 통해 실패와 도전을 마주하며 성장하는 스포츠 판타지. 승패를 넘어 팀워크와 신뢰, 포기하지 않고 다시 시도하는 용기를 담았습니다." data-en="A sports fantasy about four boys and Coach Lee growing through futsal, setbacks, and new challenges. Beyond wins and losses, it celebrates teamwork, trust, and the courage to try again.">네 소년과 이 코치가 풋살을 통해 실패와 도전을 마주하며 성장하는 스포츠 판타지. 승패를 넘어 팀워크와 신뢰, 포기하지 않고 다시 시도하는 용기를 담았습니다.</span></p>
 <div class="s4-buy-row"><button class="btn btn-accent" type="button" data-open-dialog="buy-miracle" aria-haspopup="dialog"><span data-ko="도서 구매하기" data-en="Buy book">도서 구매하기</span></button>
 <a class="chip" href="/miracleshot"><span data-ko="작품 소개 보기 ↗" data-en="Explore the story ↗">작품 소개 보기 ↗</span></a></div></div></article>
-</section>
+</div></section>
 
 <!-- STICKERS -->
 <section class="s4-stickers" id="ogq-market">
@@ -292,22 +312,11 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <a href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer"><img src="/assets/shop/sister001.png" alt="이모티콘 컬렉션 01 OGQ 마켓에서 구매" loading="lazy"></a>
 <a href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer"><img src="/assets/shop/sister002.png" alt="이모티콘 컬렉션 02 OGQ 마켓에서 구매" loading="lazy"></a>
 <a href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer"><img src="/assets/shop/sister003.png" alt="이모티콘 컬렉션 03 OGQ 마켓에서 구매" loading="lazy"></a>
-<a href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="/assets/shop/sister001.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="/assets/shop/sister002.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="/assets/shop/sister003.png" alt="" loading="lazy"></a>
-</div>
-<div class="s4-sticker-row rev" aria-hidden="true">
-<a href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister003.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister001.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister002.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister003.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister001.png" alt="" loading="lazy"></a>
-<a href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="/assets/shop/sister002.png" alt="" loading="lazy"></a>
 </div>
 <div class="s4-sticker-cta">
-<a class="btn btn-accent" href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer"><span data-ko="컬렉션 01 구매 ↗" data-en="Buy Collection 01 ↗">컬렉션 01 구매 ↗</span></a>
-<a class="btn btn-accent" href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer"><span data-ko="컬렉션 02 구매 ↗" data-en="Buy Collection 02 ↗">컬렉션 02 구매 ↗</span></a>
-<a class="btn btn-accent" href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer"><span data-ko="컬렉션 03 구매 ↗" data-en="Buy Collection 03 ↗">컬렉션 03 구매 ↗</span></a>
+<a class="btn btn-accent" href="https://naver.me/5AuHtDXZ" target="_blank" rel="noopener noreferrer"><span class="num">01</span><span data-ko="컬렉션 구매 ↗" data-en="Buy collection ↗">컬렉션 구매 ↗</span></a>
+<a class="btn btn-accent" href="https://naver.me/FAAJ5Qd4" target="_blank" rel="noopener noreferrer"><span class="num">02</span><span data-ko="컬렉션 구매 ↗" data-en="Buy collection ↗">컬렉션 구매 ↗</span></a>
+<a class="btn btn-accent" href="https://naver.me/5imsUQUk" target="_blank" rel="noopener noreferrer"><span class="num">03</span><span data-ko="컬렉션 구매 ↗" data-en="Buy collection ↗">컬렉션 구매 ↗</span></a>
 </div></section>
 
 <!-- READING ORDER -->
@@ -335,7 +344,8 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <div class="s4-head rv"><span class="ghost" aria-hidden="true">Behind</span>
 <p class="s4-no">05 — Behind the Books</p>
 <h2><span data-ko="책은 어떻게 <em>만들어졌을까</em>" data-en="How the books <em>were made</em>">책은 어떻게 <em>만들어졌을까</em></span></h2></div>
-<div class="s4-index">
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="s4-index" data-drag>
 <a class="s4-row rv" href="/journal-1"><span class="n">01</span><span><h3><span data-ko="이야기의 시작" data-en="The first story">이야기의 시작</span></h3><p><span data-ko="두 딸에게서 시작한 SISTER SQUAD의 첫 구상과 글을 쓰기까지의 과정을 읽어보세요." data-en="Read how the idea for Sister Squad grew from family life into a story.">두 딸에게서 시작한 SISTER SQUAD의 첫 구상과 글을 쓰기까지의 과정을 읽어보세요.</span></p></span><span class="go" aria-hidden="true">↗</span></a>
 <a class="s4-row rv" href="/journal-4"><span class="n">02</span><span><h3><span data-ko="캐릭터와 삽화" data-en="Characters &amp; art">캐릭터와 삽화</span></h3><p><span data-ko="율이와 정이의 성격을 시각적으로 표현하며 고민한 부분을 살펴보세요." data-en="Explore the decisions behind the sisters’ character illustrations.">율이와 정이의 성격을 시각적으로 표현하며 고민한 부분을 살펴보세요.</span></p></span><span class="go" aria-hidden="true">↗</span></a>
 <a class="s4-row rv" href="/journal-6"><span class="n">03</span><span><h3><span data-ko="인쇄 과정의 시행착오" data-en="Lessons from printing">인쇄 과정의 시행착오</span></h3><p><span data-ko="KDP 제출 과정에서 실제로 겪은 재단 여백 문제와 PDF 수정 기록입니다." data-en="A real KDP trim-margin issue, with PDF checks and revisions.">KDP 제출 과정에서 실제로 겪은 재단 여백 문제와 PDF 수정 기록입니다.</span></p></span><span class="go" aria-hidden="true">↗</span></a>

@@ -127,7 +127,9 @@ body.home-v3 .btn-accent{background:#ffd23f;border-color:#ffd23f;color:#1a1400}
 body.home-v3 .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35);color:#f4f1ea}
 body.home-v3 .section-head .more{color:#ffd23f}
 .v3-hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;padding:0}
+.v3-hero-videos{position:absolute;inset:0;overflow:hidden}
 .v3-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;transform:scale(1.08);transform-origin:center 100%}
+.v3-hero-video-pc{display:none}
 .v3-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.96) 8%,rgba(10,10,16,.25) 55%,rgba(10,10,16,.35))}
 .v3-hero-copy{position:relative;z-index:2;width:100%;padding-bottom:72px}
 .v3-title{font-family:var(--sans);font-weight:900;font-size:clamp(3.6rem,17vw,9rem);line-height:.92;letter-spacing:-.04em;margin:12px 0 18px}
@@ -220,10 +222,12 @@ html[data-theme="light"] body.home-v3 .mobile-nav a[aria-current]{color:#b8860b}
 @media(min-width:900px){
   body.home-v3 .wrap{max-width:1180px;padding:0 32px}
 
-  /* hero: copy left, vertical video panel right */
-  .v3-hero{min-height:78vh;max-height:780px;align-items:center;background:#0a0a10}
-  .v3-hero-video{left:auto;right:0;width:min(38vw,520px);height:100%}
-  .v3-hero-shade{background:linear-gradient(to right,#0a0a10 52%,rgba(10,10,16,.55) 68%,rgba(10,10,16,.05) 88%),linear-gradient(to top,rgba(10,10,16,.55),transparent 40%)}
+  /* hero: 3-column video wall background, copy left */
+  .v3-hero{min-height:86vh;max-height:860px;align-items:center;background:#0a0a10}
+  .v3-hero-videos{display:grid;grid-template-columns:repeat(3,1fr)}
+  .v3-hero-video{position:relative;inset:auto;width:100%;height:100%;min-width:0}
+  .v3-hero-video-pc{display:block}
+  .v3-hero-shade{background:linear-gradient(to right,rgba(10,10,16,.88) 0%,rgba(10,10,16,.62) 38%,rgba(10,10,16,.18) 68%,rgba(10,10,16,.05) 100%),linear-gradient(to top,rgba(10,10,16,.72),transparent 45%)}
   .v3-hero-copy{padding:64px 32px;max-width:1180px}
   .v3-title{font-size:clamp(4.2rem,7.5vw,7rem)}
   .v3-sub{font-size:1.35rem;max-width:26em}

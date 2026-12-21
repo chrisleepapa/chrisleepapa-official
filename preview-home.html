@@ -21,7 +21,11 @@
 
 <!-- 풀스크린 영상 히어로 -->
 <section class="v3-hero">
+<div class="v3-hero-videos" aria-hidden="true">
 <video class="v3-hero-video" autoplay muted loop playsinline poster="/assets/dance/dance01-poster.jpg" src="/assets/dance/dance01-loop.mp4"></video>
+<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" data-src="/assets/dance/dance03-loop.mp4" data-poster="/assets/dance/dance03-poster.jpg"></video>
+<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" data-src="/assets/dance/dance05-loop.mp4" data-poster="/assets/dance/dance05-poster.jpg"></video>
+</div>
 <div class="v3-hero-shade"></div>
 <div class="v3-hero-copy wrap">
 <p class="eyebrow">Chris Lee.Papa — Creative Archive</p>
@@ -125,6 +129,14 @@
     document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}
   applyLang(document.documentElement.lang==='en'?'en':'ko');
   langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
+  /* PC hero extra videos: load only on wide screens */
+  var mq=window.matchMedia('(min-width:900px)');
+  function loadPcVideos(){if(!mq.matches)return;
+    document.querySelectorAll('.v3-hero-video-pc').forEach(function(v){
+      if(!v.src){v.poster=v.dataset.poster;v.src=v.dataset.src;}
+      v.play&&v.play().catch(function(){});});}
+  loadPcVideos();
+  if(mq.addEventListener)mq.addEventListener('change',loadPcVideos);
 })();
 </script>
 </body>

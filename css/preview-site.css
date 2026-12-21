@@ -127,7 +127,9 @@ body.home-v3 .btn-accent{background:#ffd23f;border-color:#ffd23f;color:#1a1400}
 body.home-v3 .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35);color:#f4f1ea}
 body.home-v3 .section-head .more{color:#ffd23f}
 .v3-hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;padding:0}
-.v3-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.18);transform-origin:center 88%}
+.v3-hero-videos{position:absolute;inset:0;overflow:hidden}
+.v3-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;transform:scale(1.08);transform-origin:center 100%}
+.v3-hero-video-pc{display:none}
 .v3-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.96) 8%,rgba(10,10,16,.25) 55%,rgba(10,10,16,.35))}
 .v3-hero-copy{position:relative;z-index:2;width:100%;padding-bottom:72px}
 .v3-title{font-family:var(--sans);font-weight:900;font-size:clamp(3.6rem,17vw,9rem);line-height:.92;letter-spacing:-.04em;margin:12px 0 18px}
@@ -215,3 +217,51 @@ html[data-theme="light"] body.home-v3 .site-footer{border-top-color:#e4ddd0;colo
 html[data-theme="light"] body.home-v3 .mobile-nav{background:rgba(250,247,241,.96);border-top-color:#e4ddd0}
 html[data-theme="light"] body.home-v3 .mobile-nav a{color:#6f6a61}
 html[data-theme="light"] body.home-v3 .mobile-nav a[aria-current]{color:#b8860b}
+
+/* home v3 desktop layout (>=900px) — mobile untouched */
+@media(min-width:900px){
+  body.home-v3 .wrap{max-width:1180px;padding:0 32px}
+
+  /* hero: 3-column video wall background, copy left */
+  .v3-hero{min-height:86vh;max-height:860px;align-items:center;background:#0a0a10}
+  .v3-hero-videos{display:grid;grid-template-columns:repeat(3,1fr)}
+  .v3-hero-video{position:relative;inset:auto;width:100%;height:100%;min-width:0}
+  .v3-hero-video-pc{display:block}
+  .v3-hero-shade{background:radial-gradient(ellipse 62% 78% at 24% 56%,rgba(10,10,16,.62) 0%,rgba(10,10,16,.38) 52%,rgba(10,10,16,.08) 78%,transparent 100%),linear-gradient(to top,rgba(10,10,16,.42),transparent 42%)}
+  .v3-hero-copy{padding:64px 32px;max-width:1180px}
+  .v3-title{font-size:clamp(4.2rem,7.5vw,7rem);text-shadow:0 2px 24px rgba(10,10,16,.65),0 1px 6px rgba(10,10,16,.8)}
+  .v3-hero .eyebrow,.v3-sub{text-shadow:0 1px 10px rgba(10,10,16,.85),0 1px 3px rgba(10,10,16,.9)}
+  .v3-sub{font-size:1.35rem;max-width:26em}
+  .v3-scroll{right:32px;bottom:28px}
+
+  /* works rail: contained, 4 even cards */
+  .v3-rail{max-width:1180px;margin:0 auto;padding:4px 32px 8px;overflow-x:visible}
+  .v3-card{flex:1 1 0;min-width:0}
+  .v3-card-body{padding:20px}
+  .v3-card h3{font-size:1.3rem}
+
+  /* scene video slightly smaller on desktop */
+  .v3-scene{grid-template-columns:minmax(0,360px) 1fr;gap:56px}
+}
+
+/* scene episodes + music section */
+.v3-eps{display:flex;gap:10px;margin:0 0 24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+.v3-eps::-webkit-scrollbar{display:none}
+.v3-ep{flex:0 0 31%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:#12121b;border:1px solid #262633;border-radius:14px;padding:6px;cursor:pointer;color:#a49d8f;font-family:var(--sans);font-weight:800;font-size:.82rem;text-align:center}
+.v3-ep img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:9px}
+.v3-ep:hover{border-color:#ffd23f;color:#f4f1ea}
+.v3-ep.is-active{border-color:#ffd23f;color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}
+.v3-music-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.v3-music-copy h3{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.35;margin:12px 0 14px}
+.v3-music-copy p{color:#a49d8f;max-width:30em;margin-bottom:24px}
+.v3-spotify{border:0;border-radius:18px;background:#12121b;min-height:352px}
+html[data-theme="light"] .v3-ep{background:#fffdf8;border-color:#e4ddd0;color:#6f6a61}
+html[data-theme="light"] .v3-ep:hover{border-color:#b8860b;color:#1c1a17}
+html[data-theme="light"] .v3-ep.is-active{border-color:#b8860b;color:#b8860b;box-shadow:0 0 0 1px #b8860b}
+html[data-theme="light"] .v3-music-copy p{color:#6f6a61}
+html[data-theme="light"] .v3-spotify{background:#fffdf8}
+@media(max-width:760px){
+  .v3-music-grid{grid-template-columns:1fr;gap:24px}
+  .v3-eps{gap:8px}
+  .v3-ep{flex-basis:38%;font-size:.78rem;padding:5px;border-radius:12px}
+}

@@ -23,8 +23,8 @@
 <section class="v3-hero">
 <div class="v3-hero-videos" aria-hidden="true">
 <video class="v3-hero-video" autoplay muted loop playsinline poster="/assets/dance/dance01-poster.jpg" src="/assets/dance/dance01-loop.mp4"></video>
-<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" data-src="/assets/dance/dance03-loop.mp4" data-poster="/assets/dance/dance03-poster.jpg"></video>
-<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" data-src="/assets/dance/dance05-loop.mp4" data-poster="/assets/dance/dance05-poster.jpg"></video>
+<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" poster="/assets/dance/dance03-poster.jpg" data-src="/assets/dance/dance03-loop.mp4" data-poster="/assets/dance/dance03-poster.jpg"></video>
+<video class="v3-hero-video v3-hero-video-pc" muted loop playsinline preload="none" poster="/assets/dance/dance05-poster.jpg" data-src="/assets/dance/dance05-loop.mp4" data-poster="/assets/dance/dance05-poster.jpg"></video>
 </div>
 <div class="v3-hero-shade"></div>
 <div class="v3-hero-copy wrap">
@@ -138,7 +138,7 @@
   var player=document.getElementById('scenePlayer'),title=document.getElementById('sceneTitle'),current=1;
   var epBtns=[].slice.call(document.querySelectorAll('.v3-ep'));
   function selectEp(n,play){if(n<1||n>6)return;current=n;
-    player.src='/assets/story/story-0'+n+'.mp4';player.poster='/assets/story/story-0'+n+'-poster.jpg';
+    player.src='/assets/story/story-0'+n+'.mp4';player.poster='/assets/story/story-0'+n+'-thumb.jpg';
     var en=document.documentElement.lang==='en';
     title.innerHTML='<span data-ko="본편 '+n+'편" data-en="Episode '+n+'">'+(en?'Episode '+n:'본편 '+n+'편')+'</span>';
     epBtns.forEach(function(b){var on=+b.dataset.ep===n;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});});

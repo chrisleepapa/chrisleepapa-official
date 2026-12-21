@@ -141,7 +141,7 @@
     player.src='/assets/story/story-0'+n+'.mp4';player.poster='/assets/story/story-0'+n+'-poster.jpg';
     var en=document.documentElement.lang==='en';
     title.innerHTML='<span data-ko="본편 '+n+'편" data-en="Episode '+n+'">'+(en?'Episode '+n:'본편 '+n+'편')+'</span>';
-    epBtns.forEach(function(b){var on=+b.dataset.ep===n;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on);});
+    epBtns.forEach(function(b){var on=+b.dataset.ep===n;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});});
     if(play)player.play().catch(function(){});}
   epBtns.forEach(function(b){b.addEventListener('click',function(){selectEp(+b.dataset.ep,true);});});
   player.addEventListener('ended',function(){if(current<6)selectEp(current+1,true);});

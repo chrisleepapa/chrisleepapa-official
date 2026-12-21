@@ -244,8 +244,9 @@ html[data-theme="light"] body.home-v3 .mobile-nav a[aria-current]{color:#b8860b}
 }
 
 /* scene episodes + music section */
-.v3-eps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
-.v3-ep{display:flex;flex-direction:column;gap:6px;background:#12121b;border:1px solid #262633;border-radius:14px;padding:6px;cursor:pointer;color:#a49d8f;font-family:var(--sans);font-weight:800;font-size:.82rem;text-align:center}
+.v3-eps{display:flex;gap:10px;margin:0 0 24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+.v3-eps::-webkit-scrollbar{display:none}
+.v3-ep{flex:0 0 31%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:#12121b;border:1px solid #262633;border-radius:14px;padding:6px;cursor:pointer;color:#a49d8f;font-family:var(--sans);font-weight:800;font-size:.82rem;text-align:center}
 .v3-ep img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:9px}
 .v3-ep:hover{border-color:#ffd23f;color:#f4f1ea}
 .v3-ep.is-active{border-color:#ffd23f;color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}
@@ -260,6 +261,6 @@ html[data-theme="light"] .v3-music-copy p{color:#6f6a61}
 html[data-theme="light"] .v3-spotify{background:#fffdf8}
 @media(max-width:760px){
   .v3-music-grid{grid-template-columns:1fr;gap:24px}
-  .v3-eps{grid-template-columns:repeat(6,1fr);gap:6px}
-  .v3-ep{font-size:.7rem;padding:4px;border-radius:10px}
+  .v3-eps{gap:8px}
+  .v3-ep{flex-basis:38%;font-size:.78rem;padding:5px;border-radius:12px}
 }

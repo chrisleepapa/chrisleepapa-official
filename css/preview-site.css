@@ -215,3 +215,26 @@ html[data-theme="light"] body.home-v3 .site-footer{border-top-color:#e4ddd0;colo
 html[data-theme="light"] body.home-v3 .mobile-nav{background:rgba(250,247,241,.96);border-top-color:#e4ddd0}
 html[data-theme="light"] body.home-v3 .mobile-nav a{color:#6f6a61}
 html[data-theme="light"] body.home-v3 .mobile-nav a[aria-current]{color:#b8860b}
+
+/* home v3 desktop layout (>=900px) — mobile untouched */
+@media(min-width:900px){
+  body.home-v3 .wrap{max-width:1180px;padding:0 32px}
+
+  /* hero: copy left, vertical video panel right */
+  .v3-hero{min-height:78vh;max-height:780px;align-items:center;background:#0a0a10}
+  .v3-hero-video{left:auto;right:0;width:min(38vw,520px);height:100%}
+  .v3-hero-shade{background:linear-gradient(to right,#0a0a10 52%,rgba(10,10,16,.55) 68%,rgba(10,10,16,.05) 88%),linear-gradient(to top,rgba(10,10,16,.55),transparent 40%)}
+  .v3-hero-copy{padding:64px 32px;max-width:1180px}
+  .v3-title{font-size:clamp(4.2rem,7.5vw,7rem)}
+  .v3-sub{font-size:1.35rem;max-width:26em}
+  .v3-scroll{right:32px;bottom:28px}
+
+  /* works rail: contained, 4 even cards */
+  .v3-rail{max-width:1180px;margin:0 auto;padding:4px 32px 8px;overflow-x:visible}
+  .v3-card{flex:1 1 0;min-width:0}
+  .v3-card-body{padding:20px}
+  .v3-card h3{font-size:1.3rem}
+
+  /* scene video slightly smaller on desktop */
+  .v3-scene{grid-template-columns:minmax(0,360px) 1fr;gap:56px}
+}

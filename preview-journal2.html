@@ -185,5 +185,149 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 <div class="p2-sheet" id="p2Sheet" hidden><div class="p2-sheet-head"><strong>작품 둘러보기</strong><button type="button" id="p2SheetClose" aria-label="닫기">✕</button></div>
 <a href="/sistersquad-hub"><span>SISTER SQUAD</span><span>↗</span></a><a href="/works#ost"><span>OST</span><span>↗</span></a><a href="/works#emoticons"><span>이모티콘</span><span>↗</span></a><a href="/music"><span>음악</span><span>↗</span></a><a href="/wallpaper"><span>배경화면</span><span>↗</span></a></div>
 <script>(function(){var b=document.getElementById('p2WorksBtn'),s=document.getElementById('p2Sheet');function o(v){s.hidden=!v;b.setAttribute('aria-expanded',v)}b.onclick=function(e){e.stopPropagation();o(s.hidden)};document.getElementById('p2SheetClose').onclick=function(){o(false)};document.addEventListener('click',function(e){if(!s.hidden&&!s.contains(e.target))o(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')o(false)});})();</script>
+
+<style id="contrast-fix">
+/* contrast-fix — final light/dark readability pass for preview2 pages.
+   Rule: dark surfaces keep cream text; bright surfaces get dark text;
+   primary actions are always yellow with black text. */
+:root,html[data-theme="dark"]{
+  --cf-bg:#0a0a10;--cf-card:#12121b;--cf-card-2:#1b1b27;--cf-ink:#fff7e8;
+  --cf-muted:#d8d0bf;--cf-line:#454557;--cf-link:#ffd23f;--cf-accent-text:#ffd23f;
+  --cf-green:#8fe3a8;--cf-yellow:#ffd23f;--cf-on-yellow:#171200;
+  --p2-bg:#0a0a10;--p2-card:#12121b;--p2-ink:#fff7e8;--p2-muted:#d8d0bf;
+  --p2-line:#454557;--p2-accent:#ffd23f;--p2-on:#171200;
+}
+html[data-theme="light"]{
+  --cf-bg:#faf7f1;--cf-card:#fffdf8;--cf-card-2:#f3ecdd;--cf-ink:#1c1a17;
+  --cf-muted:#453f34;--cf-line:#b9ab90;--cf-link:#6f4a00;--cf-accent-text:#6f4a00;
+  --cf-green:#14532d;--cf-yellow:#ffd23f;--cf-on-yellow:#171200;
+  --p2-bg:#faf7f1;--p2-card:#fffdf8;--p2-ink:#1c1a17;--p2-muted:#453f34;
+  --p2-line:#b9ab90;--p2-accent:#ffd23f;--p2-on:#171200;
+}
+
+/* Base text */
+html[data-theme] body.creator-page{background:var(--cf-bg)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(h1,h2,h3,h4,h5,h6,strong,b,summary,label,legend,dt){color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(p,li,small,figcaption,dd){color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page span{color:inherit;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page a{color:var(--cf-link)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(input,select,textarea){background:var(--cf-card)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--cf-line)!important}
+html[data-theme] body.creator-page :is(input,textarea)::placeholder{color:var(--cf-muted)!important;opacity:1!important}
+html[data-theme] body.creator-page :focus-visible{outline:3px solid var(--cf-accent-text)!important;outline-offset:3px!important}
+html[data-theme] body.creator-page .skip-to-main{background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+
+/* Header, footer, menus, bottom navigation */
+html[data-theme] body.creator-page :is(#site-nav,#main-nav,.mobile-header-tools,#site-footer,footer){background:var(--cf-bg)!important;color:var(--cf-ink)!important;border-color:var(--cf-line)!important}
+html[data-theme] body.creator-page :is(#site-nav,#main-nav,.mobile-header-tools) :is(a,button,span,strong){color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.theme-toggle,.share-trigger,.lang-current,.site-share-page-action){background:var(--cf-card)!important;color:var(--cf-ink)!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page :is(.lang-dropdown-menu,.nav-works-menu,.mobile-works-menu,.p2-sheet){background:var(--cf-card)!important;color:var(--cf-ink)!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page :is(.lang-dropdown-menu,.nav-works-menu,.mobile-works-menu,.p2-sheet) :is(a,button,summary,span,strong,small){color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.works-group-label,.mobile-works-head,.works-sub,.works-meta){color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.lang-btn.active,.nav-works-menu a:hover,.mobile-works-menu a:hover,.p2-sheet a:hover){background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.lang-btn.active,.nav-works-menu a:hover,.mobile-works-menu a:hover,.p2-sheet a:hover) *{color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page footer :is(p,li,small,span){color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page footer a{color:var(--cf-link)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.p2-nav,#mobileBottomNav.mobile-bottom-nav){background:var(--cf-bg)!important;color:var(--cf-muted)!important;border-top:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page :is(.p2-nav a,.p2-nav button,#mobileBottomNav .mobile-nav-item){background:transparent!important;color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.p2-nav [aria-current],#mobileBottomNav .mobile-nav-item.active,#mobileBottomNav .mobile-nav-item[aria-current]){color:var(--cf-accent-text)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .p2-sheet-head button{background:var(--cf-card-2)!important;color:var(--cf-ink)!important;border:1px solid var(--cf-line)!important}
+
+/* Marquee, index, filters, chips and tabs */
+html[data-theme] body.creator-page .p2-marquee{background:var(--cf-bg)!important;border-color:var(--cf-line)!important}
+html[data-theme] body.creator-page .p2-marquee-track{color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .p2-marquee-track b{color:var(--cf-accent-text)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.journal-filter-label,.journal-sort-label,.shop-index-label,.music-filter-count,.archive-total){color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.journal-filter button,.journal-sort button,.music-moods button,.chip,.longform-chip,.book-edition-tab,.shop-index-links a){
+  background:var(--cf-card)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;
+  border:1px solid var(--cf-line)!important;opacity:1!important;text-decoration:none!important}
+html[data-theme] body.creator-page :is(.journal-filter button,.journal-sort button,.music-moods button,.chip,.longform-chip,.book-edition-tab):is([aria-pressed="true"],[aria-selected="true"],.active,.is-active){
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--cf-yellow)!important}
+html[data-theme] body.creator-page :is(.journal-filter button,.journal-sort button,.music-moods button,.chip,.longform-chip,.book-edition-tab):is([aria-pressed="true"],[aria-selected="true"],.active,.is-active) *{color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+
+/* Buttons: primary = yellow/black; secondary = readable surface/ink */
+html[data-theme] body.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,#spotlight-listen,.record-track-actions button){
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;
+  border:1px solid var(--cf-yellow)!important;opacity:1!important;text-decoration:none!important}
+html[data-theme] body.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,#spotlight-listen,.record-track-actions button) *{
+  color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.shop-button--outline,.book-action.secondary,.music-detail-open,.music-actions>a:not(:first-of-type),.music-dialog-close,.book-dialog-close,.music-feature-actions a,.music-feature-actions button:not(#spotlight-listen)){
+  background:var(--cf-card)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;
+  border:1px solid var(--cf-line)!important;opacity:1!important;text-decoration:none!important}
+html[data-theme] body.creator-page :is(.shop-button--outline,.book-action.secondary,.music-detail-open,.music-actions>a:not(:first-of-type),.music-dialog-close,.book-dialog-close,.music-feature-actions a,.music-feature-actions button:not(#spotlight-listen)) *{
+  color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(button,a):disabled,html[data-theme] body.creator-page :is(button,a)[aria-disabled="true"]{opacity:.72!important}
+
+/* Bright/dark theme cards */
+html[data-theme] body.creator-page :is(.journal-card,.archive-path,.record-track-card,.longform-card,.book-card,.ogq-preview-card,.shop-guide-item,.music-tile){
+  background:var(--cf-card)!important;color:var(--cf-ink)!important;border:1px solid var(--cf-line)!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.journal-card,.archive-path,.record-track-card,.longform-card,.book-card,.ogq-preview-card,.shop-guide-item,.music-tile) :is(h2,h3,h4,strong,b){
+  color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.journal-card,.archive-path,.record-track-card,.longform-card,.book-card,.ogq-preview-card,.shop-guide-item,.music-tile) :is(p,li,small,figcaption){
+  color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.journal-card .number,.creator-kicker,.collection-overline,.shop-category,.longform-label,.record-track-meta,.release-catalog,.music-tile-label small){
+  color:var(--cf-accent-text)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page .journal-card .category{color:var(--cf-green)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page a.journal-card{color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;text-decoration:none!important}
+html[data-theme] body.creator-page :is(.archive-path a,.record-track-body a,.record-track-actions a,.shop-story-links a,.shop-guide-item a,.ogq-link){
+  color:var(--cf-link)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page .ogq-link{background:var(--cf-card-2)!important;border:1px solid var(--cf-line)!important;text-decoration:none!important}
+html[data-theme] body.creator-page .music-tile[aria-pressed="true"]{border-color:var(--cf-yellow)!important;box-shadow:0 0 0 2px var(--cf-yellow)!important}
+html[data-theme] body.creator-page .music-tile-play{background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.music-tracklists>summary,.record-track-head,.record-track-head *){color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.record-track-list li,.record-track-hint,.longform-meta,.longform-desc,.shop-publication-record,.shop-endnote,.ogq-desc){
+  color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+
+/* Always-dark panels: shop hero, music feature, digital album cards/dialog */
+html[data-theme] body.creator-page :is(.shop-masthead,#music-feature,.music-shop,.music-dialog){
+  background:#101e32!important;color:#fff7e8!important;border-color:#806b46!important}
+html[data-theme] body.creator-page #music-feature{background:linear-gradient(135deg,#2a1740,#120d24)!important}
+html[data-theme] body.creator-page :is(.shop-masthead,#music-feature,.music-shop,.music-dialog) :is(h1,h2,h3,h4,strong,b,summary){
+  color:#fff7e8!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.shop-masthead,#music-feature,.music-shop,.music-dialog) :is(p,li,small,figcaption){
+  color:#e8e0cf!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.shop-hero-feature,.music-feature-label,.music-shop .music-kicker,.music-dialog .music-kicker){
+  color:#ffd98a!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page .music-shop .music-price,html[data-theme] body.creator-page .music-shop .music-price small{
+  color:#fff4dc!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.shop-masthead,#music-feature) a{color:#fff7e8!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page :is(.shop-masthead .shop-button--outline,#music-feature .music-feature-actions a,#music-feature .music-feature-actions button:not(#spotlight-listen),.music-dialog .music-actions>a:not(:first-of-type),.music-dialog-close){
+  background:rgba(255,255,255,.10)!important;color:#fff7e8!important;-webkit-text-fill-color:currentColor!important;border:1px solid #aeb8c6!important}
+html[data-theme] body.creator-page :is(.shop-masthead .shop-button--outline,#music-feature .music-feature-actions a,#music-feature .music-feature-actions button:not(#spotlight-listen),.music-dialog .music-actions>a:not(:first-of-type),.music-dialog-close) *{
+  color:#fff7e8!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .music-platform-links a{color:#fff7e8!important;-webkit-text-fill-color:currentColor!important;text-decoration-color:#ffd23f!important}
+html[data-theme] body.creator-page .shop-index{background:var(--cf-bg)!important;color:var(--cf-ink)!important;border-color:var(--cf-line)!important}
+
+/* Book purchase dialog follows the theme surface */
+html[data-theme] body.creator-page .book-purchase-dialog{background:var(--cf-card)!important;color:var(--cf-ink)!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page .book-purchase-dialog :is(h2,h3,h4,strong,b){color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page .book-purchase-dialog :is(p,li,small,span){color:var(--cf-muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html[data-theme] body.creator-page .book-purchase-dialog :is(.shop-series,.book-meta){color:var(--cf-accent-text)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .book-purchase-dialog .shop-edition{background:var(--cf-card-2)!important;color:var(--cf-ink)!important;border-color:var(--cf-line)!important}
+html[data-theme] body.creator-page .book-purchase-dialog .book-dialog-close{background:var(--cf-card-2)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page .book-purchase-dialog .book-edition-tab:not([aria-pressed="true"]):not([aria-selected="true"]){
+  background:var(--cf-card)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page .book-purchase-dialog .book-edition-tab:is([aria-pressed="true"],[aria-selected="true"]){
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--cf-yellow)!important}
+html[data-theme] body.creator-page .book-purchase-dialog .book-action:not(.secondary){background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .book-purchase-dialog .book-action.secondary{background:var(--cf-card)!important;color:var(--cf-ink)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--cf-line)!important}
+html[data-theme] body.creator-page :is(.music-dialog,.book-purchase-dialog)::backdrop{background:rgba(0,0,0,.72)!important}
+/* Reassert primary actions after dark-panel/dialog descendant rules. */
+html[data-theme] body.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,#spotlight-listen,.record-track-actions button){
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--cf-yellow)!important;opacity:1!important}
+html[data-theme] body.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,#spotlight-listen,.record-track-actions button) *{
+  color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+/* Specificity guards against legacy cinematic/shop rules. */
+html[data-theme] body.creator-page.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,.record-track-actions button){
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--cf-yellow)!important}
+html[data-theme] body.creator-page.creator-page :is(.shop-button:not(.shop-button--outline),.book-action:not(.secondary),.music-actions>a:first-of-type,.ogq-buy,.music-more,.longform-buy,.read-link,.record-track-actions button) *{
+  color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page #music-feature #spotlight-listen{
+  background:var(--cf-yellow)!important;color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--cf-yellow)!important}
+html[data-theme] body.creator-page #music-feature #spotlight-listen *{color:var(--cf-on-yellow)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body.creator-page .music-shop .music-detail-open{
+  background:rgba(255,255,255,.10)!important;color:#fff7e8!important;-webkit-text-fill-color:currentColor!important;border:1px solid #aeb8c6!important;opacity:1!important}
+html[data-theme] body.creator-page .music-shop .music-detail-open *{color:#fff7e8!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+</style>
+
 </body>
 </html>

@@ -25,6 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .siege-watch-btn{display:inline-block;margin-top:8px;padding:10px 18px;border:1px solid rgba(201,168,76,.55);border-radius:999px;color:#e8d08a;font-weight:700;font-size:.9rem}
 @media(max-width:760px){.siege-posters{grid-template-columns:1fr;gap:20px}}
 </style>
+<link rel="stylesheet" href="/css/cinematic.css?v=papa-universe-29">
 </head><body class="creator-page creator-journal">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGDTQNVG"
@@ -46,4 +47,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="case-nav" aria-label="Journal navigation"><a class="creator-text-link" href="/journal-soundtrack"><span data-i18n="previous">← 저널 8 · 그림 소설에 OST를 더하는 이유</span></a><a class="creator-text-link" href="/journal-book-formats"><span data-i18n="next">저널 10 · 한 이야기를 여러 판본으로 출판할 때: 종이책, 전자책, 컬러링북 →</span></a></nav>
 </article></main><div id="site-footer"></div>
 <script src="/js/main.js?v=20261219-adsense" defer></script>
+<script>
+/* simple works submenu unify */
+(function(){
+var items=[["SISTER SQUAD","/sistersquad-hub"],["OST","/works#ost"],["이모티콘","/works#emoticons"],["음악","/music"],["배경화면","/wallpaper"]];
+var css=".simple-works-list{display:flex;flex-direction:column}.simple-works-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:18px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.25);color:#241f18!important;-webkit-text-fill-color:#241f18!important}html[data-theme='dark'] .simple-works-list a{color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important}.simple-works-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;padding:4px}.simple-works-head button{background:none;border:0;font-size:22px;cursor:pointer;color:inherit}";
+function build(menu,isMobile){
+ if(menu.dataset.simpleWorks)return; menu.dataset.simpleWorks="1";
+ var head=isMobile?'<div class="simple-works-head"><span>작품 둘러보기</span><button type="button" id="mobileWorksClose" aria-label="닫기">×</button></div>':'';
+ menu.innerHTML=head+'<nav class="simple-works-list">'+items.map(function(i){return '<a href="'+i[1]+'"><span>'+i[0]+'</span><span>↗</span></a>'}).join('')+'</nav>';
+ var c=menu.querySelector('#mobileWorksClose');
+ if(c)c.addEventListener('click',function(){menu.hidden=true;var t=document.querySelector('.mobile-works-trigger');if(t)t.setAttribute('aria-expanded','false')});
+}
+function run(){
+ if(!document.getElementById('simple-works-style')){var s=document.createElement('style');s.id='simple-works-style';s.textContent=css;document.head.appendChild(s)}
+ document.querySelectorAll('.mobile-works-menu').forEach(function(m){build(m,true)});
+ document.querySelectorAll('.nav-works-menu').forEach(function(m){build(m,false)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>

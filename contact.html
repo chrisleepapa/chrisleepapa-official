@@ -210,6 +210,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="CONTACT — Chris LEE.PAPA">
   <meta name="twitter:description" content="Chris LEE.PAPA에게 연락하기 — 음악·영상 협업, 출판 프로젝트, 비즈니스 제안 환영. 이메일을 통해 협업 문의를 받습니다. 크리에이터·AI 프로듀서·작가 Chris LEE.PAPA.">
   <meta name="twitter:image" content="https://chrisleepapa.com/images/og_share.png">
+<link rel="stylesheet" href="/css/cinematic.css?v=papa-universe-29">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -332,6 +333,27 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!subject.value.
 var url='mailto:papamunglog@gmail.com?subject='+encodeURIComponent(subject.value.trim().replace(/[\r\n]+/g,' '))+'&body='+encodeURIComponent(message.value.trim());
 note('메일 앱이 열리면 내용을 확인한 뒤 직접 발송해 주세요. 앱이 열리지 않으면 문의 내용을 복사해 이메일로 보내 주세요.','Review and send the message in your email app. If it does not open, copy your message and email it directly.');window.location.href=url;});
 copy.addEventListener('click',async function(){if(!message.value.trim()){note('복사할 문의 내용을 입력해 주세요.','Enter a message to copy.');return;}try{await navigator.clipboard.writeText(message.value);note('문의 내용을 복사했습니다.','Message copied.');}catch(_){message.focus();message.select();note('문의 내용을 선택했습니다. 복사해 주세요.','The message is selected. Please copy it.');}});form.hidden=false;
+})();
+</script>
+<script>
+/* simple works submenu unify */
+(function(){
+var items=[["SISTER SQUAD","/sistersquad-hub"],["OST","/works#ost"],["이모티콘","/works#emoticons"],["음악","/music"],["배경화면","/wallpaper"]];
+var css=".simple-works-list{display:flex;flex-direction:column}.simple-works-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:18px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.25);color:#241f18!important;-webkit-text-fill-color:#241f18!important}html[data-theme='dark'] .simple-works-list a{color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important}.simple-works-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;padding:4px}.simple-works-head button{background:none;border:0;font-size:22px;cursor:pointer;color:inherit}";
+function build(menu,isMobile){
+ if(menu.dataset.simpleWorks)return; menu.dataset.simpleWorks="1";
+ var head=isMobile?'<div class="simple-works-head"><span>작품 둘러보기</span><button type="button" id="mobileWorksClose" aria-label="닫기">×</button></div>':'';
+ menu.innerHTML=head+'<nav class="simple-works-list">'+items.map(function(i){return '<a href="'+i[1]+'"><span>'+i[0]+'</span><span>↗</span></a>'}).join('')+'</nav>';
+ var c=menu.querySelector('#mobileWorksClose');
+ if(c)c.addEventListener('click',function(){menu.hidden=true;var t=document.querySelector('.mobile-works-trigger');if(t)t.setAttribute('aria-expanded','false')});
+}
+function run(){
+ if(!document.getElementById('simple-works-style')){var s=document.createElement('style');s.id='simple-works-style';s.textContent=css;document.head.appendChild(s)}
+ document.querySelectorAll('.mobile-works-menu').forEach(function(m){build(m,true)});
+ document.querySelectorAll('.nav-works-menu').forEach(function(m){build(m,false)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>

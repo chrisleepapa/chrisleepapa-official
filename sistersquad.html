@@ -2075,7 +2075,8 @@ html[data-theme="dark"] .book-work--sister-squad-1 main .get-book-section .ss1-a
 .book-work--sister-squad-1 main .ss1-purchase-cta span{color:#24365e!important;-webkit-text-fill-color:#24365e!important}
 .book-work--sister-squad-1 main .ss1-purchase-link:hover{transform:translateY(-2px);box-shadow:0 15px 32px #18254430}.ss1-purchase-link:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media(max-width:640px){.book-work--sister-squad-1 main .ss1-purchase-link{grid-template-columns:70px minmax(0,1fr);gap:12px 16px;padding:18px}.book-work--sister-squad-1 main .ss1-purchase-cover img{height:94px}.book-work--sister-squad-1 main .ss1-purchase-cta{grid-column:1/-1;justify-content:space-between}.book-work--sister-squad-1 main .ss1-purchase-banner{margin:22px auto 34px}}@media(prefers-reduced-motion:reduce){.ss1-purchase-link{transition:none!important;transform:none!important}}
-</style><style>.book-work--sister-squad-1 main .ss1-purchase-link{grid-template-columns:140px minmax(0,1fr) auto}.book-work--sister-squad-1 main .ss1-purchase-cover img{height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:7px}@media(max-width:640px){.book-work--sister-squad-1 main .ss1-purchase-link{grid-template-columns:100px minmax(0,1fr)}}</style><style id="ss1-original-art">.book-work--sister-squad-1 main .ss1-purchase-cover{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;perspective:none!important;padding:0!important;overflow:visible!important}.book-work--sister-squad-1 main .ss1-purchase-cover::before,.book-work--sister-squad-1 main .ss1-purchase-cover::after,.book-work--sister-squad-1 main .ss1-purchase-cover img::before,.book-work--sister-squad-1 main .ss1-purchase-cover img::after{content:none!important;display:none!important}.book-work--sister-squad-1 main .ss1-purchase-cover img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain;transform:none!important;filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;clip-path:none!important;background:none!important;padding:0!important}</style></head>
+</style><style>.book-work--sister-squad-1 main .ss1-purchase-link{grid-template-columns:140px minmax(0,1fr) auto}.book-work--sister-squad-1 main .ss1-purchase-cover img{height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:7px}@media(max-width:640px){.book-work--sister-squad-1 main .ss1-purchase-link{grid-template-columns:100px minmax(0,1fr)}}</style><style id="ss1-original-art">.book-work--sister-squad-1 main .ss1-purchase-cover{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;perspective:none!important;padding:0!important;overflow:visible!important}.book-work--sister-squad-1 main .ss1-purchase-cover::before,.book-work--sister-squad-1 main .ss1-purchase-cover::after,.book-work--sister-squad-1 main .ss1-purchase-cover img::before,.book-work--sister-squad-1 main .ss1-purchase-cover img::after{content:none!important;display:none!important}.book-work--sister-squad-1 main .ss1-purchase-cover img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain;transform:none!important;filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;clip-path:none!important;background:none!important;padding:0!important}</style><link rel="stylesheet" href="/css/cinematic.css?v=papa-universe-29">
+</head>
 
 <body class="creator-page book-work book-work--sister-squad-1">
 <!-- Google Tag Manager (noscript) -->
@@ -2851,5 +2852,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         defer
     ></script>
 
-<script src="/js/ss1-intro-video.js?v=1" defer></script></body>
+<script src="/js/ss1-intro-video.js?v=1" defer></script><script>
+/* simple works submenu unify */
+(function(){
+var items=[["SISTER SQUAD","/sistersquad-hub"],["OST","/works#ost"],["이모티콘","/works#emoticons"],["음악","/music"],["배경화면","/wallpaper"]];
+var css=".simple-works-list{display:flex;flex-direction:column}.simple-works-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:18px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.25);color:#241f18!important;-webkit-text-fill-color:#241f18!important}html[data-theme='dark'] .simple-works-list a{color:#fff4dc!important;-webkit-text-fill-color:#fff4dc!important}.simple-works-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;padding:4px}.simple-works-head button{background:none;border:0;font-size:22px;cursor:pointer;color:inherit}";
+function build(menu,isMobile){
+ if(menu.dataset.simpleWorks)return; menu.dataset.simpleWorks="1";
+ var head=isMobile?'<div class="simple-works-head"><span>작품 둘러보기</span><button type="button" id="mobileWorksClose" aria-label="닫기">×</button></div>':'';
+ menu.innerHTML=head+'<nav class="simple-works-list">'+items.map(function(i){return '<a href="'+i[1]+'"><span>'+i[0]+'</span><span>↗</span></a>'}).join('')+'</nav>';
+ var c=menu.querySelector('#mobileWorksClose');
+ if(c)c.addEventListener('click',function(){menu.hidden=true;var t=document.querySelector('.mobile-works-trigger');if(t)t.setAttribute('aria-expanded','false')});
+}
+function run(){
+ if(!document.getElementById('simple-works-style')){var s=document.createElement('style');s.id='simple-works-style';s.textContent=css;document.head.appendChild(s)}
+ document.querySelectorAll('.mobile-works-menu').forEach(function(m){build(m,true)});
+ document.querySelectorAll('.nav-works-menu').forEach(function(m){build(m,false)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>

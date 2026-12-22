@@ -19,8 +19,8 @@
 .slide p{color:var(--muted);font-size:.94rem;line-height:1.7;flex:1}
 .slide .btn{align-self:flex-start;padding:11px 22px;font-size:.9rem}
 .dark-hero{position:relative;overflow:hidden;background:#0a0a10;color:#f4f1ea}
-.dark-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
-.dark-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.94),rgba(10,10,16,.35) 60%,rgba(10,10,16,.45))}
+.dark-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92;display:block}
+.dark-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,16,.28),rgba(10,10,16,.04) 42%,rgba(10,10,16,.9) 88%),linear-gradient(90deg,rgba(10,10,16,.55),transparent 65%)}
 .dark-hero .wrap{position:relative;z-index:1}
 .dark-hero h1,.dark-hero .lead{color:#f4f1ea}
 .dark-hero .eyebrow{color:#ffd23f}
@@ -50,36 +50,25 @@ html[data-theme="light"] .s4 .meta{color:#b8860b}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 /* ---------- HERO : fullscreen film ---------- */
-.s4 .page-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea;padding:0}
-.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
-.s4-hero-media img,.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
-.s4-hero-media .pc{display:none}
-@media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
-.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.06)}
-.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
-.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4 .page-hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea;padding:0}
+.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92;display:block}
+.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,16,.28),rgba(10,10,16,.04) 42%,rgba(10,10,16,.9) 88%),linear-gradient(90deg,rgba(10,10,16,.55),transparent 65%)}
+.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;box-sizing:border-box;padding:0 var(--pad) clamp(48px,7vw,84px)}
 .s4 .page-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#ffd23f;text-transform:uppercase}
 .s4 .page-hero .eyebrow::before{content:"";width:44px;height:2px;background:#ffd23f}
-.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,13rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,17vw,12.5rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
 .s4-about .page-hero h1{font-size:clamp(3rem,11.5vw,10.5rem)}
-.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:40em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
 .s4 .page-hero .meta{color:#ffd23f}
-/* hero cover: fixed straight panel flush to the hero edge (no floating) */
-.s4-float{position:absolute;z-index:2;right:0;bottom:0;width:clamp(150px,24vw,330px);margin:0;transform:none;animation:none;border-left:4px solid #ffd23f;border-top:4px solid #ffd23f;border-radius:clamp(10px,1.6vw,20px) 0 0 0;overflow:hidden}
-.s4-float img,.s4-float video{width:100%;display:block}
-.s4-wallpaper .s4-float{width:clamp(120px,17vw,220px)}
-.s4-ss .s4-float{width:clamp(220px,34vw,460px)}
-@media(max-width:760px){.s4-float{bottom:auto;top:0;right:0;width:36vw;border-top:0;border-bottom:4px solid #ffd23f;border-radius:0 0 0 clamp(10px,3vw,16px)}.s4-ss .s4-float{width:52vw}.s4-wallpaper .s4-float{width:28vw}}
-/* about: existing hero photo as the same fixed panel */
-.s4-about .hero-photo{position:absolute;z-index:2;right:0;bottom:0;width:clamp(220px,32vw,440px);margin:0;border:0;border-left:4px solid #ffd23f;border-top:4px solid #ffd23f;border-radius:clamp(12px,1.8vw,22px) 0 0 0;overflow:hidden;transform:none;animation:none}
-.s4-about .hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-@media(max-width:760px){.s4-about .hero-photo{bottom:auto;top:0;right:0;width:50vw;border-top:0;border-bottom:4px solid #ffd23f;border-radius:0 0 0 clamp(10px,3vw,16px)}}
-.s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
-.s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
-@keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(prefers-reduced-motion:reduce){.s4-scroll::after{animation:none}}
+/* hero type: second line outline (about-style); banner stays dark in both themes, no corner panel */
+.s4 .page-hero h1 .out{color:transparent;-webkit-text-stroke:2px #fff7e8;text-shadow:none}
+html[data-theme="light"] .s4 .page-hero{background:#0a0a10;color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero h1{color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero .lead{color:#efe9da}
+html[data-theme="light"] .s4 .page-hero .eyebrow{color:#ffd23f}
+@media(max-width:760px){.s4 .page-hero{min-height:86svh}.s4 .page-hero .wrap{padding-bottom:48px}.s4 .page-hero .eyebrow{font-size:.68rem;letter-spacing:.2em;max-width:100%}.s4 .page-hero .eyebrow::before{width:28px;flex:0 0 auto}.s4 .page-hero h1{font-size:clamp(3.2rem,17vw,5.5rem)}.s4 .page-hero h1 .out{-webkit-text-stroke-width:1.5px}.s4 .page-hero .lead{font-size:1.02rem}.s4 .page-hero .hero-actions .btn{max-width:100%;text-align:center}}
 
 /* ---------- marquee ---------- */
 .s4 .v3-marquee{overflow:hidden;background:#ffd23f;color:#171200;transform:none;margin:-26px 0 0;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -206,12 +195,12 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 </div></header>
 <main class="s4 s4-hub">
 
-<section class="page-hero dark-hero"><img class="hero-bg" src="/images/fairytown.jpeg" alt="" fetchpriority="high"><div class="hero-shade"></div><div class="wrap">
+<section class="page-hero dark-hero"><video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="/assets/story/story-01-thumb.jpg" src="/assets/story/story-01.mp4" aria-hidden="true"></video><div class="hero-shade"></div><div class="wrap">
 <p class="eyebrow">Original IP · Chris LEE.PAPA</p>
-<h1>SISTER<br>SQUAD</h1>
+<h1>SISTER<br><span class="out">SQUAD</span></h1>
 <p class="lead"><span data-ko="가족과 자매애, 용기와 희망에 관한 이야기. 율이와 정이, 루미나와 아르카디아의 세계를 한곳에서 만나보세요." data-en="A story about family, sisterhood, courage, and hope. Explore Yul and Jung, Lumina and Arcadia, in one place.">가족과 자매애, 용기와 희망에 관한 이야기. 율이와 정이, 루미나와 아르카디아의 세계를 한곳에서 만나보세요.</span></p>
 <div class="hero-actions"><a class="btn btn-accent" href="#protagonists"><span data-ko="주인공 만나기" data-en="Meet the Sisters">주인공 만나기</span></a><a class="btn btn-ghost" href="#series"><span data-ko="시리즈 보기" data-en="Explore the Series">시리즈 보기</span></a></div>
-</div><figure class="s4-float" aria-hidden="true"><img src="/images/sistersquad2_poster.jpg" alt=""></figure><p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</div>
 </section>
 <div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>YUL ✦ JUNG ✦ LUMINA ✦ ARCADIA ✦ SISTER SQUAD ✦&nbsp;</span><span>YUL ✦ JUNG ✦ LUMINA ✦ ARCADIA ✦ SISTER SQUAD ✦&nbsp;</span></div></div>
 

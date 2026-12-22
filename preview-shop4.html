@@ -30,24 +30,23 @@ html[data-theme="light"] .s4 .chip:hover{border-color:#b8860b}
 
 /* ---------- HERO : fullscreen film ---------- */
 .s4-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea}
-.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
-.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
+.s4-hero-media{position:absolute;inset:0;display:grid;grid-template-columns:1fr}
+.s4-hero-media video{width:100%;height:100%;object-fit:cover;display:block}
 .s4-hero-media .pc{display:none}
 @media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
 .s4-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
-.s4-hero-copy{position:relative;z-index:3;width:100%;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4-hero-copy{position:relative;z-index:3;width:100%;padding:clamp(120px,16vh,170px) var(--pad) clamp(96px,14vh,150px);box-sizing:border-box}
 .s4-kicker{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#ffd23f;text-transform:uppercase}
 .s4-kicker::before{content:"";width:44px;height:2px;background:#ffd23f}
-.s4-mega{font-weight:900;letter-spacing:-.045em;line-height:.86;text-transform:uppercase;font-size:clamp(4.2rem,17.5vw,15rem);margin:14px 0 8px;text-shadow:0 4px 40px rgba(0,0,0,.55)}
-.s4-mega .outline{display:block;color:transparent;-webkit-text-stroke:2.5px #f4f1ea}
+.s4-mega{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(4.6rem,min(19vw,24vh),16rem);margin:14px 0 10px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4-mega .outline{display:block;color:transparent;-webkit-text-stroke:2.5px #f4f1ea;text-shadow:none}
+html[lang="en"] .s4-mega{font-size:clamp(3rem,min(11vw,17vh),10rem)}
+@media(max-width:760px){.s4-kicker{font-size:.68rem;letter-spacing:.2em}}
 .s4-mega .y{color:#ffd23f}
 .s4-hero-sub{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .s4-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .s4-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
-/* hero book: fixed straight panel flush to the hero edge (no floating) */
-.s4-hero-book{position:absolute;z-index:2;right:0;bottom:0;width:clamp(150px,24vw,330px);margin:0;transform:none;animation:none;border-left:4px solid #ffd23f;border-top:4px solid #ffd23f;border-radius:clamp(10px,1.6vw,20px) 0 0 0;overflow:hidden}
-.s4-hero-book img{width:100%;display:block}
-@media(max-width:760px){.s4-hero-book{bottom:auto;top:0;right:0;width:38vw;border-top:0;border-bottom:4px solid #ffd23f;border-radius:0 0 0 clamp(10px,3vw,16px)}}
+html[data-theme="light"] .s4-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea}
 .s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75)}
 .s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
 @keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -234,7 +233,6 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <video class="pc" autoplay muted loop playsinline preload="metadata" poster="/assets/story/story-03-thumb.jpg" src="/assets/story/story-03.mp4"></video>
 </div>
 <div class="s4-hero-shade" aria-hidden="true"></div>
-<figure class="s4-hero-book"><img src="/assets/shop/sister-squad-2.webp" alt="SISTER SQUAD 2 저주받은 요정마을" fetchpriority="high"></figure>
 <div class="s4-hero-copy">
 <p class="s4-kicker">Official Store · Chris Lee.Papa</p>
 <h1 class="s4-mega"><span data-ko="공식" data-en="Official">공식</span><span class="outline" data-ko="스토어" data-en="Store">스토어</span></h1>

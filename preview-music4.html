@@ -83,16 +83,19 @@ html[data-theme="light"] .s4 .meta{color:#b8860b}
 .s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
 .s4 .page-hero .meta{color:#ffd23f}
-/* hero cover: fixed straight panel flush to the hero edge (no floating) */
-.s4-float{position:absolute;z-index:2;right:0;bottom:0;width:clamp(150px,24vw,330px);margin:0;transform:none;animation:none;border-left:4px solid #ffd23f;border-top:4px solid #ffd23f;border-radius:clamp(10px,1.6vw,20px) 0 0 0;overflow:hidden}
-.s4-float img,.s4-float video{width:100%;display:block}
-.s4-wallpaper .s4-float{width:clamp(120px,17vw,220px)}
-.s4-ss .s4-float{width:clamp(220px,34vw,460px)}
-@media(max-width:760px){.s4-float{bottom:auto;top:0;right:0;width:36vw;border-top:0;border-bottom:4px solid #ffd23f;border-radius:0 0 0 clamp(10px,3vw,16px)}.s4-ss .s4-float{width:52vw}.s4-wallpaper .s4-float{width:28vw}}
-/* about: existing hero photo as the same fixed panel */
-.s4-about .hero-photo{position:absolute;z-index:2;right:0;bottom:0;width:clamp(220px,32vw,440px);margin:0;border:0;border-left:4px solid #ffd23f;border-top:4px solid #ffd23f;border-radius:clamp(12px,1.8vw,22px) 0 0 0;overflow:hidden;transform:none;animation:none}
-.s4-about .hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-@media(max-width:760px){.s4-about .hero-photo{bottom:auto;top:0;right:0;width:50vw;border-top:0;border-bottom:4px solid #ffd23f;border-radius:0 0 0 clamp(10px,3vw,16px)}}
+.s4 .page-hero h1 .s4-outline{color:transparent;-webkit-text-stroke:2px #f4f1ea;text-shadow:none}
+html[data-theme="light"] .s4 .page-hero{background:#0a0a10;color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero h1{color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero .lead{color:#efe9da}
+html[data-theme="light"] .s4 .page-hero .eyebrow{color:#ffd23f}
+/* music banner: fullscreen album-cover wall, no corner panel / tilt */
+.s4-music .s4-hero-media{inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.s4-music .s4-hero-media .pc{display:block}
+.s4-music .s4-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
+.s4-music .s4-hero-shade{background:linear-gradient(to top,rgba(10,10,16,.97) 6%,rgba(10,10,16,.34) 55%,rgba(10,10,16,.5)),linear-gradient(100deg,rgba(10,10,16,.72),transparent 62%)}
+.s4-music .page-hero h1{font-size:clamp(3.2rem,12vw,11rem);line-height:.95;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:899px){.s4-music .s4-hero-media{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
+@media(max-width:760px){.s4-music .page-hero h1{font-size:clamp(3rem,16vw,5.2rem)}.s4-music .page-hero .lead{word-break:keep-all}}
 .s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
 .s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
 @keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -226,10 +229,10 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <section class="page-hero">
 <div class="s4-hero-media" aria-hidden="true"><img class="pc" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02217cf1e352f7a6618a6eb7ed" alt=""><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471" alt="" fetchpriority="high"><img class="pc" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dda6a50ecc6783fb319cbb43" alt=""></div><div class="s4-hero-shade" aria-hidden="true"></div><div class="wrap">
 <p class="eyebrow">Chris Lee.Papa — Music Archive</p>
-<h1><span data-ko="음악 아카이브" data-en="MUSIC ARCHIVE">음악 아카이브</span></h1>
+<h1><span data-ko="음악&lt;br&gt;&lt;span class=&quot;s4-outline&quot;&gt;아카이브&lt;/span&gt;" data-en="MUSIC&lt;br&gt;&lt;span class=&quot;s4-outline&quot;&gt;ARCHIVE&lt;/span&gt;">음악<br><span class="s4-outline">아카이브</span></span></h1>
 <p class="lead"><span data-ko="Spotify와 YouTube에서 발매된 앨범, EP, 싱글과 다양한 창작 음악을 한곳에서 소개합니다. 앨범별 제작 의도와 분위기를 살펴보고 정식 음원 감상처로 이동할 수 있습니다." data-en="Albums, EPs, singles, and creative works released on Spotify and YouTube, gathered in one place. Explore the idea and mood behind each release, then listen at the official source.">Spotify와 YouTube에서 발매된 앨범, EP, 싱글과 다양한 창작 음악을 한곳에서 소개합니다. 앨범별 제작 의도와 분위기를 살펴보고 정식 음원 감상처로 이동할 수 있습니다.</span></p>
 <div class="share-row"><button class="btn btn-ghost" type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.origin+'/music'})}else{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/music');this.textContent='링크 복사됨 ✓'}"><span data-ko="이 페이지 공유" data-en="Share This Page">이 페이지 공유</span></button></div>
-</div><figure class="s4-float" aria-hidden="true"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471" alt=""></figure><p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</div><p class="s4-scroll" aria-hidden="true">SCROLL</p>
 </section>
 <div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>ALBUMS ✦ EP ✦ SINGLE ✦ WORSHIP ✦ OST ✦&nbsp;</span><span>ALBUMS ✦ EP ✦ SINGLE ✦ WORSHIP ✦ OST ✦&nbsp;</span></div></div>
 

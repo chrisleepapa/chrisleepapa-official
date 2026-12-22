@@ -19,6 +19,17 @@
 html[data-theme="light"] .pill[aria-pressed="true"]{color:#fffdf8}
 .pill-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin:18px 0 8px}
 .share-row{margin-top:28px}
+/* dark media sections stay paper-on-ink in both themes */
+.about5 .a5-hero .a5-kicker,.about5 .a5-band .a5-kicker,.about5 .a5-connect .a5-kicker{color:#ffd23f}
+.about5 .a5-hero h1,.about5 .a5-band h2,.about5 .a5-connect h2{color:#f4f1ea}
+.about5 .a5-hero .a5-lead,.about5 .a5-band .a5-prose,.about5 .a5-connect .a5-prose{
+  color:color-mix(in srgb,#f4f1ea 86%,#0a0a10)}
+.about5 .a5-sticky img{aspect-ratio:3/4;object-fit:cover}
+/* existing small labels read as the same eyebrow */
+.s4 .s4-drag-hint,.s4 .pill-label,.s4 .chip-label{
+  font-family:var(--sans);font-size:.72rem;font-weight:900;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);text-align:left}
+
 @media(max-width:760px){.rail{gap:14px}.rail>*{flex-basis:78%}}
 
 .path-card,.j-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
@@ -366,85 +377,171 @@ dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 
 
 <style id="canva-pattern-v4">
-/* Canva pattern: one scene per screen, full-bleed media, huge type + one supporting line,
-   fixed media ratios, yellow only for lines/numbers/buttons, generous section space,
-   no floating/tilt/rotated marquee, outline type in hero only. */
-body.home-v3{overflow-x:clip}
+/* Canva reference pattern (4 designs): ONE huge title + small uppercase eyebrow,
+   exactly two type families, a 3-colour system (ink / paper / yellow),
+   imagery only as background or structure, ONE alignment (left) throughout,
+   generous whitespace, overlap used once per section (hero title over media),
+   no floating elements, no tilt. Body copy and links unchanged. */
 
-/* --- one scene per screen / full-bleed hero --- */
-.s4 .page-hero,.s4-hero,.about5 .a5-hero{width:100%;min-height:100svh}
-.s4 .page-hero .hero-bg,.s4-hero-media,.about5 .a5-hero video{position:absolute;inset:0;width:100%;height:100%}
-.s4 .page-hero .hero-bg,.s4-hero-media video,.about5 .a5-hero video{object-fit:cover}
-.s4 .featured,.s4 .v3-scene{min-height:92svh;align-items:center}
-.s4-final,.about5 .a5-band,.about5 .a5-connect{min-height:100svh}
-.about5 .a5-band,.about5 .a5-connect{padding:0}
-.s4 .page-hero .lead,.s4-hero-sub,.about5 .a5-lead{max-width:36em}
+/* ---- 3 colours only: ink, paper, yellow (shades are mixes of ink+paper) ---- */
+body.home-v3{--paper:#0a0a10;--ink:#f4f1ea;--accent:#ffd23f;
+  --muted:color-mix(in srgb,var(--ink) 66%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 18%,var(--paper));
+  --card:color-mix(in srgb,var(--ink) 6%,var(--paper));
+  background:var(--paper);color:var(--ink);overflow-x:clip}
+html[data-theme="light"] body.home-v3{--paper:#faf7f1;--ink:#1c1a17;--accent:#b8860b;
+  --muted:color-mix(in srgb,var(--ink) 68%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 16%,var(--paper));
+  --card:#fffdf8;background:var(--paper);color:var(--ink)}
+.about5{--a5-bg:#0a0a10;--a5-ink:#f4f1ea;--a5-acc:#ffd23f;--a5-acc-ink:#0a0a10;
+  --a5-sub:color-mix(in srgb,var(--a5-ink) 70%,var(--a5-bg));
+  --a5-card:color-mix(in srgb,var(--a5-ink) 6%,var(--a5-bg));
+  --a5-line:color-mix(in srgb,var(--a5-ink) 18%,var(--a5-bg))}
+html[data-theme="light"] .about5{--a5-bg:#faf7f1;--a5-ink:#1c1a17;--a5-acc:#b8860b;
+  --a5-sub:color-mix(in srgb,var(--a5-ink) 72%,var(--a5-bg));
+  --a5-card:#fffdf8;
+  --a5-line:color-mix(in srgb,var(--a5-ink) 16%,var(--a5-bg))}
 
-/* --- generous section spacing --- */
-.s4 .page-section{padding:clamp(110px,14vw,190px) 0}
-.about5 section{padding:clamp(110px,14vw,190px) 0}
-.about5 .a5-hero{padding:0}
-.s4-head{padding:clamp(110px,14vw,190px) var(--pad) clamp(36px,5vw,64px)}
-.s4 .section-head{padding-top:0;margin-bottom:clamp(40px,6vw,72px)}
-.s4-gallery,.s4-order,.s4-books-track{padding-bottom:clamp(90px,11vw,150px)}
-.s4-index{padding-bottom:clamp(90px,11vw,150px)}
-.s4-stickers{padding-bottom:clamp(90px,11vw,150px)}
+/* ---- exactly two type families: display sans + body serif ---- */
+body.home-v3,body.home-v3 button,body.home-v3 input,body.home-v3 select,
+.s4 .btn,.s4 .chip,.s4 .pill,.about5 .a5-btn{font-family:var(--sans)}
+.s4 h1,.s4 h2,.s4 h3,.s4 .s4-mega,.about5 h1,.about5 h2,.about5 h3,
+.s4 .j-num,.s4 .slide-num,.s4 .s4-no,.s4-step .big,.about5 .a5-num,
+.s4 .s4-price{font-family:var(--sans);font-weight:900}
+.s4 .lead,.s4 .prose,.s4 .s4-hero-sub,.about5 .a5-lead,.about5 .a5-prose,
+.about5 .a5-quote,.s4 .j-body p,.s4 .slide-body p,.s4 .path-card p,
+.s4 .m-body p,.s4 .s4-book-copy p,.s4 .s4-album-info p,.s4 .s4-row p,
+.about5 .a5-slide-body p{font-family:var(--serif)}
 
-/* --- huge type, one supporting line --- */
-.s4 .section-head h2,.s4-head h2,.about5 h2{font-size:clamp(2.6rem,8vw,6.8rem);line-height:1.02;letter-spacing:-.035em}
-.s4 .section-head .prose,.s4-head p{max-width:38em}
+/* ---- ONE alignment: left, everywhere in content ---- */
+.s4,.about5,.s4 section,.about5 section,.s4 .wrap,.about5 .a5-wrap,
+.s4 .section-head,.s4-head,.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,
+.s4 .track-card,.s4 .p-card,.s4 .slide,.s4 .s4-book,.s4 .s4-album,.s4 .s4-step,
+.s4 .s4-row,.s4 .featured,.s4 .v3-scene,.s4 .notice-box,.about5 .a5-slide,
+.about5 .a5-band-in,.about5 .a5-hero-in,.s4 .s4-final,.about5 .a5-connect,
+.site-footer{text-align:left}
+.s4 .s4-price,.s4 .m-actions .btn,.s4 .hero-actions .btn,
+.s4 .s4-sticker-cta,.s4 .s4-sticker-cta .btn{text-align:left}
+.s4 .s4-sticker-cta{margin-inline:0;justify-content:flex-start}
+.s4 .s4-sticker-cta .btn{align-items:flex-start;justify-content:flex-end}
+.s4 .featured-cover,.s4 .v3-scene video,.s4 .s4-book-art img,
+.s4 .s4-book.flip .s4-book-art img{margin-inline:0}
+.s4 .rail>*{scroll-snap-align:start}
+.s4 .rail>*:nth-child(even){margin-top:0}
 
-/* --- outline type: hero only --- */
-.s4 .section-head::before{content:none!important}
-.s4-head .ghost,.s4-book .bgword{display:none!important}
-.s4 .j-num,.s4 .slide-num,.s4-step .big,.about5 .a5-num{color:#ffd23f;-webkit-text-stroke:0}
-.s4-step .big{font-size:clamp(4rem,11vw,8rem)}
-html[data-theme="light"] .s4 .j-num,html[data-theme="light"] .s4 .slide-num,
-html[data-theme="light"] .s4-step .big,html[data-theme="light"] .about5 .a5-num{color:#b8860b;-webkit-text-stroke:0}
-
-/* --- yellow only: lines, numbers, buttons --- */
-.s4 .eyebrow,.s4 .page-hero .eyebrow,.s4-kicker,.about5 .a5-kicker{color:inherit}
-.s4 .meta,.s4-album-info .meta,.s4-book-copy .meta,.about5 .a5-meta{color:var(--muted,var(--a5-sub))}
+/* ---- small uppercase eyebrow above the one huge title ---- */
+.s4 .eyebrow,.s4 .page-hero .eyebrow,.s4 .s4-kicker,.about5 .a5-kicker{
+  font-family:var(--sans);font-size:.72rem;font-weight:900;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.about5 .a5-kicker{color:var(--a5-acc)}
+.s4 .page-hero .eyebrow,.s4 .s4-kicker{color:#ffd23f}
+.s4 .eyebrow::before,.s4 .s4-kicker::before,.about5 .a5-kicker::before{
+  content:"";display:inline-block;width:44px;height:2px;background:currentColor;
+  vertical-align:middle;margin-right:14px}
+.s4 .meta,.about5 .a5-meta{font-family:var(--sans);font-size:.72rem;font-weight:900;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .about5 .a5-meta{color:var(--a5-sub)}
-.s4 .j-read{color:inherit;text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:5px}
-.about5 .a5-slide a{color:inherit;text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:4px}
-.s4-head h2 em,.s4-final h2 .y,.s4-mega .y{color:inherit;text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:.07em;text-underline-offset:.14em}
-.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,.s4 .slide,
-.s4 .notice-box,.s4 .featured>div,.s4 .v3-scene-copy,.s4-step,
-.s4-books-track .s4-book,.s4-index .s4-row{background:var(--card)}
 
-/* --- marquee: straight, still, yellow line only --- */
-.s4 .v3-marquee,.s4-marquee,.about5 .a5-marquee{background:var(--paper,var(--a5-bg));color:var(--ink,var(--a5-ink));
+/* ---- ONE huge title per screen; section titles one step down ---- */
+.s4 .page-hero h1,.s4 .s4-mega,.about5 .a5-hero h1{
+  font-size:clamp(3.4rem,13vw,12rem);line-height:.92;letter-spacing:-.045em;
+  text-transform:uppercase;margin:0 0 22px;overflow-wrap:break-word;word-break:keep-all}
+.s4 .section-head h2,.s4-head h2,.about5 h2,.s4 .s4-final h2,.about5 .a5-connect h2{
+  font-size:clamp(2.4rem,7vw,5.6rem);line-height:1.0;letter-spacing:-.035em;
+  margin:0 0 20px;overflow-wrap:break-word;word-break:keep-all}
+.s4 .lead,.s4 .s4-hero-sub,.about5 .a5-lead{max-width:34em;font-size:clamp(1.02rem,2.2vw,1.3rem);line-height:1.7}
+.s4 .prose,.about5 .a5-prose{max-width:40em;line-height:1.85}
+/* outline type: hero title only, never repeated in sections */
+.s4 .section-head::before{content:none!important}
+.s4-head .ghost,.s4 .s4-book .bgword,.about5 .ghost{display:none!important}
+.s4 .j-num,.s4 .slide-num,.s4 .s4-no,.s4-step .big,.about5 .a5-num,.s4 .s4-price{
+  color:var(--accent);-webkit-text-stroke:0}
+.about5 .a5-num{color:var(--a5-acc)}
+.s4-head h2 em,.s4 .s4-final h2 .y,.s4 .s4-mega .y{color:inherit;
+  text-decoration:underline;text-decoration-color:#ffd23f;
+  text-decoration-thickness:.07em;text-underline-offset:.14em}
+
+/* ---- generous whitespace ---- */
+.s4 .page-section{padding:clamp(120px,15vw,200px) 0}
+.about5 section{padding:clamp(120px,15vw,200px) 0}
+.about5 .a5-hero,.about5 .a5-band,.about5 .a5-connect{padding:0}
+.s4-head{padding:clamp(120px,15vw,200px) var(--pad) clamp(40px,5vw,64px)}
+.s4 .section-head{padding-top:0;margin-bottom:clamp(48px,6vw,80px)}
+.s4 .rail{gap:clamp(20px,3vw,40px);padding-bottom:clamp(24px,4vw,48px)}
+.s4-gallery,.s4-order,.s4-books-track,.s4-index,.s4-stickers{
+  padding-bottom:clamp(100px,12vw,160px)}
+.s4 .j-body,.s4 .slide-body,.s4 .m-body,.about5 .a5-slide-body{padding:clamp(24px,3vw,36px)}
+.s4 .path-card{padding:clamp(28px,3.4vw,44px)}
+
+/* ---- imagery as background / structure only ---- */
+.s4 .page-hero,.s4 .s4-hero,.about5 .a5-hero{width:100%;min-height:100svh}
+.s4 .page-hero .hero-bg,.s4 .s4-hero-media,.about5 .a5-hero video,
+.about5 .a5-band>img,.about5 .a5-connect video,.s4 .s4-final video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s4 .s4-hero-media{inset:0}
+.s4 .s4-hero-media img,.s4 .s4-hero-media video,.s4 .page-hero .hero-bg{transform:none}
+.s4 .s4-final,.about5 .a5-band,.about5 .a5-connect{min-height:100svh}
+.s4 .featured,.s4 .v3-scene{min-height:0;align-items:flex-start}
+/* structural media: fixed ratios, flush to card edge, no decorative crops */
+.s4 .j-card img.thumb{aspect-ratio:16/10;object-fit:cover}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .featured-cover img,
+.s4 .s4-album .art,.s4 .s4-sticker-row img,.s4 .media-sq{aspect-ratio:1/1;object-fit:cover}
+.s4 .s4-book-art img,.s4 .p-card .book-cover,.about5 .a5-slide img,
+.s4 .media-45{aspect-ratio:3/4;object-fit:cover}
+.s4 .media-tall,.s4 .v3-scene video{aspect-ratio:9/16;object-fit:cover}
+.s4 .media-wide{aspect-ratio:16/9;object-fit:cover}
+.s4 .rail,.s4-gallery,.s4-order,.s4-books-track,.s4-index,.s4 .s4-sticker-row,
+.about5 .a5-slider{width:100%;box-sizing:border-box}
+
+/* ---- overlap once per section: hero/final title over media only ---- */
+.s4 .featured>div,.s4 .v3-scene-copy{margin:0}
+.s4 .s4-book-copy,.s4 .s4-book.flip .s4-book-copy{margin:0}
+.s4 .s4-price{position:static;display:block;margin:0 0 14px;
+  font-size:clamp(2rem,5vw,3.2rem)}
+.s4 .s4-step img{position:static;width:min(100%,260px);margin-top:28px;opacity:1}
+.s4 .s4-album:nth-child(2),.s4 .s4-sticker-row a:nth-child(even){transform:none}
+.s4 .s4-gallery{padding-top:16px}
+.s4 .s4-step .txt{max-width:none}
+
+/* ---- flat surfaces: no tinted gradients, no coloured shadows ---- */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,
+.s4 .slide,.s4 .notice-box,.s4 .featured>div,.s4 .v3-scene-copy,.s4 .s4-step,
+.s4 .s4-books-track .s4-book,.s4 .s4-index .s4-row,.about5 .a5-slide{
+  background:var(--card);box-shadow:none}
+.about5 .a5-slide{background:var(--a5-card)}
+.s4 .btn-accent,.about5 .a5-btn{background:#ffd23f!important;border-color:#ffd23f!important;
+  color:#0a0a10!important;-webkit-text-fill-color:#0a0a10}
+.s4 .pill[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#0a0a10!important}
+.s4 .j-read,.about5 .a5-slide a{color:inherit;text-decoration:underline;
+  text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* ---- marquee: straight, still, yellow rules only ---- */
+.s4 .v3-marquee,.s4 .s4-marquee,.about5 .a5-marquee{background:var(--paper);color:var(--ink);
   border-block:2px solid #ffd23f;margin:0;transform:none;box-shadow:none}
 .about5 .a5-marquee{background:var(--a5-bg);color:var(--a5-ink)}
-.s4 .v3-marquee-track,.s4-marquee-track,.about5 .a5-marquee div{animation:none!important;transform:none!important}
-html[data-theme="light"] .s4 .v3-marquee{background:var(--paper)}
+.s4 .v3-marquee-track,.s4 .s4-marquee-track,.about5 .a5-marquee div{
+  animation:none!important;transform:none!important}
 
-/* --- no floating / tilt / overlap --- */
+/* ---- no floating, no tilt, no hover lift/zoom/rotate ---- */
 .rv,.rv-l,.rv-r,.about5 .a5-reveal{transform:none}
-.s4 .btn-accent:hover,.s4 .chip:hover,.s4-album:nth-child(2),.s4-sticker-row a:nth-child(even),
+.s4 .btn:hover,.s4 .btn-accent:hover,.s4 .chip:hover,.s4 .pill:hover,
 .s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,
 .s4 .slide:hover>img,.s4 .slide:hover>a>img,.s4 .featured-cover:hover img,
-.s4-album:hover .art img,.s4-album:hover .art::after,.s4-book-art a:hover img,
-.s4-sticker-row a:hover,.s4-row:hover .go{transform:none}
-.s4 .featured>div,.s4 .v3-scene-copy{margin-left:0}
-.s4-book-copy,.s4-book.flip .s4-book-copy{margin:0}
-.s4-price{position:static;display:block;text-align:right;margin:0 0 14px;
-  font-size:clamp(2rem,5vw,3.2rem);color:#ffd23f;-webkit-text-stroke:0}
-html[data-theme="light"] .s4-price{color:#b8860b;-webkit-text-stroke:0}
-.s4-gallery{padding-top:16px}
-.s4-step .txt{max-width:none}
-.s4-step img{position:static;width:min(100%,260px);margin-top:28px;opacity:1}
+.s4 .s4-album:hover .art img,.s4 .s4-album:hover .art::after,
+.s4 .s4-book-art a:hover img,.s4 .s4-sticker-row a:hover,.s4 .s4-row:hover .go{
+  transform:none}
+.s4 .s4-album .art::after{box-shadow:none;color:#0a0a10}
 
-/* --- fixed media ratios: book 3:4, album 1:1, video 9:16 --- */
-.s4-book-art img,.s4-step img,.s4 .p-card .book-cover,.about5 .a5-slide img{aspect-ratio:3/4;object-fit:cover}
-.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .featured-cover img,
-.s4-album .art,.s4-sticker-row img,.s4 .media-sq{aspect-ratio:1/1}
-.s4 .media-tall,.s4 .v3-scene video{aspect-ratio:9/16;object-fit:cover}
-.s4 .media-45{aspect-ratio:3/4;object-fit:cover}
-
-/* --- full-bleed rails --- */
-.s4 .rail,.s4-gallery,.s4-order,.s4-books-track,.s4-index,.s4-sticker-row,.about5 .a5-slider{width:100%;box-sizing:border-box}
+@media(max-width:760px){
+  .s4 .page-hero h1,.s4 .s4-mega,.about5 .a5-hero h1{font-size:clamp(3rem,15vw,5rem)}
+  .s4 .section-head h2,.s4-head h2,.about5 h2{font-size:clamp(2.1rem,10vw,3.2rem)}
+  .s4 .page-section,.about5 section{padding:clamp(88px,22vw,120px) 0}
+  .about5 .a5-hero,.about5 .a5-band,.about5 .a5-connect{padding:0}
+  .s4 .eyebrow,.s4 .s4-kicker,.about5 .a5-kicker{letter-spacing:.24em}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-l,.rv-r,.about5 .a5-reveal{transition:none}
+}
 </style>
 </body>
 </html>

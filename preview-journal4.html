@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제작기 | Chris LEE.PAPA</title>
+<meta name="description" content="Chris LEE.PAPA가 두 딸과 시작한 그림 소설부터 POD·KDP 독립출판, AI 삽화와 음악·영상 제작까지 직접 경험하며 배운 과정과 시행착오를 담은 15편의 창작 기록입니다.">
+<script>(function(){try{var t=localStorage.getItem('clp-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';var l=localStorage.getItem('pref-lang');document.documentElement.lang=(l==='en')?'en':'ko';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="stylesheet" href="/css/preview-site.css">
+<style>
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 14px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;min-width:0}
+.pill-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;white-space:nowrap}
+.pill-row::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font-family:var(--sans);font-weight:800;font-size:.9rem;cursor:pointer}
+.pill:hover{border-color:var(--accent);color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a1400}
+html[data-theme="light"] .pill[aria-pressed="true"]{color:#fffdf8}
+.pill-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin:18px 0 8px}
+.share-row{margin-top:28px}
+@media(max-width:760px){.rail{gap:14px}.rail>*{flex-basis:78%}}
+
+.path-card,.j-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.path-card{padding:26px}
+.path-card h3{font-family:var(--serif);font-size:1.35rem;line-height:1.4;margin-bottom:10px}
+.path-card p{color:var(--muted);font-size:.95rem;flex:1;margin-bottom:18px}
+.j-card img.thumb{width:100%;aspect-ratio:16/10;object-fit:cover}
+.j-card .edge-strip{display:flex;gap:6px;padding:10px 18px 0}
+.j-card .edge-strip img{width:50%;aspect-ratio:4/1;object-fit:cover;border-radius:6px}
+.j-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.j-num{font-family:var(--serif);font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}
+.j-body h3{font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.j-body p{color:var(--muted);font-size:.93rem;line-height:1.65;flex:1}
+.j-read{font-weight:800;color:var(--accent)}
+.j-card[hidden]{display:none}
+.filter-status{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+</style>
+<style>
+/* ===== v4 — SHOP v4 style: fullscreen media, overlapping type, horizontal slides. No card grid / 2-col. ===== */
+body.home-v3{overflow-x:clip}
+.s4{--pad:clamp(20px,5vw,72px)}
+.s4 section{padding:0}
+.s4 .btn-accent{background:#ffd23f!important;border-color:#ffd23f!important;color:#171200!important}
+.s4 .btn-accent:hover{transform:translateY(-2px) rotate(-1deg)}
+.s4 .btn{transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.s4 .chip{height:42px;padding:0 18px;font-weight:700;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(6px)}
+.s4 .chip:hover{border-color:#ffd23f;transform:translateY(-2px)}
+html[data-theme="light"] .s4 .chip:hover{border-color:#b8860b}
+.s4 .meta{color:#ffd23f;font-weight:900;letter-spacing:.14em}
+html[data-theme="light"] .s4 .meta{color:#b8860b}
+.s4 img,.s4 video{max-width:100%}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- HERO : fullscreen film ---------- */
+.s4 .page-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea;padding:0}
+.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
+.s4-hero-media img,.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
+.s4-hero-media .pc{display:none}
+@media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
+.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.06)}
+.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
+.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4 .page-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#ffd23f;text-transform:uppercase}
+.s4 .page-hero .eyebrow::before{content:"";width:44px;height:2px;background:#ffd23f}
+.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,13rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4-about .page-hero h1{font-size:clamp(3rem,11.5vw,10.5rem)}
+.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
+.s4 .page-hero .meta{color:#ffd23f}
+.s4-float{position:absolute;z-index:2;right:clamp(-30px,4vw,70px);bottom:clamp(120px,20vh,210px);width:clamp(150px,24vw,330px);margin:0;transform:rotate(6deg);filter:drop-shadow(0 34px 44px rgba(0,0,0,.65));animation:s4float 6s ease-in-out infinite}
+.s4-float img,.s4-float video{width:100%;border-radius:clamp(10px,1.6vw,20px);display:block}
+.s4-wallpaper .s4-float{width:clamp(120px,17vw,220px)}
+.s4-ss .s4-float{width:clamp(220px,34vw,460px)}
+@keyframes s4float{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-16px)}}
+@media(max-width:760px){.s4-float{bottom:auto;top:11svh;right:-24px;width:40vw;opacity:.92}.s4-ss .s4-float{width:58vw}.s4-wallpaper .s4-float{width:30vw}}
+@media(prefers-reduced-motion:reduce){.s4-float{animation:none}}
+/* about: existing hero photo becomes the floating tilted media */
+.s4-about .hero-photo{position:absolute;z-index:2;right:clamp(-30px,4vw,70px);bottom:clamp(120px,20vh,210px);width:clamp(220px,32vw,440px);margin:0;border:0;border-radius:clamp(12px,1.8vw,22px);overflow:hidden;transform:rotate(5deg);filter:drop-shadow(0 34px 44px rgba(0,0,0,.65));animation:s4float 6s ease-in-out infinite}
+.s4-about .hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+@media(max-width:760px){.s4-about .hero-photo{bottom:auto;top:11svh;right:-24px;width:56vw;opacity:.92}}
+.s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
+.s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
+@keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.s4-scroll::after{animation:none}}
+
+/* ---------- marquee ---------- */
+.s4 .v3-marquee{overflow:hidden;background:#ffd23f;color:#171200;transform:rotate(-1.2deg) scale(1.02);margin:-26px 0 0;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.s4 .v3-marquee-track{display:flex;width:max-content;animation:s4move 18s linear infinite;font-weight:900;letter-spacing:.14em;font-size:clamp(.95rem,2.4vw,1.3rem);padding:14px 0;white-space:nowrap}
+@keyframes s4move{to{transform:translateX(-50%)}}
+html[data-theme="light"] .s4 .v3-marquee{background:#ffd23f;border:0}
+html[data-theme="light"] .s4 .v3-marquee-track{color:#171200}
+@media(prefers-reduced-motion:reduce){.s4 .v3-marquee-track{animation:none}}
+
+/* ---------- sections : giant overlapping type ---------- */
+.s4 .page-section{position:relative;overflow-x:clip;border-top:0;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.s4 .page-section>.wrap,.s4>.wrap{max-width:none;margin:0;padding:0 var(--pad)}
+.s4 .section-head{position:relative;display:block;padding-top:clamp(44px,7vw,84px);margin-bottom:clamp(20px,3.4vw,40px)}
+.s4 .section-head::before{content:attr(data-ghost);position:absolute;top:0;left:-6px;font-weight:900;font-size:clamp(4.2rem,14vw,12rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
+.s4 .section-head h2{position:relative;font-family:var(--sans);font-weight:900;letter-spacing:-.035em;font-size:clamp(2.3rem,7.2vw,5rem);line-height:1.04;margin:0;overflow-wrap:break-word}
+.s4 .eyebrow{color:#ffd23f;font-weight:900;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
+html[data-theme="light"] .s4 .eyebrow{color:#b8860b}
+.s4 .prose{color:var(--muted);line-height:1.85;max-width:42em;font-size:1.02rem}
+.s4 .prose strong{color:var(--ink)}
+.s4 .prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.s4-drag-hint{font-size:.72rem;font-weight:900;letter-spacing:.34em;color:var(--muted);margin:6px 0 4px}
+.s4 .filter-status{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.s4 .pill-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;white-space:nowrap}
+.s4 .pill-row::-webkit-scrollbar{display:none}
+.s4 .pill{flex:0 0 auto;height:46px;padding:0 20px;font-weight:800;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.s4 .pill[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#171200!important}
+.s4 .pill-label{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:var(--muted);margin:20px 0 8px}
+.s4 .chip-row,.s4 .action-row,.s4 .index-row{display:flex;gap:10px;flex-wrap:wrap}
+.s4 .notice-box{border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card))}
+
+/* ---------- horizontal slides (every list) ---------- */
+.s4 .rail{display:flex;align-items:flex-start;gap:clamp(18px,3.4vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding:16px var(--pad) clamp(44px,6vw,76px);cursor:grab}
+.s4 .rail::-webkit-scrollbar{display:none}
+.s4 .rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4 .rail>*{flex:0 0 min(84vw,560px);scroll-snap-align:center;min-width:0}
+.s4 .rail>.j-card{flex-basis:min(86vw,640px)}
+.s4 .rail>.m-card,.s4 .rail>.lf-card{flex-basis:min(78vw,480px)}
+.s4 .rail>.p-card{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide:has(>video.media-tall){flex-basis:min(74vw,400px)}
+.s4 .rail>*:nth-child(even){margin-top:clamp(14px,3vw,40px)}
+
+/* slide cards */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,.s4 .slide{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card));border:1px solid var(--line);border-radius:clamp(22px,3.4vw,36px);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.28)}
+html[data-theme="light"] .s4 .j-card,html[data-theme="light"] .s4 .path-card,html[data-theme="light"] .s4 .m-card,html[data-theme="light"] .s4 .lf-card,html[data-theme="light"] .s4 .track-card,html[data-theme="light"] .s4 .p-card,html[data-theme="light"] .s4 .slide{box-shadow:0 24px 48px rgba(60,45,10,.16)}
+.s4 .j-card[hidden],.s4 .m-card[hidden]{display:none}
+.s4 .j-card img.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .p-card .cover{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .p-card .book-cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--paper);padding:24px;box-sizing:border-box}
+.s4 .p-card .sticker{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.s4 .p-card .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.s4 .slide img,.s4 .slide video{width:100%;object-fit:cover;background:#000;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .media-tall{aspect-ratio:9/16}.s4 .media-wide{aspect-ratio:16/10}.s4 .media-sq{aspect-ratio:1/1}.s4 .media-45{aspect-ratio:4/5}
+.s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,.s4 .slide:hover>img,.s4 .slide:hover>a>img{transform:scale(1.05) rotate(.5deg)}
+.s4 .j-body,.s4 .m-body,.s4 .p-body,.s4 .slide-body{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:10px;flex:1}
+.s4 .path-card{padding:clamp(28px,5vw,52px)}
+.s4 .text-slide .slide-body{padding:clamp(28px,5vw,52px)}
+.s4 .j-body h3,.s4 .m-body h3,.s4 .p-body h3,.s4 .slide h3,.s4 .path-card h3{font-family:var(--sans);font-weight:900;letter-spacing:-.025em;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.16;margin:0;overflow-wrap:break-word}
+.s4 .j-body p,.s4 .m-body p,.s4 .p-body p,.s4 .slide p,.s4 .path-card p{color:var(--muted);line-height:1.8;font-size:1rem}
+.s4 .j-num,.s4 .slide-num{font-weight:900;font-size:clamp(3rem,8vw,5.4rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #ffd23f}
+html[data-theme="light"] .s4 .j-num,html[data-theme="light"] .s4 .slide-num{-webkit-text-stroke-color:#b8860b}
+.s4 .num{font-weight:900;font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.1;color:#ffd23f;letter-spacing:-.02em}
+html[data-theme="light"] .s4 .num{color:#b8860b}
+.s4 .j-read{font-weight:900;color:#ffd23f}
+html[data-theme="light"] .s4 .j-read{color:#b8860b}
+.s4 .slide .btn,.s4 .p-body .btn{align-self:flex-start;margin-top:auto}
+.s4 .m-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.s4 .m-actions .btn{width:100%;text-align:center;box-sizing:border-box;padding:14px 18px}
+.s4 .chip-label{font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-top:8px}
+.s4 .track-card{padding:clamp(20px,3.6vw,36px);align-self:flex-start}
+.s4 .track-card summary{cursor:pointer;font-weight:900;letter-spacing:-.02em;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.25;padding:10px 0;list-style:none}
+.s4 .track-card summary::-webkit-details-marker{display:none}
+.s4 .track-card ol{list-style:none;margin:10px 0 14px;padding:0}
+.s4 .track-card li{display:flex;gap:14px;padding:10px 2px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.s4 .track-card li span:first-child{color:var(--muted);font-size:.8rem;padding-top:3px;flex:0 0 2em}
+.s4 .track-note{color:var(--muted);line-height:1.75;margin:8px 0 14px}
+.s4 .price{font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.2}
+.s4 .price small{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px}
+
+/* ---------- featured / scene : giant media, overlapping copy panel ---------- */
+.s4 .featured{display:flex;align-items:center;background:transparent;border:0;padding:0}
+.s4 .featured-cover{flex:0 0 min(56vw,640px);display:block;border-radius:clamp(20px,3vw,36px);overflow:hidden;transform:rotate(-2deg);box-shadow:0 44px 90px rgba(0,0,0,.5)}
+.s4 .featured-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .featured-cover:hover img{transform:scale(1.06) rotate(.6deg)}
+.s4 .featured>div{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .featured h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06;margin:10px 0 16px;overflow-wrap:break-word}
+.s4 .featured p.story{color:var(--muted);line-height:1.85;max-width:36em}
+.s4 .cover-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+@media(max-width:820px){.s4 .featured{flex-direction:column;align-items:stretch}.s4 .featured-cover{flex:none;width:min(88vw,520px);margin:0 auto}.s4 .featured>div{margin:-56px 0 0}}
+.s4 .v3-scene{position:relative;display:flex;align-items:center}
+.s4 .v3-scene video{flex:0 0 min(46vw,480px);width:min(46vw,480px);max-width:none;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:clamp(20px,3vw,36px);box-shadow:0 44px 90px rgba(0,0,0,.5);display:block;transform:rotate(-1.6deg)}
+.s4 .v3-scene-copy{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(26px,4.6vw,50px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .v3-scene-copy h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.08;margin:8px 0 18px}
+@media(max-width:820px){.s4 .v3-scene{flex-direction:column;align-items:stretch}.s4 .v3-scene video{flex:none;width:min(84vw,420px);margin:0 auto}.s4 .v3-scene-copy{margin:-56px 0 0}}
+.s4 .ep-btn{display:block;width:100%}
+
+
+/* specificity vs preview-site.css (desktop wrap cap, light-theme ghost button) */
+body.home-v3 .s4 .page-hero .wrap,body.home-v3 .s4 .page-section>.wrap,body.home-v3 .s4>.wrap{max-width:none;margin:0;padding-left:var(--pad);padding-right:var(--pad)}
+html[data-theme="light"] body.home-v3 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea}
+.s4 .btn:hover{background:#ffd23f;border-color:#ffd23f;color:#171200}
+.s4-about .page-hero .wrap{position:static}
+.s4-about .page-hero .eyebrow,.s4-about .page-hero h1,.s4-about .page-hero .lead,.s4-about .page-hero .hero-actions,.s4-about .page-hero .meta{position:relative;z-index:3}
+
+/* dialog (kept, restyled) */
+dialog.p-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;width:min(640px,calc(100% - 32px));max-height:86dvh;overflow:auto;margin:auto}
+dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.p-dialog h3{font-weight:900;letter-spacing:-.025em;font-size:1.7rem;line-height:1.2;margin-bottom:6px}
+.p-dialog .sub{color:var(--muted);margin-bottom:8px}
+.edition{border-top:1px solid var(--line);padding:18px 0}
+.edition h4{font-size:1.05rem;margin-bottom:6px}
+.edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
+.dialog-close{display:block;margin:0 0 14px auto}
+</style>
+</head>
+<body class="home-v3">
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">CHRIS LEE.PAPA</a>
+<nav class="main-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><a href="/works" data-ko="작품" data-en="Works">작품</a><a href="/journal" aria-current="page" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a><a class="shop-link" href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a></nav>
+<div class="header-tools">
+<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
+<button class="tool-btn lang-btn" id="langToggleBtn" type="button" aria-label="Switch language"><span id="currentLangText">KOR</span><span aria-hidden="true">▾</span></button>
+</div>
+</div></header>
+<main class="s4 s4-journal">
+
+<section class="page-hero">
+<div class="s4-hero-media" aria-hidden="true"><img class="pc" src="/assets/home/scene-forest.webp" alt=""><img src="/assets/home/sister-squad.webp" alt="" fetchpriority="high"><img class="pc" src="/assets/home/sister-squad-2.webp" alt=""></div><div class="s4-hero-shade" aria-hidden="true"></div><div class="wrap">
+<p class="eyebrow">Chris Lee.Papa Studio</p>
+<h1><span data-ko="제작기" data-en="JOURNAL">제작기</span></h1>
+<p class="lead"><span data-ko="가족과 함께 시작한 이야기부터 독립출판, 삽화, 음악까지. 직접 만들며 고민하고 배운 일을 기록합니다." data-en="From a story begun with family to independent publishing, illustration, and music — notes on what I made, wrestled with, and learned.">가족과 함께 시작한 이야기부터 독립출판, 삽화, 음악까지. 직접 만들며 고민하고 배운 일을 기록합니다.</span></p>
+<div class="share-row"><button class="btn btn-ghost" type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.origin+'/journal'})}else{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/journal');this.textContent='링크 복사됨 ✓'}"><span data-ko="이 페이지 공유" data-en="Share This Page">이 페이지 공유</span></button></div>
+</div><figure class="s4-float" aria-hidden="true"><img src="/assets/shop/sistersquad_book.png" alt=""></figure><p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</section>
+<div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>JOURNAL ✦ STORY ✦ PUBLISHING ✦ MUSIC ✦ FILM ✦&nbsp;</span><span>JOURNAL ✦ STORY ✦ PUBLISHING ✦ MUSIC ✦ FILM ✦&nbsp;</span></div></div>
+<section class="page-section"><div class="wrap">
+<div class="section-head rv" data-ghost="Start"><h2><span data-ko="무엇을 만들고 싶으신가요?" data-en="Choose a Creative Starting Point">무엇을 만들고 싶으신가요?</span></h2></div>
+<div class="prose"><p><span data-ko="이 기록은 단순한 작품 소식이 아니라 실제로 선택하고 수정한 과정입니다. 관심 있는 작업부터 읽고, 관련 글을 이어서 살펴보세요." data-en="These notes focus on decisions and revisions made during real projects. Start with the process that interests you.">이 기록은 단순한 작품 소식이 아니라 실제로 선택하고 수정한 과정입니다. 관심 있는 작업부터 읽고, 관련 글을 이어서 살펴보세요.</span></p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag>
+<article class="path-card"><h3><span data-ko="이야기를 책으로 만들기" data-en="From Story to Book">이야기를 책으로 만들기</span></h3><p><span data-ko="아이디어와 첫 AI 초안, 인물 삽화, POD 출판까지 이어지는 과정입니다." data-en="Follow an idea through AI drafts, character illustrations, and print-on-demand publishing.">아이디어와 첫 AI 초안, 인물 삽화, POD 출판까지 이어지는 과정입니다.</span></p><div class="chip-row"><a class="chip" href="/journal-2"><span data-ko="AI 초안과 퇴고 과정 ↗" data-en="Drafting and Revision ↗">AI 초안과 퇴고 과정 ↗</span></a><a class="chip" href="/journal-3"><span data-ko="출판 준비 과정 ↗" data-en="Preparing for Print ↗">출판 준비 과정 ↗</span></a></div></article>
+<article class="path-card"><h3><span data-ko="인쇄 파일 문제 해결하기" data-en="Troubleshoot a Print File">인쇄 파일 문제 해결하기</span></h3><p><span data-ko="KDP에서 반려된 실제 PDF를 바탕으로 규격과 이미지 가장자리를 비교합니다." data-en="Compare actual PDF dimensions and artwork edges from a KDP submission that was flagged.">KDP에서 반려된 실제 PDF를 바탕으로 규격과 이미지 가장자리를 비교합니다.</span></p><div class="chip-row"><a class="chip" href="/journal-6"><span data-ko="실제 반려 사례 살펴보기 ↗" data-en="Read the KDP Case Study ↗">실제 반려 사례 살펴보기 ↗</span></a></div></article>
+<article class="path-card"><h3><span data-ko="일상에서 창작 이어가기" data-en="Make Room to Create">일상에서 창작 이어가기</span></h3><p><span data-ko="퇴근 후 짧은 시간의 작업과 가족에서 출발한 캐릭터 디자인을 기록했습니다." data-en="Explore creative work after hours and character design inspired by family life.">퇴근 후 짧은 시간의 작업과 가족에서 출발한 캐릭터 디자인을 기록했습니다.</span></p><div class="chip-row"><a class="chip" href="/journal-5"><span data-ko="퇴근 후 창작 기록 ↗" data-en="Creating After Work ↗">퇴근 후 창작 기록 ↗</span></a><a class="chip" href="/journal-4"><span data-ko="캐릭터 디자인 기록 ↗" data-en="Character Design Notes ↗">캐릭터 디자인 기록 ↗</span></a></div></article>
+</div>
+</div></section>
+<section class="page-section"><div class="wrap">
+<div class="section-head rv" data-ghost="Journal"><h2><span data-ko="제작기 전체 · 15편" data-en="All Journal Entries · 15">제작기 전체 · 15편</span></h2></div>
+<p class="pill-label"><span data-ko="주제" data-en="TOPIC">주제</span></p>
+<div class="pill-row" role="group" aria-label="제작기 주제 필터">
+<button class="pill" type="button" data-filter="all" aria-pressed="true"><span data-ko="전체" data-en="All">전체</span></button>
+<button class="pill" type="button" data-filter="story" aria-pressed="false"><span data-ko="이야기·삽화" data-en="Writing &amp; Art">이야기·삽화</span></button>
+<button class="pill" type="button" data-filter="publishing" aria-pressed="false"><span data-ko="독립출판" data-en="Publishing">독립출판</span></button>
+<button class="pill" type="button" data-filter="life" aria-pressed="false"><span data-ko="일상·음악" data-en="Life &amp; Music">일상·음악</span></button>
+</div>
+<p class="pill-label"><span data-ko="정렬" data-en="SORT">정렬</span></p>
+<div class="pill-row" role="group" aria-label="제작기 정렬">
+<button class="pill" type="button" data-sort="asc" aria-pressed="true"><span data-ko="오름차순 01→15" data-en="Oldest First 01→15">오름차순 01→15</span></button>
+<button class="pill" type="button" data-sort="desc" aria-pressed="false"><span data-ko="내림차순 15→01" data-en="Newest First 15→01">내림차순 15→01</span></button>
+<button class="pill" type="button" data-sort="popular" aria-pressed="false"><span data-ko="인기순" data-en="Most Popular">인기순</span></button>
+</div>
+<p class="filter-status" id="journalStatus" role="status"></p>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag id="journalRail">
+<a class="j-card" data-topic="story" data-number="1" data-popular="5" href="/journal-1"><img class="thumb" src="/assets/home/scene-forest.webp" alt="" loading="lazy"><span class="j-body"><span class="j-num">01</span><span class="meta">JOURNAL 01 · 에세이 · 창작 후기</span><h3>오랫동안 품어온 나만의 이야기, 있으신가요?</h3><p>언젠가는 꼭 해봐야지 다짐만 하고 서랍 깊숙이 넣어둔 이야기, 평범한 아빠였던 제가 AI와 두 딸의 손을 잡고 판타지 그림 소설을 완성하기까지의 출발점을 들려드립니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="2" data-popular="8" href="/journal-2"><img class="thumb" src="/assets/home/sister-squad.webp" alt="" loading="lazy"><span class="j-body"><span class="j-num">02</span><span class="meta">JOURNAL 02 · 튜토리얼 · AI 툴 리뷰</span><h3>제가 사용한 AI 도구, Skywork로 그림 소설을 만든 과정</h3><p>실제로 사용한 Skywork AI와 첫 프롬프트, AI와의 협업, 퇴고 과정을 통해 Sister Squad를 만든 실제 창작 과정을 자세히 기록했습니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="publishing" data-number="3" data-popular="4" href="/journal-3"><img class="thumb" src="/assets/shop/sistersquad_book.png" alt="" loading="lazy"><span class="j-body"><span class="j-num">03</span><span class="meta">JOURNAL 03 · 가이드 · 독립출판</span><h3>POD로 직접 책을 출판하는 과정</h3><p>원고와 표지가 완성된 뒤 POD를 이용해 파일을 준비하고 ISBN과 유통, 가격 설정, 등록 후 수정까지 직접 진행한 과정을 정리했습니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="4" data-popular="12" href="/journal-4"><img class="thumb" src="/images/yul01.png" alt="" loading="lazy"><span class="j-body"><span class="j-num">04</span><span class="meta">JOURNAL 04 · 창작 · 캐릭터</span><h3>캐릭터 디자인과 삽화, 딸들과 함께한 시간</h3><p>두 딸에게서 시작된 Sister Squad 캐릭터를 AI 이미지 도구와 사람의 판단으로 다듬어 간 실제 디자인 과정을 기록했습니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="life" data-number="5" data-popular="10" href="/journal-5"><img class="thumb" src="/images/banner_sister.jpg" alt="" loading="lazy"><span class="j-body"><span class="j-num">05</span><span class="meta">JOURNAL 05 · 창작 · 일상</span><h3>퇴근 후, 나는 다시 창작자가 된다</h3><p>평범한 직장인, 두 딸의 아빠이자 한 여자의 남편으로 살아가며 출퇴근길과 잠들기 전 휴대폰으로 창작을 이어가는 이야기입니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="publishing" data-number="6" data-popular="2" href="/journal-6"><img class="thumb" src="/assets/home/sister-squad-2.webp" alt="" loading="lazy"><span class="edge-strip" aria-hidden="true"><img src="/assets/journal/kdp-page-47-edge.webp" alt="" loading="lazy"><img src="/assets/journal/kdp-page-48-edge.webp" alt="" loading="lazy"></span><span class="j-body"><span class="j-num">06</span><span class="meta">JOURNAL 06 · 독립출판 · KDP</span><h3>KDP에서 재단 여백으로 반려된 SISTER SQUAD 2 영문판</h3><p>KDP가 지목한 PDF의 가장자리를 비교하고, 인쇄용 파일에서 무엇을 확인해야 하는지 정리했습니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="publishing" data-number="7" data-popular="9" href="/journal-english-edition"><img class="thumb" src="/images/sistersquad2_poster.jpg" alt="" loading="lazy"><span class="j-body"><span class="j-num">07</span><span class="meta">JOURNAL 07 · 독립출판 · 영문판</span><h3>한국어판에서 영문판으로: 책과 OST를 함께 연결한 과정</h3><p>SISTER SQUAD 1·2 영문판을 소개하고 독자가 권별 도서와 음악을 바로 찾도록 정리한 실제 작업 기록입니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="life" data-number="8" data-popular="6" href="/journal-soundtrack"><img class="thumb" src="/assets/home/music.webp" alt="" loading="lazy"><span class="j-body"><span class="j-num">08</span><span class="meta">JOURNAL 08 · 음악 · 스토리텔링</span><h3>그림 소설에 OST를 더하는 이유: 책과 음악의 연결</h3><p>SISTER SQUAD 두 권의 영문 OST를 독립적인 감상 경험으로 연결한 제작 노트.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="9" data-popular="1" href="/journal-pov-video"><img class="thumb" src="/assets/journal/last-siege-poster-ep01.png" alt="" loading="lazy"><span class="j-body"><span class="j-num">09</span><span class="meta">JOURNAL 09 · AI 영상 · 연출</span><h3>1인칭 판타지 영상에서 시점이 무너질 때</h3><p>The Last Siege 영상 수정 과정에서 시점, 동작, 인물의 반응을 분리해 지시한 사례.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="publishing" data-number="10" data-popular="11" href="/journal-book-formats"><img class="thumb" src="/images/book.png" alt="" loading="lazy"><span class="j-body"><span class="j-num">10</span><span class="meta">JOURNAL 10 · 독립출판 · 판본</span><h3>한 이야기를 여러 판본으로 출판할 때: 종이책, 전자책, 컬러링북</h3><p>SISTER SQUAD 1의 종이책과 PDF 전자책, 컬러링북, 오디오북을 실제 유통 정보와 함께 비교합니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="11" data-popular="13" href="/journal-story-film"><img class="thumb" src="/assets/home/film.webp" alt="" loading="lazy"><span class="j-body"><span class="j-num">11</span><span class="meta">JOURNAL 11 · AI 영상 · 작품 연출</span><h3>그림 소설에서 영상으로: SISTER SQUAD 2의 본편과 짧은 영상 구분하기</h3><p>공식 작품 페이지의 여섯 편 본편과 별도 짧은 영상 영역을 기준으로, 이야기 흐름과 영상 소개 방식을 정리한 기록.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="12" data-popular="3" href="/journal-popo-storyboard"><img class="thumb" src="/images/popo.jpg" alt="" loading="lazy"><span class="j-body"><span class="j-num">12</span><span class="meta">JOURNAL 12 · 캐릭터 · 짧은 이야기</span><h3>요정 포포의 표정으로 이야기를 전하기: 대사 없는 10컷 기획</h3><p>SISTER SQUAD의 요정 포포를 활용한 짧은 인스타툰 기획에서 표정과 행동으로 감정을 전달하려 했던 방향을 정리합니다.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="life" data-number="13" data-popular="14" href="/journal-site-navigation"><img class="thumb" src="/images/og_share.png" alt="" loading="lazy"><span class="j-body"><span class="j-num">13</span><span class="meta">JOURNAL 13 · 웹 개발 · 탐색 구조</span><h3>창작 홈페이지에서 작품과 제작기를 찾기 쉽게 만들기</h3><p>실제 메뉴 불일치와 제작기 연결을 점검하며 공통 메뉴와 내부 링크를 정리한 과정.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="life" data-number="14" data-popular="7" href="/journal-image-optimization"><img class="thumb" src="/assets/home/scene-griffins.webp" alt="" loading="lazy"><span class="j-body"><span class="j-num">14</span><span class="meta">JOURNAL 14 · 웹 개발 · 이미지</span><h3>고해상도 그림을 보존하면서 홈페이지 이미지 가볍게 만들기</h3><p>정적 웹사이트 배포 스크립트에 표시용 WebP를 만드는 로직을 추가한 실제 코드 사례.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+<a class="j-card" data-topic="story" data-number="15" data-popular="15" href="/journal-robot-war-story"><img class="thumb" src="/images/ss3_front.jpg" alt="" loading="lazy"><span class="j-body"><span class="j-num">15</span><span class="meta">JOURNAL 15 · 창작 · 세계관</span><h3>2050, 로봇 전쟁: 가정의 변화에서 판타지의 갈등으로</h3><p>SISTER SQUAD 3의 제작 중인 설정과 가족의 시련을 서사의 핵심으로 삼은 결정.</p><span class="j-read"><span data-ko="읽기 →" data-en="Read →">읽기 →</span></span></span></a>
+</div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><span data-ko="CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상." data-en="CHRIS LEE.PAPA — A story that began with two daughters: books, music, and film.">CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상.</span></div>
+<nav class="footer-links">
+<a href="/privacy"><span data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</span></a><a href="/terms"><span data-ko="이용약관" data-en="Terms">이용약관</span></a><a href="/contact"><span data-ko="문의" data-en="Contact">문의</span></a><a href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a>
+</nav></div></footer>
+<nav class="mobile-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><button type="button" class="mobile-nav-works" id="worksSheetTrigger" aria-controls="worksSheet" aria-expanded="false" data-ko="작품 ▴" data-en="Works ▴">작품 ▴</button><a href="/journal" aria-current="page" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a></nav>
+<div class="works-sheet" id="worksSheet" hidden>
+<div class="works-sheet-head"><strong><span data-ko="작품 둘러보기" data-en="Explore Works">작품 둘러보기</span></strong><button type="button" class="works-sheet-close" id="worksSheetClose" aria-label="작품 메뉴 닫기">✕</button></div>
+<a href="/sistersquad-hub"><span>SISTER SQUAD</span><span aria-hidden="true">↗</span></a>
+<a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span><span aria-hidden="true">↗</span></a>
+<a href="/works#emoticons"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span><span aria-hidden="true">↗</span></a>
+<a href="/music"><span data-ko="음악" data-en="Music">음악</span><span aria-hidden="true">↗</span></a>
+<a href="/wallpaper"><span data-ko="배경화면" data-en="Wallpaper">배경화면</span><span aria-hidden="true">↗</span></a>
+</div>
+<script>
+(function(){
+  var themeBtn=document.getElementById('themeToggleBtn');
+  function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
+    var light=t==='light';themeBtn.querySelector('.theme-toggle-icon').textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=light?'Dark mode':'Light mode';}
+  applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+  themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');});
+  var langBtn=document.getElementById('langToggleBtn');
+  function applyLang(l){document.documentElement.lang=l;try{localStorage.setItem('pref-lang',l);}catch(e){}
+    document.getElementById('currentLangText').textContent=(l==='en')?'ENG':'KOR';
+    document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}
+  applyLang(document.documentElement.lang==='en'?'en':'ko');
+  langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
+})();
+</script>
+<script>
+(function(){
+  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
+  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
+})();
+</script>
+<script>
+(function(){
+  var rail=document.getElementById('journalRail'),status=document.getElementById('journalStatus');
+  var cards=[].slice.call(rail.querySelectorAll('.j-card'));
+  var filter='all',sort='asc';
+  function render(){
+    var sorted=cards.slice().sort(function(a,b){
+      if(sort==='desc')return +b.dataset.number-+a.dataset.number;
+      if(sort==='popular')return +a.dataset.popular-+b.dataset.popular;
+      return +a.dataset.number-+b.dataset.number;});
+    var shown=0;
+    sorted.forEach(function(c){
+      var on=filter==='all'||c.dataset.topic===filter;
+      c.hidden=!on; if(on)shown++;
+      rail.appendChild(c);});
+    rail.scrollLeft=0;
+    status.textContent=document.documentElement.lang==='en'?shown+' of 15 entries':'15편 중 '+shown+'편 표시 중';
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){
+    filter=b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    render();});});
+  document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){
+    sort=b.dataset.sort;
+    document.querySelectorAll('[data-sort]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    render();});});
+  document.getElementById('langToggleBtn').addEventListener('click',function(){setTimeout(render,0);});
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});}
+  document.querySelectorAll('[data-drag]').forEach(function(el){
+    var down=false,startX=0,startL=0,moved=false;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;startX=e.clientX;startL=el.scrollLeft;});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>6){moved=true;el.classList.add('dragging');}el.scrollLeft=startL-dx;});
+    addEventListener('pointerup',function(){down=false;el.classList.remove('dragging');});
+    el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  });
+  if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.play&&en.target.play().catch(function(){});}else{en.target.pause&&en.target.pause();}});},{threshold:.05});
+  document.querySelectorAll('video[autoplay]').forEach(function(v){vio.observe(v)});}
+})();
+</script>
+</body>
+</html>

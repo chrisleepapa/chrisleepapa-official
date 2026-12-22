@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Studio | Mobile &amp; Desktop — Chris LEE.PAPA</title>
+<meta name="description" content="크리스 리파파가 만든 모바일 무빙 잠금화면 4편과 PC 배경화면 9점. 작품 소개와 기기별 설정 안내를 확인하고 개인 화면에 무료로 사용해 보세요. 북유럽 풍경, 도시의 야경 등 각 작품의 미리보기와 다운로드 방법을 정리했습니다.">
+<script>(function(){try{var t=localStorage.getItem('clp-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';var l=localStorage.getItem('pref-lang');document.documentElement.lang=(l==='en')?'en':'ko';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="stylesheet" href="/css/preview-site.css">
+<style>
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 14px}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+@media(min-width:761px){.slide{flex-basis:calc((100% - 32px)/3)}}
+.slide img,.slide video{width:100%;object-fit:cover;background:#000}
+.media-tall{aspect-ratio:9/16}.media-wide{aspect-ratio:16/10}.media-sq{aspect-ratio:1/1}.media-45{aspect-ratio:4/5}
+.slide-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.slide h3{font-family:var(--serif);font-size:1.25rem;line-height:1.4}
+.slide p{color:var(--muted);font-size:.94rem;line-height:1.7;flex:1}
+.slide .btn{align-self:flex-start;padding:11px 22px;font-size:.9rem}
+.dark-hero{position:relative;overflow:hidden;background:#0a0a10;color:#f4f1ea}
+.dark-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.dark-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.94),rgba(10,10,16,.35) 60%,rgba(10,10,16,.45))}
+.dark-hero .wrap{position:relative;z-index:1}
+.dark-hero h1,.dark-hero .lead{color:#f4f1ea}
+.dark-hero .eyebrow{color:#ffd23f}
+body.home-v3 .dark-hero .btn-ghost,html[data-theme="light"] body.home-v3 .dark-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#f4f1ea}
+.text-slide .slide-body{padding:26px 22px}
+.slide-num{font-family:var(--serif);font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+</style>
+<style>
+/* ===== v4 — SHOP v4 style: fullscreen media, overlapping type, horizontal slides. No card grid / 2-col. ===== */
+body.home-v3{overflow-x:clip}
+.s4{--pad:clamp(20px,5vw,72px)}
+.s4 section{padding:0}
+.s4 .btn-accent{background:#ffd23f!important;border-color:#ffd23f!important;color:#171200!important}
+.s4 .btn-accent:hover{transform:translateY(-2px) rotate(-1deg)}
+.s4 .btn{transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.s4 .chip{height:42px;padding:0 18px;font-weight:700;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(6px)}
+.s4 .chip:hover{border-color:#ffd23f;transform:translateY(-2px)}
+html[data-theme="light"] .s4 .chip:hover{border-color:#b8860b}
+.s4 .meta{color:#ffd23f;font-weight:900;letter-spacing:.14em}
+html[data-theme="light"] .s4 .meta{color:#b8860b}
+.s4 img,.s4 video{max-width:100%}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- HERO : fullscreen film ---------- */
+.s4 .page-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea;padding:0}
+.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
+.s4-hero-media img,.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
+.s4-hero-media .pc{display:none}
+@media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
+.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.06)}
+.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
+.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4 .page-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#ffd23f;text-transform:uppercase}
+.s4 .page-hero .eyebrow::before{content:"";width:44px;height:2px;background:#ffd23f}
+.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,13rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4-about .page-hero h1{font-size:clamp(3rem,11.5vw,10.5rem)}
+.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
+.s4 .page-hero .meta{color:#ffd23f}
+.s4-float{position:absolute;z-index:2;right:clamp(-30px,4vw,70px);bottom:clamp(120px,20vh,210px);width:clamp(150px,24vw,330px);margin:0;transform:rotate(6deg);filter:drop-shadow(0 34px 44px rgba(0,0,0,.65));animation:s4float 6s ease-in-out infinite}
+.s4-float img,.s4-float video{width:100%;border-radius:clamp(10px,1.6vw,20px);display:block}
+.s4-wallpaper .s4-float{width:clamp(120px,17vw,220px)}
+.s4-ss .s4-float{width:clamp(220px,34vw,460px)}
+@keyframes s4float{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-16px)}}
+@media(max-width:760px){.s4-float{bottom:auto;top:11svh;right:-24px;width:40vw;opacity:.92}.s4-ss .s4-float{width:58vw}.s4-wallpaper .s4-float{width:30vw}}
+@media(prefers-reduced-motion:reduce){.s4-float{animation:none}}
+/* about: existing hero photo becomes the floating tilted media */
+.s4-about .hero-photo{position:absolute;z-index:2;right:clamp(-30px,4vw,70px);bottom:clamp(120px,20vh,210px);width:clamp(220px,32vw,440px);margin:0;border:0;border-radius:clamp(12px,1.8vw,22px);overflow:hidden;transform:rotate(5deg);filter:drop-shadow(0 34px 44px rgba(0,0,0,.65));animation:s4float 6s ease-in-out infinite}
+.s4-about .hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+@media(max-width:760px){.s4-about .hero-photo{bottom:auto;top:11svh;right:-24px;width:56vw;opacity:.92}}
+.s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
+.s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
+@keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.s4-scroll::after{animation:none}}
+
+/* ---------- marquee ---------- */
+.s4 .v3-marquee{overflow:hidden;background:#ffd23f;color:#171200;transform:rotate(-1.2deg) scale(1.02);margin:-26px 0 0;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.s4 .v3-marquee-track{display:flex;width:max-content;animation:s4move 18s linear infinite;font-weight:900;letter-spacing:.14em;font-size:clamp(.95rem,2.4vw,1.3rem);padding:14px 0;white-space:nowrap}
+@keyframes s4move{to{transform:translateX(-50%)}}
+html[data-theme="light"] .s4 .v3-marquee{background:#ffd23f;border:0}
+html[data-theme="light"] .s4 .v3-marquee-track{color:#171200}
+@media(prefers-reduced-motion:reduce){.s4 .v3-marquee-track{animation:none}}
+
+/* ---------- sections : giant overlapping type ---------- */
+.s4 .page-section{position:relative;overflow-x:clip;border-top:0;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.s4 .page-section>.wrap,.s4>.wrap{max-width:none;margin:0;padding:0 var(--pad)}
+.s4 .section-head{position:relative;display:block;padding-top:clamp(44px,7vw,84px);margin-bottom:clamp(20px,3.4vw,40px)}
+.s4 .section-head::before{content:attr(data-ghost);position:absolute;top:0;left:-6px;font-weight:900;font-size:clamp(4.2rem,14vw,12rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
+.s4 .section-head h2{position:relative;font-family:var(--sans);font-weight:900;letter-spacing:-.035em;font-size:clamp(2.3rem,7.2vw,5rem);line-height:1.04;margin:0;overflow-wrap:break-word}
+.s4 .eyebrow{color:#ffd23f;font-weight:900;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
+html[data-theme="light"] .s4 .eyebrow{color:#b8860b}
+.s4 .prose{color:var(--muted);line-height:1.85;max-width:42em;font-size:1.02rem}
+.s4 .prose strong{color:var(--ink)}
+.s4 .prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.s4-drag-hint{font-size:.72rem;font-weight:900;letter-spacing:.34em;color:var(--muted);margin:6px 0 4px}
+.s4 .filter-status{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.s4 .pill-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;white-space:nowrap}
+.s4 .pill-row::-webkit-scrollbar{display:none}
+.s4 .pill{flex:0 0 auto;height:46px;padding:0 20px;font-weight:800;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.s4 .pill[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#171200!important}
+.s4 .pill-label{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:var(--muted);margin:20px 0 8px}
+.s4 .chip-row,.s4 .action-row,.s4 .index-row{display:flex;gap:10px;flex-wrap:wrap}
+.s4 .notice-box{border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card))}
+
+/* ---------- horizontal slides (every list) ---------- */
+.s4 .rail{display:flex;align-items:flex-start;gap:clamp(18px,3.4vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding:16px var(--pad) clamp(44px,6vw,76px);cursor:grab}
+.s4 .rail::-webkit-scrollbar{display:none}
+.s4 .rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4 .rail>*{flex:0 0 min(84vw,560px);scroll-snap-align:center;min-width:0}
+.s4 .rail>.j-card{flex-basis:min(86vw,640px)}
+.s4 .rail>.m-card,.s4 .rail>.lf-card{flex-basis:min(78vw,480px)}
+.s4 .rail>.p-card{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide:has(>video.media-tall){flex-basis:min(74vw,400px)}
+.s4 .rail>*:nth-child(even){margin-top:clamp(14px,3vw,40px)}
+
+/* slide cards */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,.s4 .slide{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card));border:1px solid var(--line);border-radius:clamp(22px,3.4vw,36px);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.28)}
+html[data-theme="light"] .s4 .j-card,html[data-theme="light"] .s4 .path-card,html[data-theme="light"] .s4 .m-card,html[data-theme="light"] .s4 .lf-card,html[data-theme="light"] .s4 .track-card,html[data-theme="light"] .s4 .p-card,html[data-theme="light"] .s4 .slide{box-shadow:0 24px 48px rgba(60,45,10,.16)}
+.s4 .j-card[hidden],.s4 .m-card[hidden]{display:none}
+.s4 .j-card img.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .p-card .cover{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .p-card .book-cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--paper);padding:24px;box-sizing:border-box}
+.s4 .p-card .sticker{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.s4 .p-card .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.s4 .slide img,.s4 .slide video{width:100%;object-fit:cover;background:#000;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .media-tall{aspect-ratio:9/16}.s4 .media-wide{aspect-ratio:16/10}.s4 .media-sq{aspect-ratio:1/1}.s4 .media-45{aspect-ratio:4/5}
+.s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,.s4 .slide:hover>img,.s4 .slide:hover>a>img{transform:scale(1.05) rotate(.5deg)}
+.s4 .j-body,.s4 .m-body,.s4 .p-body,.s4 .slide-body{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:10px;flex:1}
+.s4 .path-card{padding:clamp(28px,5vw,52px)}
+.s4 .text-slide .slide-body{padding:clamp(28px,5vw,52px)}
+.s4 .j-body h3,.s4 .m-body h3,.s4 .p-body h3,.s4 .slide h3,.s4 .path-card h3{font-family:var(--sans);font-weight:900;letter-spacing:-.025em;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.16;margin:0;overflow-wrap:break-word}
+.s4 .j-body p,.s4 .m-body p,.s4 .p-body p,.s4 .slide p,.s4 .path-card p{color:var(--muted);line-height:1.8;font-size:1rem}
+.s4 .j-num,.s4 .slide-num{font-weight:900;font-size:clamp(3rem,8vw,5.4rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #ffd23f}
+html[data-theme="light"] .s4 .j-num,html[data-theme="light"] .s4 .slide-num{-webkit-text-stroke-color:#b8860b}
+.s4 .num{font-weight:900;font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.1;color:#ffd23f;letter-spacing:-.02em}
+html[data-theme="light"] .s4 .num{color:#b8860b}
+.s4 .j-read{font-weight:900;color:#ffd23f}
+html[data-theme="light"] .s4 .j-read{color:#b8860b}
+.s4 .slide .btn,.s4 .p-body .btn{align-self:flex-start;margin-top:auto}
+.s4 .m-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.s4 .m-actions .btn{width:100%;text-align:center;box-sizing:border-box;padding:14px 18px}
+.s4 .chip-label{font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-top:8px}
+.s4 .track-card{padding:clamp(20px,3.6vw,36px);align-self:flex-start}
+.s4 .track-card summary{cursor:pointer;font-weight:900;letter-spacing:-.02em;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.25;padding:10px 0;list-style:none}
+.s4 .track-card summary::-webkit-details-marker{display:none}
+.s4 .track-card ol{list-style:none;margin:10px 0 14px;padding:0}
+.s4 .track-card li{display:flex;gap:14px;padding:10px 2px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.s4 .track-card li span:first-child{color:var(--muted);font-size:.8rem;padding-top:3px;flex:0 0 2em}
+.s4 .track-note{color:var(--muted);line-height:1.75;margin:8px 0 14px}
+.s4 .price{font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.2}
+.s4 .price small{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px}
+
+/* ---------- featured / scene : giant media, overlapping copy panel ---------- */
+.s4 .featured{display:flex;align-items:center;background:transparent;border:0;padding:0}
+.s4 .featured-cover{flex:0 0 min(56vw,640px);display:block;border-radius:clamp(20px,3vw,36px);overflow:hidden;transform:rotate(-2deg);box-shadow:0 44px 90px rgba(0,0,0,.5)}
+.s4 .featured-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .featured-cover:hover img{transform:scale(1.06) rotate(.6deg)}
+.s4 .featured>div{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .featured h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06;margin:10px 0 16px;overflow-wrap:break-word}
+.s4 .featured p.story{color:var(--muted);line-height:1.85;max-width:36em}
+.s4 .cover-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+@media(max-width:820px){.s4 .featured{flex-direction:column;align-items:stretch}.s4 .featured-cover{flex:none;width:min(88vw,520px);margin:0 auto}.s4 .featured>div{margin:-56px 0 0}}
+.s4 .v3-scene{position:relative;display:flex;align-items:center}
+.s4 .v3-scene video{flex:0 0 min(46vw,480px);width:min(46vw,480px);max-width:none;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:clamp(20px,3vw,36px);box-shadow:0 44px 90px rgba(0,0,0,.5);display:block;transform:rotate(-1.6deg)}
+.s4 .v3-scene-copy{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(26px,4.6vw,50px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .v3-scene-copy h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.08;margin:8px 0 18px}
+@media(max-width:820px){.s4 .v3-scene{flex-direction:column;align-items:stretch}.s4 .v3-scene video{flex:none;width:min(84vw,420px);margin:0 auto}.s4 .v3-scene-copy{margin:-56px 0 0}}
+.s4 .ep-btn{display:block;width:100%}
+
+
+/* specificity vs preview-site.css (desktop wrap cap, light-theme ghost button) */
+body.home-v3 .s4 .page-hero .wrap,body.home-v3 .s4 .page-section>.wrap,body.home-v3 .s4>.wrap{max-width:none;margin:0;padding-left:var(--pad);padding-right:var(--pad)}
+html[data-theme="light"] body.home-v3 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea}
+.s4 .btn:hover{background:#ffd23f;border-color:#ffd23f;color:#171200}
+.s4-about .page-hero .wrap{position:static}
+.s4-about .page-hero .eyebrow,.s4-about .page-hero h1,.s4-about .page-hero .lead,.s4-about .page-hero .hero-actions,.s4-about .page-hero .meta{position:relative;z-index:3}
+
+/* dialog (kept, restyled) */
+dialog.p-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;width:min(640px,calc(100% - 32px));max-height:86dvh;overflow:auto;margin:auto}
+dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.p-dialog h3{font-weight:900;letter-spacing:-.025em;font-size:1.7rem;line-height:1.2;margin-bottom:6px}
+.p-dialog .sub{color:var(--muted);margin-bottom:8px}
+.edition{border-top:1px solid var(--line);padding:18px 0}
+.edition h4{font-size:1.05rem;margin-bottom:6px}
+.edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
+.dialog-close{display:block;margin:0 0 14px auto}
+</style>
+</head>
+<body class="home-v3">
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">CHRIS LEE.PAPA</a>
+<nav class="main-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><a href="/works" aria-current="page" data-ko="작품" data-en="Works">작품</a><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a><a class="shop-link" href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a></nav>
+<div class="header-tools">
+<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
+<button class="tool-btn lang-btn" id="langToggleBtn" type="button" aria-label="Switch language"><span id="currentLangText">KOR</span><span aria-hidden="true">▾</span></button>
+</div>
+</div></header>
+<main class="s4 s4-wallpaper">
+
+<section class="page-hero dark-hero"><img class="hero-bg" src="/images/wallpaper01.png" alt="" fetchpriority="high"><div class="hero-shade"></div><div class="wrap">
+<p class="eyebrow">Wallpaper Studio · Free Download</p>
+<h1>WALLPAPER</h1>
+<p class="lead"><span data-ko="매일 마주하는 화면에 나만의 장면을 놓다. 영상으로 움직이는 모바일 월페이퍼부터 넓은 화면을 위한 PC 이미지까지, 창작의 순간에서 출발한 장면을 당신의 일상 가까이에 두어 보세요." data-en="Make room for a little wonder in every day. From moving scenes for your phone to still artwork for a wider display, bring a little piece of the creative archive into your everyday space.">매일 마주하는 화면에 나만의 장면을 놓다. 영상으로 움직이는 모바일 월페이퍼부터 넓은 화면을 위한 PC 이미지까지, 창작의 순간에서 출발한 장면을 당신의 일상 가까이에 두어 보세요.</span></p>
+<div class="hero-actions"><a class="btn btn-accent" href="#mobile-wallpaper-studio"><span data-ko="모바일 작품 보기 ↘" data-en="Explore Mobile ↘">모바일 작품 보기 ↘</span></a><a class="btn btn-ghost" href="#desktop-wallpaper-title"><span data-ko="PC 컬렉션 보기" data-en="Explore Desktop">PC 컬렉션 보기</span></a></div>
+</div><figure class="s4-float" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="/images/mobile01.mp4"></video></figure><p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</section>
+<div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>MOBILE ✦ DESKTOP ✦ FREE DOWNLOAD ✦ WALLPAPER ✦&nbsp;</span><span>MOBILE ✦ DESKTOP ✦ FREE DOWNLOAD ✦ WALLPAPER ✦&nbsp;</span></div></div>
+
+<section class="page-section" id="mobile-wallpaper-studio"><div class="wrap">
+<div class="section-head rv" data-ghost="Mobile"><h2><span data-ko="모바일 잠금화면" data-en="Mobile Lock Screen">모바일 잠금화면</span></h2></div>
+<div class="prose" style="margin-bottom:28px"><p>손안의 화면에서 이어지는 네 가지 장면. 미리보기로 움직임을 감상하고 마음에 드는 작품을 MP4로 저장하세요. 각 영상은 소리 없이 반복 재생되며, 잠금화면으로 설정하기 전에 미리보기에서 움직임과 분위기를 확인할 수 있습니다.</p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag><article class="slide"><video class="media-tall" autoplay muted loop playsinline preload="metadata" src="/images/mobile01.mp4" aria-label="북유럽의 환상적인 뷰 모바일 배경화면 영상"></video><div class="slide-body"><p class="meta">SCENIC ESCAPE · 풍경</p><h3><span data-ko="북유럽의 환상적인 뷰" data-en="Fantastic Views of Northern Europe">북유럽의 환상적인 뷰</span></h3><p>차분한 북유럽 풍경을 세로 화면에 담았습니다. 잠금화면을 켤 때마다 잠시 시선을 쉬어갈 수 있는 풍경형 무빙 월페이퍼입니다.</p><p><span data-ko="개인 잠금화면 용도로 무료 다운로드할 수 있습니다." data-en="Free to download for personal lock-screen use.">개인 잠금화면 용도로 무료 다운로드할 수 있습니다.</span></p><a class="btn btn-accent" href="/images/mobile01.mp4" download><span data-ko="MP4 다운로드" data-en="Download MP4">MP4 다운로드</span></a></div></article><article class="slide"><video class="media-tall" autoplay muted loop playsinline preload="metadata" src="/images/mobile02.mp4" aria-label="남유럽의 아름다운 뷰 모바일 배경화면 영상"></video><div class="slide-body"><p class="meta">A SENSE OF JOURNEY · 여행</p><h3><span data-ko="남유럽의 아름다운 뷰" data-en="Beautiful Views of Southern Europe">남유럽의 아름다운 뷰</span></h3><p>남유럽의 풍경을 담은 두 번째 장면입니다. 첫 번째 작품과 다른 여행의 분위기를 골라 일상의 화면에 더해보세요.</p><p><span data-ko="개인 잠금화면 용도로 무료 다운로드할 수 있습니다." data-en="Free to download for personal lock-screen use.">개인 잠금화면 용도로 무료 다운로드할 수 있습니다.</span></p><a class="btn btn-accent" href="/images/mobile02.mp4" download><span data-ko="MP4 다운로드" data-en="Download MP4">MP4 다운로드</span></a></div></article><article class="slide"><video class="media-tall" autoplay muted loop playsinline preload="metadata" src="/images/mobile03.mp4" aria-label="도시의 야경과 함께 드라이브 모바일 배경화면 영상"></video><div class="slide-body"><p class="meta">CITY AFTER DARK · 도시</p><h3><span data-ko="도시의 야경과 함께 드라이브" data-en="A Drive Through the City at Night">도시의 야경과 함께 드라이브</span></h3><p>도시의 불빛을 따라 이동하는 밤의 드라이브 장면입니다. 정적인 풍경보다 속도감과 도시적인 분위기를 좋아하는 분께 어울립니다.</p><p><span data-ko="개인 잠금화면 용도로 무료 다운로드할 수 있습니다." data-en="Free to download for personal lock-screen use.">개인 잠금화면 용도로 무료 다운로드할 수 있습니다.</span></p><a class="btn btn-accent" href="/images/mobile03.mp4" download><span data-ko="MP4 다운로드" data-en="Download MP4">MP4 다운로드</span></a></div></article><article class="slide"><video class="media-tall" autoplay muted loop playsinline preload="metadata" src="/images/mobile04.mp4" aria-label="구름 덮인 산 위의 정자 모바일 배경화면 영상"></video><div class="slide-body"><p class="meta">DREAMSCAPE · 상상 속 풍경</p><h3><span data-ko="구름 덮인 산 위의 정자" data-en="Pavilion Above the Clouds">구름 덮인 산 위의 정자</span></h3><p>구름이 산을 덮고 그 위에 정자가 놓인 몽환적인 장면입니다. 현실과 상상의 경계에 머무는 듯한 풍경을 잠금화면으로 만나보세요.</p><p><span data-ko="개인 잠금화면 용도로 무료 다운로드할 수 있습니다." data-en="Free to download for personal lock-screen use.">개인 잠금화면 용도로 무료 다운로드할 수 있습니다.</span></p><a class="btn btn-accent" href="/images/mobile04.mp4" download><span data-ko="MP4 다운로드" data-en="Download MP4">MP4 다운로드</span></a></div></article></div>
+</div></section>
+<section class="page-section" id="wallpaper-editorial"><div class="wrap">
+<div class="section-head rv" data-ghost="Scene"><h2><span data-ko="화면은 작지만, 머무는 순간은 깊게." data-en="A Small Screen. A Moment to Stay With.">화면은 작지만, 머무는 순간은 깊게.</span></h2></div>
+<div class="prose" style="margin-bottom:28px"><p>배경화면은 하루에도 여러 번 마주하는 작은 풍경입니다. 잠깐 켜졌다 사라지는 화면이지만, 그 안에 담긴 장면이 하루의 기분을 바꿀 수도 있다고 생각합니다. 그래서 이 컬렉션은 단순히 이미지를 모으는 데 그치지 않고, 휴대폰에서는 짧게 반복되는 움직임을, PC에서는 넓은 화면에 오래 머물 수 있는 정지 구도를 각각의 형식에 맞춰 제공합니다.</p>
+<p>이 컬렉션의 모든 이미지와 영상은 Chris LEE.PAPA가 직접 기획하고 Google Gemini를 활용해 제작한 창작 작품입니다.</p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag><article class="slide text-slide"><div class="slide-body"><span class="slide-num">01</span><p class="meta">CREATOR'S NOTE</p><h3>일상에 놓이는 장면</h3><p>여행의 풍경부터 도시의 밤, 구름 위의 상상 속 공간까지. 서로 다른 분위기의 장면을 모아 그날의 취향에 따라 고를 수 있도록 구성했습니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">02</span><p class="meta">CREATOR'S NOTE</p><h3>화면에 맞춘 두 가지 방식</h3><p>모바일 컬렉션은 움직임이 살아 있는 영상으로, PC 컬렉션은 넓은 화면에서 구도를 살펴볼 수 있는 정지 이미지로 제공합니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">03</span><p class="meta">CREATOR'S NOTE</p><h3>나만의 화면으로 간직하기</h3><p>마음에 드는 작품을 개인 기기의 배경화면으로 사용해 주세요. 원작과 창작자를 존중하기 위해 재배포와 상업적 이용은 제한합니다.</p></div></article></div>
+</div></section>
+<section class="page-section" id="desktop-wallpaper-title"><div class="wrap">
+<div class="section-head rv" data-ghost="Desktop"><h2><span data-ko="PC 배경화면" data-en="PC Desktop Wallpapers">PC 배경화면</span></h2></div>
+<div class="prose" style="margin-bottom:28px"><p>넓은 화면을 위한 정지 이미지 컬렉션입니다. 미리보기에서 작품을 크게 살펴본 뒤 원본 PNG를 저장할 수 있습니다. 화면 비율과 아이콘 배치에 따라 실제 배경 적용 시 잘리는 영역이 달라질 수 있으니, 다운로드 전에 원본을 열어 주요 구도와 여백을 확인하는 것을 권합니다.</p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag><article class="slide"><a href="/images/wallpaper01.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper01.png" alt="PC 배경화면 작품 01" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 01" data-en="Desktop Wallpaper 01">PC 배경화면 작품 01</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper01.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper02.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper02.png" alt="PC 배경화면 작품 02" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 02" data-en="Desktop Wallpaper 02">PC 배경화면 작품 02</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper02.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper03.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper03.png" alt="PC 배경화면 작품 03" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 03" data-en="Desktop Wallpaper 03">PC 배경화면 작품 03</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper03.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper04.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper04.png" alt="PC 배경화면 작품 04" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 04" data-en="Desktop Wallpaper 04">PC 배경화면 작품 04</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper04.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper05.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper05.png" alt="PC 배경화면 작품 05" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 05" data-en="Desktop Wallpaper 05">PC 배경화면 작품 05</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper05.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper06.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper06.png" alt="PC 배경화면 작품 06" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 06" data-en="Desktop Wallpaper 06">PC 배경화면 작품 06</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper06.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper07.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper07.png" alt="PC 배경화면 작품 07" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 07" data-en="Desktop Wallpaper 07">PC 배경화면 작품 07</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper07.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper08.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper08.png" alt="PC 배경화면 작품 08" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 08" data-en="Desktop Wallpaper 08">PC 배경화면 작품 08</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper08.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article><article class="slide"><a href="/images/wallpaper09.png" target="_blank" rel="noopener noreferrer"><img class="media-wide" src="/images/wallpaper09.png" alt="PC 배경화면 작품 09" loading="lazy"></a><div class="slide-body"><p class="meta">DESKTOP · PNG</p><h3><span data-ko="PC 배경화면 작품 09" data-en="Desktop Wallpaper 09">PC 배경화면 작품 09</span></h3><p><span data-ko="이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요." data-en="Open the image to inspect it at full size and preserve its original proportions.">이미지를 선택하면 원본 크기로 열립니다. 원본 비율을 유지해 감상해 주세요.</span></p><a class="btn btn-accent" href="/images/wallpaper09.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></div></article></div>
+</div></section>
+<section class="page-section" id="wallpaper-guide"><div class="wrap">
+<div class="section-head rv" data-ghost="Guide"><h2><span data-ko="내 기기에 배경화면 설정하기" data-en="Set Up Your Wallpaper">내 기기에 배경화면 설정하기</span></h2></div>
+<div class="prose" style="margin-bottom:28px"><p>파일 형식과 기기 지원 여부를 먼저 확인해 주세요. 모바일 영상 MP4는 모든 기기에서 바로 움직이는 잠금화면으로 지정되는 것은 아닙니다.</p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag><article class="slide text-slide"><div class="slide-body"><span class="slide-num">01</span><p class="meta">SETUP GUIDE</p><h3>Android</h3><p>MP4를 기기에 저장한 뒤 갤러리에서 영상을 열어 보세요. 제조사와 모델에 따라 동영상 배경화면 기능이 제공되는 경우 잠금화면으로 지정할 수 있습니다. 지원 여부와 메뉴 이름은 기기마다 다릅니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">02</span><p class="meta">SETUP GUIDE</p><h3>iPhone</h3><p>현재 제공되는 파일은 MP4입니다. MP4를 그대로 iPhone의 움직이는 잠금화면으로 지정할 수 없으며, 이 페이지에는 Live Photo 변환본이 포함되어 있지 않습니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">03</span><p class="meta">SETUP GUIDE</p><h3>Windows</h3><p>PNG 파일을 다운로드한 뒤 이미지 파일을 열고 마우스 오른쪽 버튼을 눌러 ‘바탕 화면 배경으로 설정’을 선택하거나, 설정 → 개인 설정 → 배경에서 적용하세요.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">04</span><p class="meta">SETUP GUIDE</p><h3>macOS</h3><p>PNG 파일을 다운로드한 뒤 시스템 설정 → 배경화면에서 이미지를 선택하세요. macOS 버전에 따라 메뉴 위치와 이름이 다를 수 있습니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">05</span><p class="meta">SETUP GUIDE</p><h3>화면 잘림 확인</h3><p>설정 미리보기에서 시계와 알림이 주요 피사체를 가리는지 확인하세요. 화면 비율이 다르면 가장자리가 잘릴 수 있습니다.</p></div></article><article class="slide text-slide"><div class="slide-body"><span class="slide-num">06</span><p class="meta">SETUP GUIDE</p><h3>움직임과 가독성</h3><p>MP4는 한 번 이상 반복 재생해 움직임을 확인하고, PNG는 바탕 화면 아이콘과 글자가 잘 보이는지 확인한 뒤 선택하세요.</p></div></article></div>
+<div class="notice-box" style="margin-top:28px"><p class="prose">모든 파일은 개인 기기의 배경화면 용도로 무료 제공됩니다. 원본 파일의 재배포, 재판매, 무단 편집 및 상업적 이용은 허용되지 않습니다. 다른 용도로 이용하려면 사전에 창작자에게 문의해 주세요.</p>
+<div class="action-row"><a class="btn btn-ghost" href="/contact"><span data-ko="이용 문의 ↗" data-en="Contact for Permission ↗">이용 문의 ↗</span></a></div></div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><span data-ko="CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상." data-en="CHRIS LEE.PAPA — A story that began with two daughters: books, music, and film.">CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상.</span></div>
+<nav class="footer-links">
+<a href="/privacy"><span data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</span></a><a href="/terms"><span data-ko="이용약관" data-en="Terms">이용약관</span></a><a href="/contact"><span data-ko="문의" data-en="Contact">문의</span></a><a href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a>
+</nav></div></footer>
+<nav class="mobile-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><button type="button" class="mobile-nav-works" id="worksSheetTrigger" aria-current="page" aria-controls="worksSheet" aria-expanded="false" data-ko="작품 ▴" data-en="Works ▴">작품 ▴</button><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a></nav>
+<div class="works-sheet" id="worksSheet" hidden>
+<div class="works-sheet-head"><strong><span data-ko="작품 둘러보기" data-en="Explore Works">작품 둘러보기</span></strong><button type="button" class="works-sheet-close" id="worksSheetClose" aria-label="작품 메뉴 닫기">✕</button></div>
+<a href="/sistersquad-hub"><span>SISTER SQUAD</span><span aria-hidden="true">↗</span></a>
+<a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span><span aria-hidden="true">↗</span></a>
+<a href="/works#emoticons"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span><span aria-hidden="true">↗</span></a>
+<a href="/music"><span data-ko="음악" data-en="Music">음악</span><span aria-hidden="true">↗</span></a>
+<a href="/wallpaper"><span data-ko="배경화면" data-en="Wallpaper">배경화면</span><span aria-hidden="true">↗</span></a>
+</div>
+
+<script>
+(function(){
+  var themeBtn=document.getElementById('themeToggleBtn');
+  function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
+    var light=t==='light';themeBtn.querySelector('.theme-toggle-icon').textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=light?'Dark mode':'Light mode';}
+  applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+  themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');});
+  var langBtn=document.getElementById('langToggleBtn');
+  function applyLang(l){document.documentElement.lang=l;try{localStorage.setItem('pref-lang',l);}catch(e){}
+    document.getElementById('currentLangText').textContent=(l==='en')?'ENG':'KOR';
+    document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}
+  applyLang(document.documentElement.lang==='en'?'en':'ko');
+  langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
+})();
+</script>
+<script>
+(function(){
+  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
+  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});}
+  document.querySelectorAll('[data-drag]').forEach(function(el){
+    var down=false,startX=0,startL=0,moved=false;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;startX=e.clientX;startL=el.scrollLeft;});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>6){moved=true;el.classList.add('dragging');}el.scrollLeft=startL-dx;});
+    addEventListener('pointerup',function(){down=false;el.classList.remove('dragging');});
+    el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  });
+  if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.play&&en.target.play().catch(function(){});}else{en.target.pause&&en.target.pause();}});},{threshold:.05});
+  document.querySelectorAll('video[autoplay]').forEach(function(v){vio.observe(v)});}
+})();
+</script>
+</body>
+</html>

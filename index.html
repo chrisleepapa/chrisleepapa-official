@@ -160,12 +160,28 @@ body .hero h1{
 }
 </style>
 <style id="popo-siege-v12">.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cards3 .ep{display:block}.cards3 .ep img{aspect-ratio:4/5}@media(max-width:900px){.cards3{gap:10px}}</style>
-</head>
+<style id="works-submenu-v1">
+nav.main .has-sub{position:relative;display:inline-flex;align-items:center}
+nav.main .has-sub>a{padding:22px 0}
+nav.main .submenu{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:220px;padding:10px;background:#111;border:1px solid var(--line,#333);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;pointer-events:none;transition:.18s;z-index:80}
+html[data-theme=light] nav.main .submenu{background:#fffdf8;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+nav.main .has-sub:hover .submenu,nav.main .has-sub:focus-within .submenu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+nav.main .submenu a{display:flex;padding:12px 14px;border-radius:10px;color:inherit!important;font-size:15px;white-space:nowrap}
+nav.main .submenu a:hover,nav.main .submenu a:focus-visible{background:#c8ff16;color:#050505!important;outline:none}
+.mobile-nav button{background:none;border:0;font:inherit;color:var(--mut,#9a978c);cursor:pointer;padding:0}
+.works-sheet{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:70;background:#111;color:#f2efe6;border:1px solid var(--line,#333);border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
+.works-sheet[hidden]{display:none}
+.works-sheet-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px}
+.works-sheet-close{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
+.works-sheet>a{display:flex;justify-content:space-between;padding:15px 12px;border-top:1px solid var(--line,#333);font-weight:800;color:inherit}
+@media(min-width:901px){.works-sheet{display:none!important}}
+</style></head>
 <body>
 <header><div class="wrap hbar">
 <a class="logo" href="/">CHRIS LEE.PAPA®</a>
 <nav class="main">
-<a href="/works" data-ko="작품" data-en="Works">작품</a>
+<span class="has-sub"><a href="/works" aria-haspopup="true"><span data-ko="작품" data-en="Works">작품</span> ▾</a><span class="submenu"><a href="/works"><span data-ko="작품 전체" data-en="All Works">작품 전체</span></a><a href="/sistersquad-hub"><span data-ko="Sister Squad 세계" data-en="Sister Squad World">Sister Squad 세계</span></a><a href="/sistersquad2"><span data-ko="본편 영상" data-en="Episodes">본편 영상</span></a><a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span></a><a href="/works#emoticons"><span data-ko="이모티콘" data-en="Emoticons">이모티콘</span></a></span></span>
 <a href="/journal" data-ko="제작기" data-en="Journal">제작기</a>
 <a href="/music" data-ko="음악" data-en="Music">음악</a>
 <a href="/#popo" data-ko="포포" data-en="Popo">포포</a>
@@ -297,11 +313,11 @@ body .hero h1{
 
 <nav class="mobile-nav">
 <a href="/" aria-current="page" data-ko="홈" data-en="Home">홈</a>
-<a href="/works" data-ko="작품" data-en="Works">작품</a>
+<button type="button" class="mobile-nav-works" id="worksSheetTrigger" aria-controls="worksSheet" aria-expanded="false" data-ko="작품 ▴" data-en="Works ▴">작품 ▴</button>
 <a href="/journal" data-ko="제작기" data-en="Journal">제작기</a>
 <a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
 <a href="/about" data-ko="소개" data-en="About">소개</a>
-</nav>
+</nav><div class="works-sheet" id="worksSheet" hidden><div class="works-sheet-head"><strong><span data-ko="작품 둘러보기" data-en="Explore Works">작품 둘러보기</span></strong><button type="button" class="works-sheet-close" id="worksSheetClose" aria-label="작품 메뉴 닫기">✕</button></div><a href="/works"><span data-ko="작품 전체" data-en="All Works">작품 전체</span><span aria-hidden="true">↗</span></a><a href="/sistersquad-hub"><span data-ko="Sister Squad 세계" data-en="Sister Squad World">Sister Squad 세계</span><span aria-hidden="true">↗</span></a><a href="/sistersquad2"><span data-ko="본편 영상" data-en="Episodes">본편 영상</span><span aria-hidden="true">↗</span></a><a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span><span aria-hidden="true">↗</span></a><a href="/works#emoticons"><span data-ko="이모티콘" data-en="Emoticons">이모티콘</span><span aria-hidden="true">↗</span></a></div><script>(function(){var t=document.getElementById('worksSheetTrigger'),s=document.getElementById('worksSheet'),c=document.getElementById('worksSheetClose');if(!t||!s)return;function set(o){s.hidden=!o;t.setAttribute('aria-expanded',String(o))}t.addEventListener('click',function(e){e.stopPropagation();set(s.hidden)});if(c)c.addEventListener('click',function(){set(false);t.focus()});s.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('click',function(e){if(!s.hidden&&!s.contains(e.target)&&e.target!==t)set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!s.hidden){set(false);t.focus()}})})();</script>
 
 <script>
 var eps=[["요정들의 SOS!","Fairies' SOS!"],["죽음의 늪","Swamp of Death"],["고대 유적","Ancient Ruins"],["쌍둥이 그리핀","Twin Griffins"],["분노로 각성한 율이","Yul Awakens"],["기적의 요정 축제","Fairy Festival"]];

@@ -81,7 +81,42 @@ footer{border-top:1px solid var(--line);padding:60px 0 110px}
 html[data-theme=light] .mobile-nav{background:color-mix(in srgb,#f2efe6 92%,transparent)}
 .mobile-nav a{color:var(--mut)}.mobile-nav a.lime{color:var(--lime)}}
 @media(prefers-reduced-motion:reduce){.marquee div,.record.spin{animation:none}}
-</style></head>
+</style>
+<style id="mobile-fix-v9">
+/* mobile-fix-v9: 줄바꿈·제목·이미지·게이지바·하단내비 통일 */
+html,body{overflow-x:clip}
+body,h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+a,button,.btn,.pill,.chip{word-break:keep-all}
+.btn,button.btn,a.btn{white-space:nowrap;line-height:1.25;text-align:center;box-sizing:border-box}
+img,video{max-width:100%}
+.media-wide,.download-card.wide img,.desktop-grid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover!important;display:block}
+.media-tall{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover!important;display:block}
+.download-grid video,.download-card video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover!important;display:block}
+.download-card.wide video{aspect-ratio:16/9}
+.page-hero h1,h1{line-height:1.12!important;letter-spacing:-.02em}
+h2{line-height:1.22!important}
+h3{line-height:1.3!important}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+.section-head h2{flex:1 1 auto;min-width:0}
+.section-head a{white-space:nowrap;flex:0 0 auto}
+.rail-gauge{height:4px;border-radius:99px;background:rgba(128,128,128,.35);margin:14px 2px 4px;overflow:hidden}
+.rail-gauge i{display:block;height:100%;width:12%;border-radius:99px;background:#c8ff16;transition:width .15s linear}
+html[data-theme=light] .rail-gauge i{background:#5a7d00}
+.mobile-nav a,.mobile-nav button{white-space:nowrap;word-break:keep-all}
+@media(max-width:700px){
+ .page-hero h1,h1{font-size:clamp(2.3rem,11.5vw,3.6rem)!important;line-height:1.14!important}
+ h2{font-size:clamp(1.7rem,8vw,2.6rem)}
+ .btn,button.btn,a.btn{font-size:.95rem;padding:.85em 1.25em;max-width:100%}
+ .download-card .btn{width:auto}
+ header .logo,.logo{white-space:nowrap;font-size:clamp(.92rem,4.4vw,1.2rem)}
+ header button,.tool-btn{white-space:nowrap;flex:0 0 auto}
+ .hbar,header .wrap{flex-wrap:nowrap;gap:8px}
+ .mobile-nav{font-size:.92rem}
+}
+</style>
+</head>
 <body>
 <header><div class="wrap hbar">
 <a class="logo" href="/">CHRIS LEE.PAPA®</a>
@@ -193,11 +228,11 @@ html[data-theme=light] .mobile-nav{background:color-mix(in srgb,#f2efe6 92%,tran
 </div></footer>
 
 <nav class="mobile-nav">
-<a href="/" data-ko="홈" data-en="Home">홈</a>
+<a href="/" aria-current="page" data-ko="홈" data-en="Home">홈</a>
 <a href="/works" data-ko="작품" data-en="Works">작품</a>
 <a href="/journal" data-ko="제작기" data-en="Journal">제작기</a>
-<a href="/music" data-ko="음악" data-en="Music">음악</a>
-<a class="lime" href="/shopping" data-ko="쇼핑추천" data-en="Picks">쇼핑추천</a>
+<a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
+<a href="/about" data-ko="소개" data-en="About">소개</a>
 </nav>
 
 <script>
@@ -216,4 +251,35 @@ document.getElementById('langBtn').textContent=l==='en'?'KOR':'ENG'}
 document.getElementById('langBtn').onclick=function(){applyLang(document.documentElement.lang==='en'?'ko':'en')};
 applyLang(document.documentElement.lang==='en'?'en':'ko');
 document.getElementById('themeBtn').onclick=function(){var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t)}catch(e){}};
-</script></body></html>
+</script>
+<script id="rail-gauge-v9">
+(function(){
+ function gauge(el){
+  if(el.dataset.gaugeDone)return; el.dataset.gaugeDone="1";
+  var g=document.createElement("div");g.className="rail-gauge";g.setAttribute("aria-hidden","true");
+  var bar=document.createElement("i");g.appendChild(bar);
+  el.insertAdjacentElement("afterend",g);
+  function upd(){
+   var max=el.scrollWidth-el.clientWidth;
+   if(max<=8){g.style.display="none";return}
+   g.style.display="block";
+   var ratio=el.clientWidth/el.scrollWidth;
+   var pos=max?el.scrollLeft/max:0;
+   bar.style.width=Math.max(10,ratio*100)+"%";
+   bar.style.marginLeft=(pos*(100-Math.max(10,ratio*100)))+"%";
+  }
+  el.addEventListener("scroll",upd,{passive:true});
+  window.addEventListener("resize",upd); upd(); setTimeout(upd,600);
+ }
+ function init(){
+  document.querySelectorAll("*").forEach(function(el){
+   if(el.closest(".mobile-nav,.main-nav,header,.pill-row"))return;
+   var cs=getComputedStyle(el);
+   if((cs.overflowX==="auto"||cs.overflowX==="scroll")&&el.scrollWidth>el.clientWidth+8)gauge(el);
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+ window.addEventListener("load",init);
+})();
+</script>
+</body></html>

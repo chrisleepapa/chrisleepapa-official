@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC ARCHIVE — Chris LEE.PAPA</title>
+<meta name="description" content="Chris LEE.PAPA의 공식 MUSIC ARCHIVE. Spotify와 YouTube에서 발매된 AI 음악, 앨범, EP, 싱글과 다양한 창작 음악을 한곳에서 소개합니다. 앨범별 제작 의도와 분위기를 살펴보고 정식 음원 감상처로 이동할 수 있습니다.">
+<script>(function(){try{var t=localStorage.getItem('clp-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';var l=localStorage.getItem('pref-lang');document.documentElement.lang=(l==='en')?'en':'ko';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="preload" as="image" fetchpriority="high" href="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471">
+<link rel="stylesheet" href="/css/preview-site.css">
+<style>
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 14px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;min-width:0}
+.pill-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;white-space:nowrap}
+.pill-row::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font-family:var(--sans);font-weight:800;font-size:.9rem;cursor:pointer}
+.pill:hover{border-color:var(--accent);color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a1400}
+html[data-theme="light"] .pill[aria-pressed="true"]{color:#fffdf8}
+.pill-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin:18px 0 8px}
+.share-row{margin-top:28px}
+/* dark media sections stay paper-on-ink in both themes */
+.about5 .a5-hero .a5-kicker,.about5 .a5-band .a5-kicker,.about5 .a5-connect .a5-kicker{color:#ffd23f}
+.about5 .a5-hero h1,.about5 .a5-band h2,.about5 .a5-connect h2{color:#f4f1ea}
+.about5 .a5-hero .a5-lead,.about5 .a5-band .a5-prose,.about5 .a5-connect .a5-prose{
+  color:color-mix(in srgb,#f4f1ea 86%,#0a0a10)}
+.about5 .a5-sticky img{aspect-ratio:3/4;object-fit:cover}
+/* existing small labels read as the same eyebrow */
+.s4 .s4-drag-hint,.s4 .pill-label,.s4 .chip-label{
+  font-family:var(--sans);font-size:.72rem;font-weight:900;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);text-align:left}
+
+@media(max-width:760px){.rail{gap:14px}.rail>*{flex-basis:78%}}
+
+.featured{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.featured-cover{display:block;border-radius:18px;overflow:hidden}
+.featured-cover img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.featured h3{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.25;margin:10px 0 14px}
+.featured p.story{color:var(--muted);line-height:1.85;max-width:38em}
+.cover-note{color:var(--muted);font-size:.88rem;margin-top:14px}
+.m-card,.lf-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.m-card[hidden]{display:none}
+.m-card img.cover,.lf-card img.cover{width:100%;aspect-ratio:1/1;object-fit:cover}
+.m-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.m-body h3{font-family:var(--serif);font-size:1.25rem;line-height:1.4}
+.m-body p{color:var(--muted);font-size:.93rem;line-height:1.65;flex:1}
+.m-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.m-actions .btn{width:100%;text-align:center;box-sizing:border-box;padding:12px 18px}
+.track-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 20px 18px;color:var(--ink);align-self:start}
+.track-card summary{cursor:pointer;font-family:var(--serif);font-size:1.1rem;font-weight:700;padding:14px 0 6px;list-style:none}
+.track-card summary::-webkit-details-marker{display:none}
+.track-card ol{list-style:none;margin:8px 0 14px}
+.track-card li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 2px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.track-card li span:first-child{color:var(--muted);font-size:.78rem;padding-top:3px}
+.track-note{color:var(--muted);font-size:.9rem;margin:8px 0 14px;line-height:1.7}
+.filter-status{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+@media(max-width:760px){.featured{grid-template-columns:1fr;gap:24px;padding:20px}.featured-cover{max-width:420px;margin:0 auto;width:100%}}
+</style>
+<style>
+/* ===== v4 — SHOP v4 style: fullscreen media, overlapping type, horizontal slides. No card grid / 2-col. ===== */
+body.home-v3{overflow-x:clip}
+.s4 p,.s4 li{overflow-wrap:break-word}
+.s4{--pad:clamp(20px,5vw,72px)}
+.s4 section{padding:0}
+.s4 .btn-accent{background:#ffd23f!important;border-color:#ffd23f!important;color:#171200!important}
+.s4 .btn-accent:hover{transform:translateY(-2px)}
+.s4 .btn{transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.s4 .chip{height:42px;padding:0 18px;font-weight:700;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(6px)}
+.s4 .chip:hover{border-color:#ffd23f;transform:translateY(-2px)}
+html[data-theme="light"] .s4 .chip:hover{border-color:#b8860b}
+.s4 .meta{color:#ffd23f;font-weight:900;letter-spacing:.14em}
+html[data-theme="light"] .s4 .meta{color:#b8860b}
+.s4 img,.s4 video{max-width:100%}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- HERO : fullscreen film ---------- */
+.s4 .page-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a10;color:#f4f1ea;padding:0}
+.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
+.s4-hero-media img,.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
+.s4-hero-media .pc{display:none}
+@media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
+.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.06)}
+.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
+.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4 .page-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#ffd23f;text-transform:uppercase}
+.s4 .page-hero .eyebrow::before{content:"";width:44px;height:2px;background:#ffd23f}
+.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,13rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4-about .page-hero h1{font-size:clamp(3rem,11.5vw,10.5rem)}
+.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
+.s4 .page-hero .meta{color:#ffd23f}
+.s4 .page-hero h1 .s4-outline{color:transparent;-webkit-text-stroke:2px #f4f1ea;text-shadow:none}
+html[data-theme="light"] .s4 .page-hero{background:#0a0a10;color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero h1{color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero .lead{color:#efe9da}
+html[data-theme="light"] .s4 .page-hero .eyebrow{color:#ffd23f}
+/* music banner: fullscreen album-cover wall, no corner panel / tilt */
+.s4-music .s4-hero-media{inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.s4-music .s4-hero-media .pc{display:block}
+.s4-music .s4-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
+.s4-music .s4-hero-shade{background:linear-gradient(to top,rgba(10,10,16,.97) 6%,rgba(10,10,16,.34) 55%,rgba(10,10,16,.5)),linear-gradient(100deg,rgba(10,10,16,.72),transparent 62%)}
+.s4-music .page-hero h1{font-size:clamp(3.2rem,12vw,11rem);line-height:.95;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:899px){.s4-music .s4-hero-media{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
+@media(max-width:760px){.s4-music .page-hero h1{font-size:clamp(3rem,16vw,5.2rem)}.s4-music .page-hero .lead{word-break:keep-all}}
+.s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
+.s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#ffd23f,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
+@keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.s4-scroll::after{animation:none}}
+
+/* ---------- marquee ---------- */
+.s4 .v3-marquee{overflow:hidden;background:#ffd23f;color:#171200;transform:none;margin:-26px 0 0;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.s4 .v3-marquee-track{display:flex;width:max-content;animation:s4move 18s linear infinite;font-weight:900;letter-spacing:.14em;font-size:clamp(.95rem,2.4vw,1.3rem);padding:14px 0;white-space:nowrap}
+@keyframes s4move{to{transform:translateX(-50%)}}
+html[data-theme="light"] .s4 .v3-marquee{background:#ffd23f;border:0}
+html[data-theme="light"] .s4 .v3-marquee-track{color:#171200}
+@media(prefers-reduced-motion:reduce){.s4 .v3-marquee-track{animation:none}}
+
+/* ---------- sections : giant overlapping type ---------- */
+.s4 .page-section{position:relative;overflow-x:clip;border-top:0;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.s4 .page-section>.wrap,.s4>.wrap{max-width:none;margin:0;padding:0 var(--pad)}
+.s4 .section-head{position:relative;display:block;padding-top:clamp(44px,7vw,84px);margin-bottom:clamp(20px,3.4vw,40px)}
+.s4 .section-head::before{content:attr(data-ghost);position:absolute;top:0;left:-6px;font-weight:900;font-size:clamp(4.2rem,14vw,12rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
+.s4 .section-head h2{position:relative;font-family:var(--sans);font-weight:900;letter-spacing:-.035em;font-size:clamp(2.3rem,7.2vw,5rem);line-height:1.04;margin:0;overflow-wrap:break-word}
+.s4 .eyebrow{color:#ffd23f;font-weight:900;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
+html[data-theme="light"] .s4 .eyebrow{color:#b8860b}
+.s4 .prose{color:var(--muted);line-height:1.85;max-width:42em;font-size:1.02rem}
+.s4 .prose strong{color:var(--ink)}
+.s4 .prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.s4-drag-hint{font-size:.72rem;font-weight:900;letter-spacing:.34em;color:var(--muted);margin:6px 0 4px}
+.s4 .filter-status{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.s4 .pill-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;white-space:nowrap}
+.s4 .pill-row::-webkit-scrollbar{display:none}
+.s4 .pill{flex:0 0 auto;height:46px;padding:0 20px;font-weight:800;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.s4 .pill[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#171200!important}
+.s4 .pill-label{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:var(--muted);margin:20px 0 8px}
+.s4 .chip-row,.s4 .action-row,.s4 .index-row{display:flex;gap:10px;flex-wrap:wrap}
+.s4 .notice-box{border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card))}
+
+/* ---------- horizontal slides (every list) ---------- */
+.s4 .rail{display:flex;align-items:flex-start;gap:clamp(18px,3.4vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding:16px var(--pad) clamp(44px,6vw,76px);cursor:grab}
+.s4 .rail::-webkit-scrollbar{display:none}
+.s4 .rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4 .rail>*{flex:0 0 min(84vw,560px);scroll-snap-align:center;min-width:0}
+.s4 .rail>.j-card{flex-basis:min(86vw,640px)}
+.s4 .rail>.m-card,.s4 .rail>.lf-card{flex-basis:min(78vw,480px)}
+.s4 .rail>.p-card{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide:has(>video.media-tall){flex-basis:min(74vw,400px)}
+.s4 .rail>*:nth-child(even){margin-top:clamp(14px,3vw,40px)}
+
+/* slide cards */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,.s4 .slide{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#ffd23f 6%),var(--card));border:1px solid var(--line);border-radius:clamp(22px,3.4vw,36px);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.28)}
+html[data-theme="light"] .s4 .j-card,html[data-theme="light"] .s4 .path-card,html[data-theme="light"] .s4 .m-card,html[data-theme="light"] .s4 .lf-card,html[data-theme="light"] .s4 .track-card,html[data-theme="light"] .s4 .p-card,html[data-theme="light"] .s4 .slide{box-shadow:0 24px 48px rgba(60,45,10,.16)}
+.s4 .j-card[hidden],.s4 .m-card[hidden]{display:none}
+.s4 .j-card img.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .p-card .cover{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .p-card .book-cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--paper);padding:24px;box-sizing:border-box}
+.s4 .p-card .sticker{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.s4 .p-card .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.s4 .slide img,.s4 .slide video{width:100%;object-fit:cover;background:#000;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .media-tall{aspect-ratio:9/16}.s4 .media-wide{aspect-ratio:16/10}.s4 .media-sq{aspect-ratio:1/1}.s4 .media-45{aspect-ratio:4/5}
+.s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,.s4 .slide:hover>img,.s4 .slide:hover>a>img{transform:scale(1.05)}
+.s4 .j-body,.s4 .m-body,.s4 .p-body,.s4 .slide-body{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:10px;flex:1}
+.s4 .path-card{padding:clamp(28px,5vw,52px)}
+.s4 .text-slide .slide-body{padding:clamp(28px,5vw,52px)}
+.s4 .j-body h3,.s4 .m-body h3,.s4 .p-body h3,.s4 .slide h3,.s4 .path-card h3{font-family:var(--sans);font-weight:900;letter-spacing:-.025em;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.16;margin:0;overflow-wrap:break-word}
+.s4 .j-body p,.s4 .m-body p,.s4 .p-body p,.s4 .slide p,.s4 .path-card p{color:var(--muted);line-height:1.8;font-size:1rem}
+.s4 .j-num,.s4 .slide-num{font-weight:900;font-size:clamp(3rem,8vw,5.4rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #ffd23f}
+html[data-theme="light"] .s4 .j-num,html[data-theme="light"] .s4 .slide-num{-webkit-text-stroke-color:#b8860b}
+.s4 .num{font-weight:900;font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.1;color:#ffd23f;letter-spacing:-.02em}
+html[data-theme="light"] .s4 .num{color:#b8860b}
+.s4 .j-read{font-weight:900;color:#ffd23f}
+html[data-theme="light"] .s4 .j-read{color:#b8860b}
+.s4 .slide .btn,.s4 .p-body .btn{align-self:flex-start;margin-top:auto}
+.s4 .m-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.s4 .m-actions .btn{width:100%;text-align:center;box-sizing:border-box;padding:14px 18px}
+.s4 .chip-label{font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-top:8px}
+.s4 .track-card{padding:clamp(20px,3.6vw,36px);align-self:flex-start}
+.s4 .track-card summary{cursor:pointer;font-weight:900;letter-spacing:-.02em;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.25;padding:10px 0;list-style:none}
+.s4 .track-card summary::-webkit-details-marker{display:none}
+.s4 .track-card ol{list-style:none;margin:10px 0 14px;padding:0}
+.s4 .track-card li{display:flex;gap:14px;padding:10px 2px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.s4 .track-card li span:first-child{color:var(--muted);font-size:.8rem;padding-top:3px;flex:0 0 2em}
+.s4 .track-note{color:var(--muted);line-height:1.75;margin:8px 0 14px}
+.s4 .price{font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.2}
+.s4 .price small{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px}
+
+/* ---------- featured / scene : giant media, overlapping copy panel ---------- */
+.s4 .featured{display:flex;align-items:center;background:transparent;border:0;padding:0}
+.s4 .featured-cover{flex:0 0 min(56vw,640px);display:block;border-radius:clamp(20px,3vw,36px);overflow:hidden;transform:none;box-shadow:0 44px 90px rgba(0,0,0,.5)}
+.s4 .featured-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .featured-cover:hover img{transform:scale(1.06)}
+.s4 .featured>div{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .featured h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06;margin:10px 0 16px;overflow-wrap:break-word}
+.s4 .featured p.story{color:var(--muted);line-height:1.85;max-width:36em}
+.s4 .cover-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+@media(max-width:820px){.s4 .featured{flex-direction:column;align-items:stretch}.s4 .featured-cover{flex:none;width:min(88vw,520px);margin:0 auto}.s4 .featured>div{margin:-56px 0 0}}
+.s4 .v3-scene{position:relative;display:flex;align-items:center}
+.s4 .v3-scene video{flex:0 0 min(46vw,480px);width:min(46vw,480px);max-width:none;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:clamp(20px,3vw,36px);box-shadow:0 44px 90px rgba(0,0,0,.5);display:block;transform:none}
+.s4 .v3-scene-copy{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(26px,4.6vw,50px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#ffd23f 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .v3-scene-copy h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.08;margin:8px 0 18px}
+@media(max-width:820px){.s4 .v3-scene{flex-direction:column;align-items:stretch}.s4 .v3-scene video{flex:none;width:min(84vw,420px);margin:0 auto}.s4 .v3-scene-copy{margin:-56px 0 0}}
+.s4 .ep-btn{display:block;width:100%}
+
+
+/* specificity vs preview-site.css (desktop wrap cap, light-theme ghost button) */
+body.home-v3 .s4 .page-hero .wrap,body.home-v3 .s4 .page-section>.wrap,body.home-v3 .s4>.wrap{max-width:none;margin:0;padding-left:var(--pad);padding-right:var(--pad)}
+html[data-theme="light"] body.home-v3 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea}
+.s4 .btn:hover{background:#ffd23f;border-color:#ffd23f;color:#171200}
+.s4-about .page-hero .wrap{position:static}
+.s4-about .page-hero .eyebrow,.s4-about .page-hero h1,.s4-about .page-hero .lead,.s4-about .page-hero .hero-actions,.s4-about .page-hero .meta{position:relative;z-index:3}
+
+/* dialog (kept, restyled) */
+dialog.p-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;width:min(640px,calc(100% - 32px));max-height:86dvh;overflow:auto;margin:auto}
+dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.p-dialog h3{font-weight:900;letter-spacing:-.025em;font-size:1.7rem;line-height:1.2;margin-bottom:6px}
+.p-dialog .sub{color:var(--muted);margin-bottom:8px}
+.edition{border-top:1px solid var(--line);padding:18px 0}
+.edition h4{font-size:1.05rem;margin-bottom:6px}
+.edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
+.dialog-close{display:block;margin:0 0 14px auto}
+</style>
+</head>
+<body class="home-v3">
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">CHRIS LEE.PAPA</a>
+<nav class="main-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><a href="/works" data-ko="작품" data-en="Works">작품</a><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a><a class="shop-link" href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a></nav>
+<div class="header-tools">
+<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
+<button class="tool-btn lang-btn" id="langToggleBtn" type="button" aria-label="Switch language"><span id="currentLangText">KOR</span><span aria-hidden="true">▾</span></button>
+</div>
+</div></header>
+<main class="s4 s4-music">
+
+<section class="page-hero">
+<div class="s4-hero-media" aria-hidden="true" style="background:url(https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471) center/cover no-repeat"><img class="pc" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02217cf1e352f7a6618a6eb7ed" alt="" fetchpriority="high" decoding="async"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471" alt="" fetchpriority="high" decoding="async"><img class="pc" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dda6a50ecc6783fb319cbb43" alt="" fetchpriority="high" decoding="async"></div><div class="s4-hero-shade" aria-hidden="true"></div><div class="wrap">
+<p class="eyebrow">Chris Lee.Papa — Music Archive</p>
+<h1><span data-ko="음악&lt;br&gt;&lt;span class=&quot;s4-outline&quot;&gt;아카이브&lt;/span&gt;" data-en="MUSIC&lt;br&gt;&lt;span class=&quot;s4-outline&quot;&gt;ARCHIVE&lt;/span&gt;">음악<br><span class="s4-outline">아카이브</span></span></h1>
+<p class="lead"><span data-ko="Spotify와 YouTube에서 발매된 앨범, EP, 싱글과 다양한 창작 음악을 한곳에서 소개합니다. 앨범별 제작 의도와 분위기를 살펴보고 정식 음원 감상처로 이동할 수 있습니다." data-en="Albums, EPs, singles, and creative works released on Spotify and YouTube, gathered in one place. Explore the idea and mood behind each release, then listen at the official source.">Spotify와 YouTube에서 발매된 앨범, EP, 싱글과 다양한 창작 음악을 한곳에서 소개합니다. 앨범별 제작 의도와 분위기를 살펴보고 정식 음원 감상처로 이동할 수 있습니다.</span></p>
+<div class="share-row"><button class="btn btn-ghost" type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.origin+'/music'})}else{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/music');this.textContent=(document.documentElement.lang==='en'?'Link copied ✓':'링크 복사됨 ✓')}"><span data-ko="이 페이지 공유" data-en="Share This Page">이 페이지 공유</span></button></div>
+</div><p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</section>
+<div class="v3-marquee" aria-hidden="true"><div class="v3-marquee-track"><span>ALBUMS ✦ EP ✦ SINGLE ✦ WORSHIP ✦ OST ✦&nbsp;</span><span>ALBUMS ✦ EP ✦ SINGLE ✦ WORSHIP ✦ OST ✦&nbsp;</span></div></div>
+
+<section class="page-section" id="music-feature"><div class="wrap">
+<div class="section-head rv" data-ghost="Featured"><h2><span data-ko="먼저 들어볼 작품" data-en="Featured Release">먼저 들어볼 작품</span></h2></div>
+<div class="featured rv">
+<a class="featured-cover" id="featCoverLink" href="https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 When the city stood still 듣기" data-aria-ko="Spotify에서 When the city stood still 듣기" data-aria-en="Listen to When the city stood still on Spotify"><img id="featCover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471" alt="When the city stood still 앨범 커버" data-alt-ko="When the city stood still 앨범 커버" data-alt-en="When the city stood still album cover" width="640" height="640"></a><div class="vinyl-wrap" aria-hidden="true"><div class="vinyl-disc" id="vinylDisc"><span class="vinyl-label"></span></div></div>
+<div>
+<p class="meta" id="featMeta" data-ko="앨범 · CHRIS LEE.PAPA" data-en="Album · CHRIS LEE.PAPA">앨범 · CHRIS LEE.PAPA</p>
+<h3 id="featTitle">When the city stood still</h3>
+<p class="story" id="featStory" data-ko="멈춰버린 도시의 시간에 사랑하는 사람과의 추억을 담았습니다. 사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범." data-en="Memories with a loved one, held in the stopped time of a city. A work that records moments when a city filled with memories of someone you love seems to stand still, like a love that has suddenly stopped in time. An album filled with aching, tender longing.">멈춰버린 도시의 시간에 사랑하는 사람과의 추억을 담았습니다. 사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범.</p>
+<div class="hero-actions">
+<button class="btn btn-accent vinyl-play" type="button" id="vinylPlay" aria-pressed="false"><span data-ko="▶ 레코드 재생" data-en="▶ Play the Record">▶ 레코드 재생</span></button>
+<a class="btn btn-accent" id="featSpotify" href="https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a>
+<a class="btn btn-ghost" id="featYoutube" href="https://youtube.com/playlist?list=OLAK5uy_kG2JbLRrBozj00d8VChsbBc11bzCEIfx8&amp;si=kW47ZC7X99F9PXji" target="_blank" rel="noopener noreferrer"><span data-ko="YouTube에서 듣기 ↗" data-en="Listen on YouTube ↗">YouTube에서 듣기 ↗</span></a>
+</div>
+<p class="cover-note"><span data-ko="앨범 커버를 눌러도 Spotify로 이동합니다." data-en="Tap the album cover to open it on Spotify.">앨범 커버를 눌러도 Spotify로 이동합니다.</span></p>
+</div></div>
+</div></section>
+
+<section class="page-section"><div class="wrap">
+<div class="notice-box">
+<p class="meta"><span data-ko="자체 창작 및 정식 음원 유통" data-en="ORIGINAL MUSIC &amp; OFFICIAL DISTRIBUTION">자체 창작 및 정식 음원 유통</span></p>
+<div class="prose" style="margin-top:12px"><p><span data-ko="이곳의 모든 음원은 Chris LEE.PAPA가 직접 기획하고 Suno 유료 플랜을 활용해 제작한 작품입니다. DistroKid를 통해 정식 유통한 음원을 공식 Spotify 및 YouTube 링크로 소개합니다. 각 앨범의 창작 배경과 기획 의도는 앨범 이야기에서 확인할 수 있습니다." data-en="All music in this archive is created by Chris LEE.PAPA using a paid Suno plan and officially distributed through DistroKid. Listen through the official Spotify and YouTube links and explore the creative concept behind each release.">이곳의 모든 음원은 Chris LEE.PAPA가 직접 기획하고 Suno 유료 플랜을 활용해 제작한 작품입니다. DistroKid를 통해 정식 유통한 음원을 공식 Spotify 및 YouTube 링크로 소개합니다. 각 앨범의 창작 배경과 기획 의도는 앨범 이야기에서 확인할 수 있습니다.</span></p></div>
+</div>
+</div></section>
+<section class="page-section" id="releases"><div class="wrap">
+<div class="section-head rv" data-ghost="Mood"><h2><span data-ko="기분에 맞춰 골라 듣기" data-en="Find Your Next Listen">기분에 맞춰 골라 듣기</span></h2></div>
+<div class="prose"><p><span data-ko="앨범 커버를 누르면 Spotify로 이동합니다. '이 작품 크게 보기'를 누르면 상단 대표 영역에서 그 작품의 이야기를 만날 수 있습니다." data-en="Tap a cover to open it on Spotify. Choose “Feature This Release” to see its story in the featured area above.">앨범 커버를 누르면 Spotify로 이동합니다. '이 작품 크게 보기'를 누르면 상단 대표 영역에서 그 작품의 이야기를 만날 수 있습니다.</span></p></div>
+<p class="pill-label"><span data-ko="분위기" data-en="MOOD">분위기</span></p>
+<div class="pill-row" role="group" aria-label="분위기별 발매작" data-aria-ko="분위기별 발매작" data-aria-en="Releases by mood">
+<button class="pill" type="button" data-mood-filter="all" aria-pressed="true"><span data-ko="전체" data-en="All Releases">전체</span></button>
+<button class="pill" type="button" data-mood-filter="reflect" aria-pressed="false"><span data-ko="기억과 여운" data-en="Memory &amp; Feeling">기억과 여운</span></button>
+<button class="pill" type="button" data-mood-filter="move" aria-pressed="false"><span data-ko="리듬과 움직임" data-en="Rhythm &amp; Movement">리듬과 움직임</span></button>
+<button class="pill" type="button" data-mood-filter="scene" aria-pressed="false"><span data-ko="장면과 에너지" data-en="Scenes &amp; Energy">장면과 에너지</span></button>
+<button class="pill" type="button" data-mood-filter="focus" aria-pressed="false"><span data-ko="연주와 집중" data-en="Instrumental Focus">연주와 집중</span></button>
+</div>
+<p class="filter-status" id="musicStatus" role="status"></p>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag id="albumRail">
+<article class="m-card" data-mood="reflect"><a href="https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 When the city stood still 듣기" data-aria-ko="Spotify에서 When the city stood still 듣기" data-aria-en="Listen to When the city stood still on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471" alt="When the city stood still 앨범 커버" data-alt-ko="When the city stood still 앨범 커버" data-alt-en="When the city stood still album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범 · 8곡" data-en="Album · 8 tracks">앨범 · 8곡</p><h3>When the city stood still</h3><p data-ko="사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범." data-en="A work that records moments when a city filled with memories of someone you love seems to stand still, like a love that has suddenly stopped in time. An album filled with aching, tender longing.">사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="0"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kG2JbLRrBozj00d8VChsbBc11bzCEIfx8&amp;si=kW47ZC7X99F9PXji" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/0sR4hKvhzN4U2GaQKx6Qek" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 We own the Cup 듣기" data-aria-ko="Spotify에서 We own the Cup 듣기" data-aria-en="Listen to We own the Cup on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02217cf1e352f7a6618a6eb7ed" alt="We own the Cup 앨범 커버" data-alt-ko="We own the Cup 앨범 커버" data-alt-en="We own the Cup album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범 · 7곡" data-en="Album · 7 tracks">앨범 · 7곡</p><h3>We own the Cup</h3><p data-ko="경쟁과 승리의 순간이 가진 에너지에서 출발한 작품. 스포츠와 젊음, 뜨거운 여름의 분위기를 음악으로 표현한 앨범." data-en="A work born from the energy of competition and victory. It captures the spirit of sports, youth and a hot summer through music.">경쟁과 승리의 순간이 가진 에너지에서 출발한 작품. 스포츠와 젊음, 뜨거운 여름의 분위기를 음악으로 표현한 앨범.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/0sR4hKvhzN4U2GaQKx6Qek" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="1"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_mvAOU96N-lOaZhLlvjkxgskXZsiThl9w4&amp;si=jE1OSt5P0IVLFr76" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="reflect"><a href="https://open.spotify.com/album/1K2UDyLeDFF7Ti5KzMknWN" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 Winter town 듣기" data-aria-ko="Spotify에서 Winter town 듣기" data-aria-en="Listen to Winter town on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dda6a50ecc6783fb319cbb43" alt="Winter town 앨범 커버" data-alt-ko="Winter town 앨범 커버" data-alt-en="Winter town album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범" data-en="Album">앨범</p><h3>Winter town</h3><p data-ko="겨울의 차가운 공기와 따뜻한 기억을 함께 담은 음악적 풍경. 부드러운 신스와 멜로디를 중심으로 고요한 계절감과 포근한 정서를 표현한 작품." data-en="A musical landscape that brings together winter’s cold air and warm memories. Soft synths and melody express a quiet seasonal atmosphere with a comforting emotional tone.">겨울의 차가운 공기와 따뜻한 기억을 함께 담은 음악적 풍경. 부드러운 신스와 멜로디를 중심으로 고요한 계절감과 포근한 정서를 표현한 작품.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/1K2UDyLeDFF7Ti5KzMknWN" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="2"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lJjcn058-VL0vQP20esgyZQgscxthJ7nA&amp;si=KVGnzXp3Oe3qkOWY" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/1VCjArWmxZJakdawRkEeCi" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 Run it back 듣기" data-aria-ko="Spotify에서 Run it back 듣기" data-aria-en="Listen to Run it back on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e7e88063aef715b7d54af34c" alt="Run it back 앨범 커버" data-alt-ko="Run it back 앨범 커버" data-alt-en="Run it back album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="EP · 4곡" data-en="EP · 4 tracks">EP · 4곡</p><h3>Run it back</h3><p data-ko="아이돌 음악의 감성을 담은 곡들로 구성된 EP. 한 번 지나간 순간을 다시 되돌리고 싶은 마음에서 출발한 작품." data-en="An EP built around idol-inspired songs, born from the desire to turn back time and relive a moment that has already passed.">아이돌 음악의 감성을 담은 곡들로 구성된 EP. 한 번 지나간 순간을 다시 되돌리고 싶은 마음에서 출발한 작품.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/1VCjArWmxZJakdawRkEeCi" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="3"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kxF7pHc4VsbT__Vp2FQHidyD84EszOXDU&amp;si=jNfGCn5a9EbU1fmr" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="scene"><a href="https://open.spotify.com/album/1JyYgZ8VTbh5mASNezCTcJ" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 To The Space 듣기" data-aria-ko="Spotify에서 To The Space 듣기" data-aria-en="Listen to To The Space on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da213b46d6e9b9442d872231" alt="To The Space 앨범 커버" data-alt-ko="To The Space 앨범 커버" data-alt-en="To The Space album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="싱글 · 1곡" data-en="Single · 1 track">싱글 · 1곡</p><h3>To The Space</h3><p data-ko="우주산업의 발전과 새로운 탐험 시대에 대한 기대를 담은 싱글. 더 넓은 미래와 미지의 세계를 향한 설렘을 음악으로 표현한 작품." data-en="A single expressing anticipation for advances in the space industry and a new era of exploration. It expresses excitement for a wider future and the unknown world beyond.">우주산업의 발전과 새로운 탐험 시대에 대한 기대를 담은 싱글. 더 넓은 미래와 미지의 세계를 향한 설렘을 음악으로 표현한 작품.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/1JyYgZ8VTbh5mASNezCTcJ" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="4"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lb1VjkTruoTa6uo8P8Y8Trc0jGqx0cJYk&amp;si=CrM-fws1toWG9d8M" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="focus"><a href="https://open.spotify.com/album/2X3dnf8vnhCSQ0c7H9oZht" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 Ensemble 듣기" data-aria-ko="Spotify에서 Ensemble 듣기" data-aria-en="Listen to Ensemble on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0259c50d2bf4239844bf5a5168" alt="Ensemble 앨범 커버" data-alt-ko="Ensemble 앨범 커버" data-alt-en="Ensemble album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="EP · 6곡" data-en="EP · 6 tracks">EP · 6곡</p><h3>Ensemble</h3><p data-ko="오케스트라의 선율을 중심으로 피아노, 바이올린 등 다양한 악기의 협주가 돋보이는 연주곡 앨범. 여러 악기가 하나의 음악으로 어우러지는 조화를 담았다." data-en="An instrumental album highlighted by orchestral melodies and the interplay of piano, violin and other instruments. It captures the harmony created when different sounds become one.">오케스트라의 선율을 중심으로 피아노, 바이올린 등 다양한 악기의 협주가 돋보이는 연주곡 앨범. 여러 악기가 하나의 음악으로 어우러지는 조화를 담았다.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/2X3dnf8vnhCSQ0c7H9oZht" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="5"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_m4zm9Qq57sWlvBb_W7l57NPOkcrbAuLBo&amp;si=6x4x7eT0FzIEf8OF" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="focus"><a href="https://open.spotify.com/album/2OSKuof7gooLElmFYvoygK" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 To Rise 듣기" data-aria-ko="Spotify에서 To Rise 듣기" data-aria-en="Listen to To Rise on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0202991d9b05a2157b4961c3e2" alt="To Rise 앨범 커버" data-alt-ko="To Rise 앨범 커버" data-alt-en="To Rise album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="연주곡 · 4곡" data-en="Instrumental · 4 tracks">연주곡 · 4곡</p><h3>To Rise</h3><p data-ko="다시 일어나 앞으로 나아가는 순간을 담은 instrumental 작품. 멈춰 있던 마음을 일으켜 다시 한 걸음 내딛는 순간의 감정을 음악으로 표현했다." data-en="An instrumental work about rising again and moving forward. It expresses the feeling of lifting a heart that had been still and taking another step ahead.">다시 일어나 앞으로 나아가는 순간을 담은 instrumental 작품. 멈춰 있던 마음을 일으켜 다시 한 걸음 내딛는 순간의 감정을 음악으로 표현했다.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/2OSKuof7gooLElmFYvoygK" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="6"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_ndXJukqI1ePIzltvjzIf4Vt2_KQroYszo&amp;si=HTtRpOX2HqtGd0DD" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="scene"><a href="https://open.spotify.com/album/6rZBdEFTJ5mLwINtn9C8KZ" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 영역전개 듣기" data-aria-ko="Spotify에서 영역전개 듣기" data-aria-en="Listen to 영역전개 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0208647b5621aef19b8b287819" alt="영역전개 앨범 커버" data-alt-ko="영역전개 앨범 커버" data-alt-en="영역전개 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범 · 2곡" data-en="Album · 2 tracks">앨범 · 2곡</p><h3>영역전개</h3><p data-ko="압도적인 힘과 긴장감, 폭발적인 에너지를 음악으로 표현한 앨범." data-en="An album that expresses overwhelming power, tension and explosive energy through music.">압도적인 힘과 긴장감, 폭발적인 에너지를 음악으로 표현한 앨범.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/6rZBdEFTJ5mLwINtn9C8KZ" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="7"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kEiTfwxIvjPCWweGFa2U0-xykLgQ000EI&amp;si=8fCyOOXfj_mneWZ6" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="scene"><a href="https://open.spotify.com/album/25T549XyXnmiZhqGn7p4x4" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 벽력일섬 듣기" data-aria-ko="Spotify에서 벽력일섬 듣기" data-aria-en="Listen to 벽력일섬 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dc1e4a691afebfe0340306fe" alt="벽력일섬 앨범 커버" data-alt-ko="벽력일섬 앨범 커버" data-alt-en="벽력일섬 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범 · 4곡 · 공식 발매 기록 · 2026.01.28 · 4곡" data-en="Album · 4 tracks · Official release record · 2026.01.28 · 4 tracks">앨범 · 4곡 · 공식 발매 기록 · 2026.01.28 · 4곡</p><h3>벽력일섬</h3><p data-ko="날카롭고 빠르게 몰아치는 에너지와 강렬한 존재감을 음악으로 담아낸 앨범." data-en="An album capturing sharp, fast-moving energy and an intense sense of presence.">날카롭고 빠르게 몰아치는 에너지와 강렬한 존재감을 음악으로 담아낸 앨범.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/25T549XyXnmiZhqGn7p4x4" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="8"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lEWXJuSa8EXqjqnXVHZ5s5_dLw8Nucza8&amp;si=2McCMqkCvnL_0vVp" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="chip" href="https://music.apple.com/us/album/1872785503" target="_blank" rel="noopener noreferrer">Apple Music ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/2AzUPgjWYDodUqFTNjPU1l" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 2026 앨범 듣기" data-aria-ko="Spotify에서 2026 앨범 듣기" data-aria-en="Listen to 2026 앨범 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021555a3fb5f2f210e9a6fbdb1" alt="2026 앨범 앨범 커버" data-alt-ko="2026 앨범 앨범 커버" data-alt-en="2026 앨범 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범 · 6곡" data-en="Album · 6 tracks">앨범 · 6곡</p><h3>2026 앨범</h3><p data-ko="2026년의 힘찬 시작을 알리는 기대와 설렘이 공존하는 앨범. 새로운 한 해를 향한 긍정적인 에너지와 앞으로 펼쳐질 이야기에 대한 기대를 담았다." data-en="An album filled with anticipation and excitement, announcing a powerful beginning to 2026. It carries positive energy for a new year and anticipation for the stories still to come.">2026년의 힘찬 시작을 알리는 기대와 설렘이 공존하는 앨범. 새로운 한 해를 향한 긍정적인 에너지와 앞으로 펼쳐질 이야기에 대한 기대를 담았다.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/2AzUPgjWYDodUqFTNjPU1l" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="9"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nSgyIsRm-YJyjjKOcNH9iN43bBxgQQgDQ&amp;si=jpNOamkNkO7egSxP" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/7F4P40iGbLcUceu1mTNdCF" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 Winter groove 듣기" data-aria-ko="Spotify에서 Winter groove 듣기" data-aria-en="Listen to Winter groove on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ef15689911aeb72ee5763ae2" alt="Winter groove 앨범 커버" data-alt-ko="Winter groove 앨범 커버" data-alt-en="Winter groove album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범" data-en="Album">앨범</p><h3>Winter groove</h3><p data-ko="겨울의 계절감을 유지하면서도 무겁지 않은 리듬과 펑키한 베이스로 움직임을 이끄는 작품. 반복되는 그루브와 밝은 훅을 통해 겨울 음악을 경쾌하게 풀어냈다." data-en="A winter-themed work that stays light and rhythmic, using funky bass, a repeating groove and bright hooks to invite movement. It gives seasonal music an upbeat, danceable feel.">겨울의 계절감을 유지하면서도 무겁지 않은 리듬과 펑키한 베이스로 움직임을 이끄는 작품. 반복되는 그루브와 밝은 훅을 통해 겨울 음악을 경쾌하게 풀어냈다.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/7F4P40iGbLcUceu1mTNdCF" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="10"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_k9CYtBP5F8jnbb0I95tBvA2vTbuHF_eeE&amp;si=RkW9R5WIRQNaXz_s" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="reflect"><a href="https://open.spotify.com/album/2s7tJtoaxDT8KUkJ3OL8DD" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 사랑한다고 듣기" data-aria-ko="Spotify에서 사랑한다고 듣기" data-aria-en="Listen to 사랑한다고 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dfd849c505e0399747f862c7" alt="사랑한다고 앨범 커버" data-alt-ko="사랑한다고 앨범 커버" data-alt-en="사랑한다고 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="보컬 · 3곡 · 공식 발매 기록 · 2025.12.08 · 3곡" data-en="Vocal · 3 tracks · Official release record · 2025.12.08 · 3 tracks">보컬 · 3곡 · 공식 발매 기록 · 2025.12.08 · 3곡</p><h3>사랑한다고</h3><p data-ko="소중한 사람을 잃은 아픔과 그리움을 담은 노래. 전하지 못했던 마음과 사랑한다는 말을 음악으로 전하는 작품." data-en="A song about the pain and longing of losing someone precious. It is a musical expression of feelings left unsaid and the words, “I love you.”">소중한 사람을 잃은 아픔과 그리움을 담은 노래. 전하지 못했던 마음과 사랑한다는 말을 음악으로 전하는 작품.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/2s7tJtoaxDT8KUkJ3OL8DD" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="11"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_m0lR-fY4rgZkgHvH4Wis2e7AfKyZGhtw0&amp;si=PynL7dMkEwUTjaNW" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="chip" href="https://music.apple.com/us/album/1859632793" target="_blank" rel="noopener noreferrer">Apple Music ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/7l1VJIlO92vwthgoV6GbYl" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 JPOP ver.1 듣기" data-aria-ko="Spotify에서 JPOP ver.1 듣기" data-aria-en="Listen to JPOP ver.1 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02270a97d0f79003fdc9e057cb" alt="JPOP ver.1 앨범 커버" data-alt-ko="JPOP ver.1 앨범 커버" data-alt-en="JPOP ver.1 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범" data-en="Album">앨범</p><h3>JPOP ver.1</h3><p data-ko="일본 음악 특유의 감성과 스타일을 살린 앨범. 신나는 아이돌 음악부터 감성이 폭발하는 록 발라드 리믹스까지 다채로운 에너지를 담았다." data-en="An album that embraces the emotion and style of Japanese music, from upbeat idol anthems to emotionally charged rock-ballad remixes.">일본 음악 특유의 감성과 스타일을 살린 앨범. 신나는 아이돌 음악부터 감성이 폭발하는 록 발라드 리믹스까지 다채로운 에너지를 담았다.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/7l1VJIlO92vwthgoV6GbYl" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="12"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_mZu9d4_r2Dnlw9YnXU1V_aY_0RP8ofv5E&amp;si=SWV7hKzAU3LnxbHW" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+<article class="m-card" data-mood="move"><a href="https://open.spotify.com/album/6no8VzcEDYQ92X4n3GZJXy" target="_blank" rel="noopener noreferrer" aria-label="Spotify에서 Zumba ver.1 듣기" data-aria-ko="Spotify에서 Zumba ver.1 듣기" data-aria-en="Listen to Zumba ver.1 on Spotify"><img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023bcaaf7cc1a8f5167fd7a001" alt="Zumba ver.1 앨범 커버" data-alt-ko="Zumba ver.1 앨범 커버" data-alt-en="Zumba ver.1 album cover" loading="lazy"></a><div class="m-body"><p class="meta" data-ko="앨범" data-en="Album">앨범</p><h3>Zumba ver.1</h3><p data-ko="몸이 저절로 움직이는 환상적인 비트에 몸을 맡기게 되는 피트니스 음악. 리듬과 에너지로 운동의 즐거움을 끌어올리는 앨범." data-en="Fitness music driven by fantastic beats that make you want to move instinctively and surrender to the rhythm and energy.">몸이 저절로 움직이는 환상적인 비트에 몸을 맡기게 되는 피트니스 음악. 리듬과 에너지로 운동의 즐거움을 끌어올리는 앨범.</p><div class="m-actions"><a class="btn btn-accent" href="https://open.spotify.com/album/6no8VzcEDYQ92X4n3GZJXy" target="_blank" rel="noopener noreferrer"><span data-ko="Spotify에서 듣기 ↗" data-en="Listen on Spotify ↗">Spotify에서 듣기 ↗</span></a><button class="btn btn-ghost feat-pick" type="button" data-index="13"><span data-ko="이 작품 크게 보기" data-en="Feature This Release">이 작품 크게 보기</span></button></div><p class="chip-label"><span data-ko="다른 곳에서 듣기" data-en="ALSO ON">다른 곳에서 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nP3QCxRcjZ4T5SyFAC2eduSVZz27Dsc_w&amp;si=iI7WGUI05sO13IJ9" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>
+</div>
+</div></section>
+<section class="page-section" id="album-details"><div class="wrap">
+<div class="section-head rv" data-ghost="Tracks"><h2><span data-ko="앨범별 수록곡 보기" data-en="Browse Album Tracklists">앨범별 수록곡 보기</span></h2></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag>
+<details class="track-card"><summary>When the city stood still</summary><ol><li><span>01</span><span>When the city stood still</span></li><li><span>02</span><span>After the rain</span></li><li><span>03</span><span>When did the years go</span></li><li><span>04</span><span>Remember</span></li><li><span>05</span><span>Night Breeze</span></li><li><span>06</span><span>Disco reborn</span></li><li><span>07</span><span>Guitar Hero</span></li><li><span>08</span><span>Master Bassist</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/5qWOsYCJgw1bmXqvko7Thv" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kG2JbLRrBozj00d8VChsbBc11bzCEIfx8&amp;si=kW47ZC7X99F9PXji" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>We own the Cup</summary><ol><li><span>01</span><span>Feel the Power</span></li><li><span>02</span><span>We own the Cup</span></li><li><span>03</span><span>Summer never dies</span></li><li><span>04</span><span>Feel the Power - Inst</span></li><li><span>05</span><span>We own the Cup - Inst</span></li><li><span>06</span><span>Summer never dies - Inst</span></li><li><span>07</span><span>여름끝까지 - Kor</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/0sR4hKvhzN4U2GaQKx6Qek" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_mvAOU96N-lOaZhLlvjkxgskXZsiThl9w4&amp;si=jE1OSt5P0IVLFr76" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>Winter town</summary><p class="track-note"><span data-ko="수록곡 목록은 Spotify에서 확인할 수 있습니다." data-en="View the tracklist on Spotify.">수록곡 목록은 Spotify에서 확인할 수 있습니다.</span></p><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/1K2UDyLeDFF7Ti5KzMknWN" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lJjcn058-VL0vQP20esgyZQgscxthJ7nA&amp;si=KVGnzXp3Oe3qkOWY" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>Run it back</summary><ol><li><span>01</span><span>Run it back</span></li></ol><p class="track-note"><span data-ko="전체 4곡 중 대표곡입니다. 전체 수록곡은 Spotify에서 확인하세요." data-en="A highlight from 4 tracks. See the full tracklist on Spotify.">전체 4곡 중 대표곡입니다. 전체 수록곡은 Spotify에서 확인하세요.</span></p><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/1VCjArWmxZJakdawRkEeCi" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kxF7pHc4VsbT__Vp2FQHidyD84EszOXDU&amp;si=jNfGCn5a9EbU1fmr" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>To The Space</summary><ol><li><span>01</span><span>To The Space</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/1JyYgZ8VTbh5mASNezCTcJ" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lb1VjkTruoTa6uo8P8Y8Trc0jGqx0cJYk&amp;si=CrM-fws1toWG9d8M" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>Ensemble</summary><ol><li><span>01</span><span>Emotional</span></li><li><span>02</span><span>Ensemble</span></li><li><span>03</span><span>Climax</span></li><li><span>04</span><span>Groove</span></li><li><span>05</span><span>Impact</span></li><li><span>06</span><span>Energetic</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/2X3dnf8vnhCSQ0c7H9oZht" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_m4zm9Qq57sWlvBb_W7l57NPOkcrbAuLBo&amp;si=6x4x7eT0FzIEf8OF" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>To Rise</summary><ol><li><span>01</span><span>To Rise</span></li><li><span>02</span><span>Morning Breeze</span></li><li><span>03</span><span>Last Vibrato</span></li><li><span>04</span><span>Never Stop</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/2OSKuof7gooLElmFYvoygK" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_ndXJukqI1ePIzltvjzIf4Vt2_KQroYszo&amp;si=HTtRpOX2HqtGd0DD" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>영역전개</summary><ol><li><span>01</span><span>영역전개</span></li><li><span>02</span><span>영역전개_inst</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/6rZBdEFTJ5mLwINtn9C8KZ" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_kEiTfwxIvjPCWweGFa2U0-xykLgQ000EI&amp;si=8fCyOOXfj_mneWZ6" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>벽력일섬</summary><ol><li><span>01</span><span>벽력일섬_Hekireki Issen</span></li><li><span>02</span><span>Rev It Up_kor</span></li><li><span>03</span><span>Rev It Up_eng</span></li><li><span>04</span><span>Hekireki Issen_Inst</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/25T549XyXnmiZhqGn7p4x4" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lEWXJuSa8EXqjqnXVHZ5s5_dLw8Nucza8&amp;si=2McCMqkCvnL_0vVp" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>2026 앨범</summary><ol><li><span>01</span><span>난리났어</span></li><li><span>02</span><span>2026</span></li><li><span>03</span><span>2026_Inst</span></li><li><span>04</span><span>Tonight_Inst</span></li><li><span>05</span><span>Flash Bang</span></li><li><span>06</span><span>Blow It Up</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/2AzUPgjWYDodUqFTNjPU1l" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nSgyIsRm-YJyjjKOcNH9iN43bBxgQQgDQ&amp;si=jpNOamkNkO7egSxP" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>Winter groove</summary><p class="track-note"><span data-ko="수록곡 목록은 Spotify에서 확인할 수 있습니다." data-en="View the tracklist on Spotify.">수록곡 목록은 Spotify에서 확인할 수 있습니다.</span></p><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/7F4P40iGbLcUceu1mTNdCF" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_k9CYtBP5F8jnbb0I95tBvA2vTbuHF_eeE&amp;si=RkW9R5WIRQNaXz_s" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>사랑한다고</summary><ol><li><span>01</span><span>사랑한다고</span></li><li><span>02</span><span>Saying I love you</span></li><li><span>03</span><span>Winter&#x27;s Symphony</span></li></ol><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/2s7tJtoaxDT8KUkJ3OL8DD" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_m0lR-fY4rgZkgHvH4Wis2e7AfKyZGhtw0&amp;si=PynL7dMkEwUTjaNW" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>JPOP ver.1</summary><p class="track-note"><span data-ko="수록곡 목록은 Spotify에서 확인할 수 있습니다." data-en="View the tracklist on Spotify.">수록곡 목록은 Spotify에서 확인할 수 있습니다.</span></p><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/7l1VJIlO92vwthgoV6GbYl" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_mZu9d4_r2Dnlw9YnXU1V_aY_0RP8ofv5E&amp;si=SWV7hKzAU3LnxbHW" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+<details class="track-card"><summary>Zumba ver.1</summary><p class="track-note"><span data-ko="수록곡 목록은 Spotify에서 확인할 수 있습니다." data-en="View the tracklist on Spotify.">수록곡 목록은 Spotify에서 확인할 수 있습니다.</span></p><div class="chip-row"><a class="chip" href="https://open.spotify.com/album/6no8VzcEDYQ92X4n3GZJXy" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nP3QCxRcjZ4T5SyFAC2eduSVZz27Dsc_w&amp;si=iI7WGUI05sO13IJ9" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></details>
+</div>
+</div></section>
+<section class="page-section" id="longform-albums"><div class="wrap">
+<div class="section-head rv" data-ghost="Longform"><h2><span data-ko="롱폼 앨범 · 구매하고 소장하기" data-en="Long-Form Albums · Buy &amp; Own">롱폼 앨범 · 구매하고 소장하기</span></h2></div>
+<div class="prose"><p><span data-ko="전체 앨범을 WAV 음원으로 구매해 소장할 수 있고, YouTube와 PAPA RADIO에서 무료로도 들을 수 있습니다." data-en="Buy each full album as WAV audio to own, or listen free on YouTube and PAPA RADIO.">전체 앨범을 WAV 음원으로 구매해 소장할 수 있고, YouTube와 PAPA RADIO에서 무료로도 들을 수 있습니다.</span></p></div>
+<p class="s4-drag-hint" aria-hidden="true">DRAG / SWIPE →</p>
+<div class="rail" data-drag>
+<article class="lf-card"><img class="cover" src="/assets/shop/Christmas%20Song%20Chrisleepapa-png-display.webp" alt="Christmas Music Collection Vol. 1" loading="lazy"><div class="m-body"><p class="meta"><span data-ko="13곡 · 40분 · WAV" data-en="13 tracks · 40 min · WAV">13곡 · 40분 · WAV</span></p><h3>Christmas Music Collection Vol. 1</h3><p><span data-ko="따뜻한 크리스마스를 위한 오리지널 음악 13곡입니다." data-en="13 original songs for a warm Christmas.">따뜻한 크리스마스를 위한 오리지널 음악 13곡입니다.</span></p><div class="m-actions"><a class="btn btn-accent" href="https://ko-fi.com/s/5567019059" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy the Full Album ↗">전체 앨범 구매 ↗</span></a></div><p class="chip-label"><span data-ko="무료로 듣기" data-en="LISTEN FREE">무료로 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lbslAxRl-tcrTh9qMWb8TXChjj3XG7uxo" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="chip" href="https://youtu.be/YcOI2d3vOs4" target="_blank" rel="noopener noreferrer">PAPA RADIO ↗</a></div></div></article>
+<article class="lf-card"><img class="cover" src="https://i.ytimg.com/vi/5u8tbC-QutU/hqdefault.jpg" alt="Whispers of Worship" loading="lazy"><div class="m-body"><p class="meta"><span data-ko="17곡 · 60분 · WAV" data-en="17 tracks · 60 min · WAV">17곡 · 60분 · WAV</span></p><h3>Whispers of Worship</h3><p><span data-ko="기도와 묵상, 성경 읽기를 위한 찬양 연주곡 17곡입니다." data-en="17 worship instrumentals for prayer, devotion, and Bible reading.">기도와 묵상, 성경 읽기를 위한 찬양 연주곡 17곡입니다.</span></p><div class="m-actions"><a class="btn btn-accent" href="https://ko-fi.com/s/0c486fd483" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy the Full Album ↗">전체 앨범 구매 ↗</span></a></div><p class="chip-label"><span data-ko="무료로 듣기" data-en="LISTEN FREE">무료로 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nWPmhacxA37bfpQm5LBRQ9a4qS2dQ0jxY" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="chip" href="https://youtu.be/5u8tbC-QutU" target="_blank" rel="noopener noreferrer">PAPA RADIO ↗</a></div></div></article>
+<article class="lf-card"><img class="cover" src="/assets/shop/shout_look_to_him-png-display.webp" alt="SHOUT! &amp; LOOK TO HIM" loading="lazy"><div class="m-body"><p class="meta"><span data-ko="25곡 · 93분 · WAV" data-en="25 tracks · 93 min · WAV">25곡 · 93분 · WAV</span></p><h3>SHOUT! &amp; LOOK TO HIM</h3><p><span data-ko="영어 찬양 1집과 2집을 한 앨범으로 모은 25곡입니다." data-en="25 English worship songs, combining Vol. 1 and Vol. 2.">영어 찬양 1집과 2집을 한 앨범으로 모은 25곡입니다.</span></p><div class="m-actions"><a class="btn btn-accent" href="https://ko-fi.com/s/6d4833e948" target="_blank" rel="noopener noreferrer"><span data-ko="전체 앨범 구매 ↗" data-en="Buy the Full Album ↗">전체 앨범 구매 ↗</span></a></div><p class="chip-label"><span data-ko="무료로 듣기" data-en="LISTEN FREE">무료로 듣기</span></p><div class="chip-row"><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_lVpXPP4Cea1qi6WA-lmwIOXkOKrijaT0Y" target="_blank" rel="noopener noreferrer">SHOUT YouTube ↗</a><a class="chip" href="https://youtube.com/playlist?list=OLAK5uy_nbaUygM0F6HyWjFTd2eRXBMxq5jJKjWBA" target="_blank" rel="noopener noreferrer">LOOK TO HIM YouTube ↗</a><a class="chip" href="https://youtu.be/lWZnks61loM" target="_blank" rel="noopener noreferrer">PAPA RADIO ↗</a></div></div></article>
+</div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><span data-ko="CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상." data-en="CHRIS LEE.PAPA — A story that began with two daughters: books, music, and film.">CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상.</span></div>
+<nav class="footer-links">
+<a href="/privacy"><span data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</span></a><a href="/terms"><span data-ko="이용약관" data-en="Terms">이용약관</span></a><a href="/contact"><span data-ko="문의" data-en="Contact">문의</span></a><a href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a>
+</nav></div></footer>
+<nav class="mobile-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><button type="button" class="mobile-nav-works" id="worksSheetTrigger" aria-controls="worksSheet" aria-expanded="false" data-ko="작품 ▴" data-en="Works ▴">작품 ▴</button><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" data-ko="소개" data-en="About">소개</a></nav>
+<div class="works-sheet" id="worksSheet" hidden>
+<div class="works-sheet-head"><strong><span data-ko="작품 둘러보기" data-en="Explore Works">작품 둘러보기</span></strong><button type="button" class="works-sheet-close" id="worksSheetClose" aria-label="작품 메뉴 닫기" data-aria-ko="작품 메뉴 닫기" data-aria-en="Close works menu">✕</button></div>
+<a href="/sistersquad-hub"><span>SISTER SQUAD</span><span aria-hidden="true">↗</span></a>
+<a href="/works#ost"><span data-ko="OST" data-en="OST">OST</span><span aria-hidden="true">↗</span></a>
+<a href="/works#emoticons"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span><span aria-hidden="true">↗</span></a>
+<a href="/music" aria-current="page"><span data-ko="음악" data-en="Music">음악</span><span aria-hidden="true">↗</span></a>
+<a href="/wallpaper"><span data-ko="배경화면" data-en="Wallpaper">배경화면</span><span aria-hidden="true">↗</span></a>
+</div>
+<script>
+(function(){
+  var themeBtn=document.getElementById('themeToggleBtn');
+  function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
+    var light=t==='light';themeBtn.querySelector('.theme-toggle-icon').textContent=light?'☾':'☀';
+    themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=light?'Dark mode':'Light mode';}
+  applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+  themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');});
+  var langBtn=document.getElementById('langToggleBtn');
+  function applyLang(l){document.documentElement.lang=l;try{localStorage.setItem('pref-lang',l);}catch(e){}
+    document.getElementById('currentLangText').textContent=(l==='en')?'ENG':'KOR';
+    document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}document.querySelectorAll('[data-aria-ko]').forEach(function(el){el.setAttribute('aria-label',(l==='en')?el.dataset.ariaEn:el.dataset.ariaKo);});document.querySelectorAll('[data-alt-ko]').forEach(function(el){el.setAttribute('alt',(l==='en')?el.dataset.altEn:el.dataset.altKo);});
+  applyLang(document.documentElement.lang==='en'?'en':'ko');
+  langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
+})();
+</script>
+<script>
+(function(){
+  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
+  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
+})();
+</script>
+<script>
+(function(){
+  var ALBUMS=[{"title": "When the city stood still", "type": "앨범", "id": "5qWOsYCJgw1bmXqvko7Thv", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kG2JbLRrBozj00d8VChsbBc11bzCEIfx8&si=kW47ZC7X99F9PXji", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471", "storyKo": "사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범.", "storyEn": "A work that records moments when a city filled with memories of someone you love seems to stand still, like a love that has suddenly stopped in time. An album filled with aching, tender longing."}, {"title": "We own the Cup", "type": "앨범", "id": "0sR4hKvhzN4U2GaQKx6Qek", "youtube": "https://youtube.com/playlist?list=OLAK5uy_mvAOU96N-lOaZhLlvjkxgskXZsiThl9w4&si=jE1OSt5P0IVLFr76", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02217cf1e352f7a6618a6eb7ed", "storyKo": "경쟁과 승리의 순간이 가진 에너지에서 출발한 작품. 스포츠와 젊음, 뜨거운 여름의 분위기를 음악으로 표현한 앨범.", "storyEn": "A work born from the energy of competition and victory. It captures the spirit of sports, youth and a hot summer through music."}, {"title": "Winter town", "type": "앨범", "id": "1K2UDyLeDFF7Ti5KzMknWN", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lJjcn058-VL0vQP20esgyZQgscxthJ7nA&si=KVGnzXp3Oe3qkOWY", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dda6a50ecc6783fb319cbb43", "storyKo": "겨울의 차가운 공기와 따뜻한 기억을 함께 담은 음악적 풍경. 부드러운 신스와 멜로디를 중심으로 고요한 계절감과 포근한 정서를 표현한 작품.", "storyEn": "A musical landscape that brings together winter’s cold air and warm memories. Soft synths and melody express a quiet seasonal atmosphere with a comforting emotional tone."}, {"title": "Run it back", "type": "EP", "id": "1VCjArWmxZJakdawRkEeCi", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kxF7pHc4VsbT__Vp2FQHidyD84EszOXDU&si=jNfGCn5a9EbU1fmr", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e7e88063aef715b7d54af34c", "storyKo": "아이돌 음악의 감성을 담은 곡들로 구성된 EP. 한 번 지나간 순간을 다시 되돌리고 싶은 마음에서 출발한 작품.", "storyEn": "An EP built around idol-inspired songs, born from the desire to turn back time and relive a moment that has already passed."}, {"title": "To The Space", "type": "싱글", "id": "1JyYgZ8VTbh5mASNezCTcJ", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lb1VjkTruoTa6uo8P8Y8Trc0jGqx0cJYk&si=CrM-fws1toWG9d8M", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da213b46d6e9b9442d872231", "storyKo": "우주산업의 발전과 새로운 탐험 시대에 대한 기대를 담은 싱글. 더 넓은 미래와 미지의 세계를 향한 설렘을 음악으로 표현한 작품.", "storyEn": "A single expressing anticipation for advances in the space industry and a new era of exploration. It expresses excitement for a wider future and the unknown world beyond."}, {"title": "Ensemble", "type": "EP", "id": "2X3dnf8vnhCSQ0c7H9oZht", "youtube": "https://youtube.com/playlist?list=OLAK5uy_m4zm9Qq57sWlvBb_W7l57NPOkcrbAuLBo&si=6x4x7eT0FzIEf8OF", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0259c50d2bf4239844bf5a5168", "storyKo": "오케스트라의 선율을 중심으로 피아노, 바이올린 등 다양한 악기의 협주가 돋보이는 연주곡 앨범. 여러 악기가 하나의 음악으로 어우러지는 조화를 담았다.", "storyEn": "An instrumental album highlighted by orchestral melodies and the interplay of piano, violin and other instruments. It captures the harmony created when different sounds become one."}, {"title": "To Rise", "type": "연주곡", "id": "2OSKuof7gooLElmFYvoygK", "youtube": "https://youtube.com/playlist?list=OLAK5uy_ndXJukqI1ePIzltvjzIf4Vt2_KQroYszo&si=HTtRpOX2HqtGd0DD", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0202991d9b05a2157b4961c3e2", "storyKo": "다시 일어나 앞으로 나아가는 순간을 담은 instrumental 작품. 멈춰 있던 마음을 일으켜 다시 한 걸음 내딛는 순간의 감정을 음악으로 표현했다.", "storyEn": "An instrumental work about rising again and moving forward. It expresses the feeling of lifting a heart that had been still and taking another step ahead."}, {"title": "영역전개", "type": "앨범", "id": "6rZBdEFTJ5mLwINtn9C8KZ", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kEiTfwxIvjPCWweGFa2U0-xykLgQ000EI&si=8fCyOOXfj_mneWZ6", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0208647b5621aef19b8b287819", "storyKo": "압도적인 힘과 긴장감, 폭발적인 에너지를 음악으로 표현한 앨범.", "storyEn": "An album that expresses overwhelming power, tension and explosive energy through music."}, {"title": "벽력일섬", "type": "앨범", "id": "25T549XyXnmiZhqGn7p4x4", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lEWXJuSa8EXqjqnXVHZ5s5_dLw8Nucza8&si=2McCMqkCvnL_0vVp", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dc1e4a691afebfe0340306fe", "storyKo": "날카롭고 빠르게 몰아치는 에너지와 강렬한 존재감을 음악으로 담아낸 앨범.", "storyEn": "An album capturing sharp, fast-moving energy and an intense sense of presence."}, {"title": "2026 앨범", "type": "앨범", "id": "2AzUPgjWYDodUqFTNjPU1l", "youtube": "https://youtube.com/playlist?list=OLAK5uy_nSgyIsRm-YJyjjKOcNH9iN43bBxgQQgDQ&si=jpNOamkNkO7egSxP", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021555a3fb5f2f210e9a6fbdb1", "storyKo": "2026년의 힘찬 시작을 알리는 기대와 설렘이 공존하는 앨범. 새로운 한 해를 향한 긍정적인 에너지와 앞으로 펼쳐질 이야기에 대한 기대를 담았다.", "storyEn": "An album filled with anticipation and excitement, announcing a powerful beginning to 2026. It carries positive energy for a new year and anticipation for the stories still to come."}, {"title": "Winter groove", "type": "앨범", "id": "7F4P40iGbLcUceu1mTNdCF", "youtube": "https://youtube.com/playlist?list=OLAK5uy_k9CYtBP5F8jnbb0I95tBvA2vTbuHF_eeE&si=RkW9R5WIRQNaXz_s", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ef15689911aeb72ee5763ae2", "storyKo": "겨울의 계절감을 유지하면서도 무겁지 않은 리듬과 펑키한 베이스로 움직임을 이끄는 작품. 반복되는 그루브와 밝은 훅을 통해 겨울 음악을 경쾌하게 풀어냈다.", "storyEn": "A winter-themed work that stays light and rhythmic, using funky bass, a repeating groove and bright hooks to invite movement. It gives seasonal music an upbeat, danceable feel."}, {"title": "사랑한다고", "type": "보컬", "id": "2s7tJtoaxDT8KUkJ3OL8DD", "youtube": "https://youtube.com/playlist?list=OLAK5uy_m0lR-fY4rgZkgHvH4Wis2e7AfKyZGhtw0&si=PynL7dMkEwUTjaNW", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dfd849c505e0399747f862c7", "storyKo": "소중한 사람을 잃은 아픔과 그리움을 담은 노래. 전하지 못했던 마음과 사랑한다는 말을 음악으로 전하는 작품.", "storyEn": "A song about the pain and longing of losing someone precious. It is a musical expression of feelings left unsaid and the words, “I love you.”"}, {"title": "JPOP ver.1", "type": "앨범", "id": "7l1VJIlO92vwthgoV6GbYl", "youtube": "https://youtube.com/playlist?list=OLAK5uy_mZu9d4_r2Dnlw9YnXU1V_aY_0RP8ofv5E&si=SWV7hKzAU3LnxbHW", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02270a97d0f79003fdc9e057cb", "storyKo": "일본 음악 특유의 감성과 스타일을 살린 앨범. 신나는 아이돌 음악부터 감성이 폭발하는 록 발라드 리믹스까지 다채로운 에너지를 담았다.", "storyEn": "An album that embraces the emotion and style of Japanese music, from upbeat idol anthems to emotionally charged rock-ballad remixes."}, {"title": "Zumba ver.1", "type": "앨범", "id": "6no8VzcEDYQ92X4n3GZJXy", "youtube": "https://youtube.com/playlist?list=OLAK5uy_nP3QCxRcjZ4T5SyFAC2eduSVZz27Dsc_w&si=iI7WGUI05sO13IJ9", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023bcaaf7cc1a8f5167fd7a001", "storyKo": "몸이 저절로 움직이는 환상적인 비트에 몸을 맡기게 되는 피트니스 음악. 리듬과 에너지로 운동의 즐거움을 끌어올리는 앨범.", "storyEn": "Fitness music driven by fantastic beats that make you want to move instinctively and surrender to the rhythm and energy."}];
+  var rail=document.getElementById('albumRail'),status=document.getElementById('musicStatus');
+  var cards=[].slice.call(rail.querySelectorAll('.m-card'));
+  function render(mood){
+    var shown=0;
+    cards.forEach(function(c){var on=mood==='all'||c.dataset.mood===mood;c.hidden=!on;if(on)shown++;});
+    rail.scrollLeft=0;
+    status.textContent=document.documentElement.lang==='en'?shown+' of 14 releases':'14작품 중 '+shown+'작품 표시 중';
+  }
+  document.querySelectorAll('[data-mood-filter]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-mood-filter]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    render(b.dataset.moodFilter);});});
+  var current=0;
+  function feature(i){
+    current=i;var a=ALBUMS[i],en=document.documentElement.lang==='en';
+    document.getElementById('featTitle').textContent=a.title;
+    var TYPE_EN={'앨범':'Album','싱글':'Single','연주곡':'Instrumental','보컬':'Vocal'};document.getElementById('featMeta').textContent=((en&&TYPE_EN[a.type])||a.type)+' · CHRIS LEE.PAPA';
+    document.getElementById('featStory').textContent=en?a.storyEn:a.storyKo;
+    var cover=document.getElementById('featCover');
+    cover.src=a.cover;cover.alt=a.title+(en?' album cover':' 앨범 커버');
+    document.getElementById('featCoverLink').href='https://open.spotify.com/album/'+a.id;
+    document.getElementById('featSpotify').href='https://open.spotify.com/album/'+a.id;
+    document.getElementById('featYoutube').href=a.youtube;
+  }
+  document.querySelectorAll('.feat-pick').forEach(function(b){b.addEventListener('click',function(){
+    feature(+b.dataset.index);
+    document.getElementById('music-feature').scrollIntoView({behavior:'smooth',block:'start'});});});
+  document.getElementById('langToggleBtn').addEventListener('click',function(){setTimeout(function(){feature(current);render(document.querySelector('[data-mood-filter][aria-pressed="true"]').dataset.moodFilter);},0);});
+  /* ?album=ID deep link from the old page still lands on that release */
+  var requested=new URLSearchParams(location.search).get('album');
+  if(requested){var idx=ALBUMS.findIndex(function(a){return a.id===requested;});if(idx>=0)feature(idx);}
+  render('all');
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});}
+  document.querySelectorAll('[data-drag]').forEach(function(el){
+    var down=false,startX=0,startL=0,moved=false;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;startX=e.clientX;startL=el.scrollLeft;});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>6){moved=true;el.classList.add('dragging');}el.scrollLeft=startL-dx;});
+    addEventListener('pointerup',function(){down=false;el.classList.remove('dragging');});
+    el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  });
+  if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.play&&en.target.play().catch(function(){});}else{en.target.pause&&en.target.pause();}});},{threshold:.05});
+  document.querySelectorAll('video[autoplay]').forEach(function(v){vio.observe(v)});}
+})();
+</script>
+
+
+<style id="canva-pattern-v4">
+/* Canva reference pattern (4 designs): ONE huge title + small uppercase eyebrow,
+   exactly two type families, a 3-colour system (ink / paper / yellow),
+   imagery only as background or structure, ONE alignment (left) throughout,
+   generous whitespace, overlap used once per section (hero title over media),
+   no floating elements, no tilt. Body copy and links unchanged. */
+
+/* ---- 3 colours only: ink, paper, yellow (shades are mixes of ink+paper) ---- */
+body.home-v3{--paper:#0a0a10;--ink:#f4f1ea;--accent:#ffd23f;
+  --muted:color-mix(in srgb,var(--ink) 66%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 18%,var(--paper));
+  --card:color-mix(in srgb,var(--ink) 6%,var(--paper));
+  background:var(--paper);color:var(--ink);overflow-x:clip}
+html[data-theme="light"] body.home-v3{--paper:#faf7f1;--ink:#1c1a17;--accent:#b8860b;
+  --muted:color-mix(in srgb,var(--ink) 68%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 16%,var(--paper));
+  --card:#fffdf8;background:var(--paper);color:var(--ink)}
+.about5{--a5-bg:#0a0a10;--a5-ink:#f4f1ea;--a5-acc:#ffd23f;--a5-acc-ink:#0a0a10;
+  --a5-sub:color-mix(in srgb,var(--a5-ink) 70%,var(--a5-bg));
+  --a5-card:color-mix(in srgb,var(--a5-ink) 6%,var(--a5-bg));
+  --a5-line:color-mix(in srgb,var(--a5-ink) 18%,var(--a5-bg))}
+html[data-theme="light"] .about5{--a5-bg:#faf7f1;--a5-ink:#1c1a17;--a5-acc:#b8860b;
+  --a5-sub:color-mix(in srgb,var(--a5-ink) 72%,var(--a5-bg));
+  --a5-card:#fffdf8;
+  --a5-line:color-mix(in srgb,var(--a5-ink) 16%,var(--a5-bg))}
+
+/* ---- exactly two type families: display sans + body serif ---- */
+body.home-v3,body.home-v3 button,body.home-v3 input,body.home-v3 select,
+.s4 .btn,.s4 .chip,.s4 .pill,.about5 .a5-btn{font-family:var(--sans)}
+.s4 h1,.s4 h2,.s4 h3,.s4 .s4-mega,.about5 h1,.about5 h2,.about5 h3,
+.s4 .j-num,.s4 .slide-num,.s4 .s4-no,.s4-step .big,.about5 .a5-num,
+.s4 .s4-price{font-family:var(--sans);font-weight:900}
+.s4 .lead,.s4 .prose,.s4 .s4-hero-sub,.about5 .a5-lead,.about5 .a5-prose,
+.about5 .a5-quote,.s4 .j-body p,.s4 .slide-body p,.s4 .path-card p,
+.s4 .m-body p,.s4 .s4-book-copy p,.s4 .s4-album-info p,.s4 .s4-row p,
+.about5 .a5-slide-body p{font-family:var(--serif)}
+
+/* ---- ONE alignment: left, everywhere in content ---- */
+.s4,.about5,.s4 section,.about5 section,.s4 .wrap,.about5 .a5-wrap,
+.s4 .section-head,.s4-head,.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,
+.s4 .track-card,.s4 .p-card,.s4 .slide,.s4 .s4-book,.s4 .s4-album,.s4 .s4-step,
+.s4 .s4-row,.s4 .featured,.s4 .v3-scene,.s4 .notice-box,.about5 .a5-slide,
+.about5 .a5-band-in,.about5 .a5-hero-in,.s4 .s4-final,.about5 .a5-connect,
+.site-footer{text-align:left}
+.s4 .s4-price,.s4 .m-actions .btn,.s4 .hero-actions .btn,
+.s4 .s4-sticker-cta,.s4 .s4-sticker-cta .btn{text-align:left}
+.s4 .s4-sticker-cta{margin-inline:0;justify-content:flex-start}
+.s4 .s4-sticker-cta .btn{align-items:flex-start;justify-content:flex-end}
+.s4 .featured-cover,.s4 .v3-scene video,.s4 .s4-book-art img,
+.s4 .s4-book.flip .s4-book-art img{margin-inline:0}
+.s4 .rail>*{scroll-snap-align:start}
+.s4 .rail>*:nth-child(even){margin-top:0}
+
+/* ---- small uppercase eyebrow above the one huge title ---- */
+.s4 .eyebrow,.s4 .page-hero .eyebrow,.s4 .s4-kicker,.about5 .a5-kicker{
+  font-family:var(--sans);font-size:.72rem;font-weight:900;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.about5 .a5-kicker{color:var(--a5-acc)}
+.s4 .page-hero .eyebrow,.s4 .s4-kicker{color:#ffd23f}
+.s4 .eyebrow::before,.s4 .s4-kicker::before,.about5 .a5-kicker::before{
+  content:"";display:inline-block;width:44px;height:2px;background:currentColor;
+  vertical-align:middle;margin-right:14px}
+.s4 .meta,.about5 .a5-meta{font-family:var(--sans);font-size:.72rem;font-weight:900;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.about5 .a5-meta{color:var(--a5-sub)}
+
+/* ---- ONE huge title per screen; section titles one step down ---- */
+.s4 .page-hero h1,.s4 .s4-mega,.about5 .a5-hero h1{
+  font-size:clamp(3.4rem,13vw,12rem);line-height:.92;letter-spacing:-.045em;
+  text-transform:uppercase;margin:0 0 22px;overflow-wrap:break-word;word-break:keep-all}
+.s4 .section-head h2,.s4-head h2,.about5 h2,.s4 .s4-final h2,.about5 .a5-connect h2{
+  font-size:clamp(2.4rem,7vw,5.6rem);line-height:1.0;letter-spacing:-.035em;
+  margin:0 0 20px;overflow-wrap:break-word;word-break:keep-all}
+.s4 .lead,.s4 .s4-hero-sub,.about5 .a5-lead{max-width:34em;font-size:clamp(1.02rem,2.2vw,1.3rem);line-height:1.7}
+.s4 .prose,.about5 .a5-prose{max-width:40em;line-height:1.85}
+/* outline type: hero title only, never repeated in sections */
+.s4 .section-head::before{content:none!important}
+.s4-head .ghost,.s4 .s4-book .bgword,.about5 .ghost{display:none!important}
+.s4 .j-num,.s4 .slide-num,.s4 .s4-no,.s4-step .big,.about5 .a5-num,.s4 .s4-price{
+  color:var(--accent);-webkit-text-stroke:0}
+.about5 .a5-num{color:var(--a5-acc)}
+.s4-head h2 em,.s4 .s4-final h2 .y,.s4 .s4-mega .y{color:inherit;
+  text-decoration:underline;text-decoration-color:#ffd23f;
+  text-decoration-thickness:.07em;text-underline-offset:.14em}
+
+/* ---- generous whitespace ---- */
+.s4 .page-section{padding:clamp(120px,15vw,200px) 0}
+.about5 section{padding:clamp(120px,15vw,200px) 0}
+.about5 .a5-hero,.about5 .a5-band,.about5 .a5-connect{padding:0}
+.s4-head{padding:clamp(120px,15vw,200px) var(--pad) clamp(40px,5vw,64px)}
+.s4 .section-head{padding-top:0;margin-bottom:clamp(48px,6vw,80px)}
+.s4 .rail{gap:clamp(20px,3vw,40px);padding-bottom:clamp(24px,4vw,48px)}
+.s4-gallery,.s4-order,.s4-books-track,.s4-index,.s4-stickers{
+  padding-bottom:clamp(100px,12vw,160px)}
+.s4 .j-body,.s4 .slide-body,.s4 .m-body,.about5 .a5-slide-body{padding:clamp(24px,3vw,36px)}
+.s4 .path-card{padding:clamp(28px,3.4vw,44px)}
+
+/* ---- imagery as background / structure only ---- */
+.s4 .page-hero,.s4 .s4-hero,.about5 .a5-hero{width:100%;min-height:100svh}
+.s4 .page-hero .hero-bg,.s4 .s4-hero-media,.about5 .a5-hero video,
+.about5 .a5-band>img,.about5 .a5-connect video,.s4 .s4-final video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s4 .s4-hero-media{inset:0}
+.s4 .s4-hero-media img,.s4 .s4-hero-media video,.s4 .page-hero .hero-bg{transform:none}
+.s4 .s4-final,.about5 .a5-band,.about5 .a5-connect{min-height:100svh}
+.s4 .featured,.s4 .v3-scene{min-height:0;align-items:flex-start}
+/* structural media: fixed ratios, flush to card edge, no decorative crops */
+.s4 .j-card img.thumb{aspect-ratio:16/10;object-fit:cover}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .featured-cover img,
+.s4 .s4-album .art,.s4 .s4-sticker-row img,.s4 .media-sq{aspect-ratio:1/1;object-fit:cover}
+.s4 .s4-book-art img,.s4 .p-card .book-cover,.about5 .a5-slide img,
+.s4 .media-45{aspect-ratio:3/4;object-fit:cover}
+.s4 .media-tall,.s4 .v3-scene video{aspect-ratio:9/16;object-fit:cover}
+.s4 .media-wide{aspect-ratio:16/9;object-fit:cover}
+.s4 .rail,.s4-gallery,.s4-order,.s4-books-track,.s4-index,.s4 .s4-sticker-row,
+.about5 .a5-slider{width:100%;box-sizing:border-box}
+
+/* ---- overlap once per section: hero/final title over media only ---- */
+.s4 .featured>div,.s4 .v3-scene-copy{margin:0}
+.s4 .s4-book-copy,.s4 .s4-book.flip .s4-book-copy{margin:0}
+.s4 .s4-price{position:static;display:block;margin:0 0 14px;
+  font-size:clamp(2rem,5vw,3.2rem)}
+.s4 .s4-step img{position:static;width:min(100%,260px);margin-top:28px;opacity:1}
+.s4 .s4-album:nth-child(2),.s4 .s4-sticker-row a:nth-child(even){transform:none}
+.s4 .s4-gallery{padding-top:16px}
+.s4 .s4-step .txt{max-width:none}
+
+/* ---- flat surfaces: no tinted gradients, no coloured shadows ---- */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,
+.s4 .slide,.s4 .notice-box,.s4 .featured>div,.s4 .v3-scene-copy,.s4 .s4-step,
+.s4 .s4-books-track .s4-book,.s4 .s4-index .s4-row,.about5 .a5-slide{
+  background:var(--card);box-shadow:none}
+.about5 .a5-slide{background:var(--a5-card)}
+.s4 .btn-accent,.about5 .a5-btn{background:#ffd23f!important;border-color:#ffd23f!important;
+  color:#0a0a10!important;-webkit-text-fill-color:#0a0a10}
+.s4 .pill[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#0a0a10!important}
+.s4 .j-read,.about5 .a5-slide a{color:inherit;text-decoration:underline;
+  text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* ---- marquee: straight, still, yellow rules only ---- */
+.s4 .v3-marquee,.s4 .s4-marquee,.about5 .a5-marquee{background:var(--paper);color:var(--ink);
+  border-block:2px solid #ffd23f;margin:0;transform:none;box-shadow:none}
+.about5 .a5-marquee{background:var(--a5-bg);color:var(--a5-ink)}
+.s4 .v3-marquee-track,.s4 .s4-marquee-track,.about5 .a5-marquee div{
+  animation:none!important;transform:none!important}
+
+/* ---- no floating, no tilt, no hover lift/zoom/rotate ---- */
+.rv,.rv-l,.rv-r,.about5 .a5-reveal{transform:none}
+.s4 .btn:hover,.s4 .btn-accent:hover,.s4 .chip:hover,.s4 .pill:hover,
+.s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,
+.s4 .slide:hover>img,.s4 .slide:hover>a>img,.s4 .featured-cover:hover img,
+.s4 .s4-album:hover .art img,.s4 .s4-album:hover .art::after,
+.s4 .s4-book-art a:hover img,.s4 .s4-sticker-row a:hover,.s4 .s4-row:hover .go{
+  transform:none}
+.s4 .s4-album .art::after{box-shadow:none;color:#0a0a10}
+
+@media(max-width:760px){
+  .s4 .page-hero h1,.s4 .s4-mega,.about5 .a5-hero h1{font-size:clamp(3rem,15vw,5rem)}
+  .s4 .section-head h2,.s4-head h2,.about5 h2{font-size:clamp(2.1rem,10vw,3.2rem)}
+  .s4 .page-section,.about5 section{padding:clamp(88px,22vw,120px) 0}
+  .about5 .a5-hero,.about5 .a5-band,.about5 .a5-connect{padding:0}
+  .s4 .eyebrow,.s4 .s4-kicker,.about5 .a5-kicker{letter-spacing:.24em}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-l,.rv-r,.about5 .a5-reveal{transition:none}
+}
+</style>
+<style id="identity-v5">
+/* identity-v5: 음악 = 레코드 가게·라이너노트 */
+.s4 .section-head::after{content:"";display:block;width:132px;height:16px;margin-top:22px;
+ background:repeating-linear-gradient(90deg,#ffd23f 0 6px,transparent 6px 12px)}
+.s4 .m-card,.s4 .lf-card{border:0;border-radius:0;background:transparent}
+.s4 .m-card img.cover,.s4 .lf-card img.cover{border:1px solid var(--line);outline:6px solid var(--card);outline-offset:-7px}
+.s4 .track-card{border:0;border-bottom:2px dotted var(--line);border-radius:0;background:transparent}
+.s4 .meta{font-variant-numeric:tabular-nums;letter-spacing:.14em}
+.s4 .chip,.s4 .btn,.s4 .pill{border-radius:0}
+.s4 .m-actions{border-top:1px solid var(--line);padding-top:14px}
+
+/* 2026-12-23 정적 점검 보강: 라이트 모드 작은 노란 글씨 대비(#b8860b 3.04:1 -> #8a5f00 5.28:1, 배경 #faf7f1 기준), 제목 긴 단어 넘침 방지. 다크 히어로 위 노란 글씨는 기존 규칙이 더 구체적이라 유지됨 */
+html[data-theme="light"] .s4 .eyebrow,html[data-theme="light"] .s4 .meta,html[data-theme="light"] .s4 .num,html[data-theme="light"] .s4 .j-read,html[data-theme="light"] .s4-head h2 em,html[data-theme="light"] .s4-no,html[data-theme="light"] .s4-album-info .meta,html[data-theme="light"] .s4-book-copy .vol,html[data-theme="light"] .s4-book-copy .meta,html[data-theme="light"] .s4-row .n{color:#8a5f00}
+.s4 h1,.s4 h2,.s4 h3,.about5 h1,.about5 h2{overflow-wrap:break-word}
+html[data-theme="light"] .s4 .page-hero .meta,html[data-theme="light"] .s4 .dark-hero .meta,html[data-theme="light"] .s4 .page-hero .eyebrow,html[data-theme="light"] .s4 .dark-hero .eyebrow{color:#ffd23f}
+</style>
+<style id="fix-20261223-vinyl">
+
+.s4 .featured{position:relative}.s4 .featured-cover{flex-basis:min(42vw,520px)}@media(max-width:820px){.s4 .featured-cover{flex-basis:auto}}
+.vinyl-wrap{flex:0 0 auto;margin-left:clamp(-70px,-5vw,-30px);z-index:1}
+.vinyl-disc{width:min(38vw,340px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c22 2px 4px);border:6px solid #0a0a10;box-shadow:0 30px 60px rgba(0,0,0,.45);display:grid;place-items:center;animation:vinyl-spin 3.2s linear infinite;animation-play-state:paused}
+.vinyl-disc.playing{animation-play-state:running}
+.vinyl-label{width:34%;aspect-ratio:1;border-radius:50%;background:#ffd23f;border:4px solid #0a0a10;box-shadow:inset 0 0 0 10px #f4f1ea}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.vinyl-wrap{margin:-70px auto 0}.vinyl-disc{width:min(62vw,300px)}}
+@media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}
+
+</style>
+<script>(function(){var d=document.getElementById('vinylDisc'),b=document.getElementById('vinylPlay');if(!d||!b)return;function set(on){d.classList.toggle('playing',on);b.setAttribute('aria-pressed',on?'true':'false');var s=b.querySelector('span');var en=document.documentElement.lang==='en';s.textContent=on?(en?'❚❚ Pause the Record':'❚❚ 레코드 멈춤'):(en?'▶ Play the Record':'▶ 레코드 재생');}b.addEventListener('click',function(){set(!d.classList.contains('playing'));});document.querySelectorAll('.feat-pick').forEach(function(x){x.addEventListener('click',function(){set(true);});});})();</script>
+
+<style id="btn-stylish-v6">
+/* btn-stylish-v6: 구식 사각 버튼 -> 알약/글래스/그라데이션, 호버 리프트 */
+.s4 .btn,.about5 .a5-btn{border-radius:999px!important;padding:14px 28px;font-weight:800;letter-spacing:-.01em;border:1px solid transparent;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .22s cubic-bezier(.2,1.4,.3,1),box-shadow .22s ease,background .22s ease,color .22s ease,border-color .22s ease}
+.s4 .btn:hover,.about5 .a5-btn:hover{transform:translateY(-3px)}
+.s4 .btn:active,.about5 .a5-btn:active{transform:translateY(-1px) scale(.98)}
+.s4 .btn:focus-visible,.about5 .a5-btn:focus-visible,.s4 .chip:focus-visible,.s4 .pill:focus-visible,.s4 .ep-btn:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.s4 .btn-accent,.about5 .a5-btn:not(.ghost){background:linear-gradient(135deg,#ffe066 0%,#ffd23f 55%,#ffb800 100%)!important;border-color:transparent!important;color:#171200!important;-webkit-text-fill-color:#171200;box-shadow:0 14px 30px -10px rgba(255,200,0,.55),inset 0 1px 0 rgba(255,255,255,.65)}
+.s4 .btn-accent:hover,.about5 .a5-btn:not(.ghost):hover{box-shadow:0 20px 38px -10px rgba(255,200,0,.7),inset 0 1px 0 rgba(255,255,255,.8)}
+.s4 .btn-ghost{background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 26%,transparent)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.s4 .btn-ghost:hover{background:var(--ink)!important;color:var(--paper)!important;-webkit-text-fill-color:var(--paper)}
+.s4 .dark-hero .btn-ghost,.s4 .page-hero .btn-ghost,.s4 .s4-hero .btn-ghost,.about5 .a5-btn.ghost{background:rgba(255,247,232,.12)!important;border-color:rgba(255,247,232,.45)!important;color:#fff7e8!important;-webkit-text-fill-color:#fff7e8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.s4 .dark-hero .btn-ghost:hover,.s4 .page-hero .btn-ghost:hover,.s4 .s4-hero .btn-ghost:hover,.about5 .a5-btn.ghost:hover{background:#fff7e8!important;color:#171200!important;-webkit-text-fill-color:#171200}
+.s4 .chip{border-radius:999px!important;padding:0 20px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font-weight:800;transition:transform .2s cubic-bezier(.2,1.4,.3,1),background .2s ease,color .2s ease,border-color .2s ease}
+.s4 .chip:hover{transform:translateY(-2px);background:#ffd23f;border-color:#ffd23f;color:#171200}
+.s4 .pill{border-radius:999px!important;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);transition:transform .2s cubic-bezier(.2,1.4,.3,1),background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.s4 .pill:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.s4 .pill[aria-pressed="true"]{background:linear-gradient(135deg,#ffe066,#ffd23f 60%,#ffb800)!important;border-color:transparent!important;color:#171200!important;box-shadow:0 10px 22px -10px rgba(255,200,0,.6)}
+.s4 .ep-btn{border-radius:999px!important;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);padding:12px 20px;font-weight:800;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.3,1),background .2s ease,color .2s ease,border-color .2s ease}
+.s4 .ep-btn:hover{transform:translateY(-2px);background:#ffd23f;border-color:#ffd23f;color:#171200}
+.tool-btn{border-radius:999px!important;transition:transform .2s cubic-bezier(.2,1.4,.3,1),background .2s ease,color .2s ease}
+.tool-btn:hover{transform:translateY(-2px)}
+.hub-tiles a{border-radius:28px;border-top:0!important;box-shadow:0 18px 34px -18px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,1.4,.3,1),box-shadow .25s ease}
+.hub-tiles a:hover{transform:translateY(-6px);box-shadow:0 28px 44px -18px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){.s4 .btn,.about5 .a5-btn,.s4 .chip,.s4 .pill,.s4 .ep-btn,.tool-btn,.hub-tiles a{transition:none}.s4 .btn:hover,.about5 .a5-btn:hover,.s4 .chip:hover,.s4 .pill:hover,.s4 .ep-btn:hover,.tool-btn:hover,.hub-tiles a:hover{transform:none}}
+</style>
+</body>
+</html>

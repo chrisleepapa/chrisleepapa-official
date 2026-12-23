@@ -207,18 +207,43 @@ body .section-head h2.sec-title,body .head-row h2.sec-title{margin-bottom:clamp(
   body .head-row>div{max-width:100%}
 }
 </style>
+<style id="home-header-unify-v1">
+/* home-header-unify-v1: 홈탭 헤더로 전 페이지 통일 */
+header.site-header,header{position:sticky!important;top:0;z-index:50;background:color-mix(in srgb,#050505 88%,transparent)!important;backdrop-filter:blur(12px);border-bottom:1px solid #262626!important}
+html[data-theme=light] header.site-header,html[data-theme=light] header{background:color-mix(in srgb,#f2efe6 88%,transparent)!important;border-bottom-color:#d8d2c2!important}
+header .hbar{display:flex!important;align-items:center;gap:28px;height:64px;flex-wrap:nowrap}
+header .logo{font-weight:900!important;letter-spacing:.02em;margin-right:auto;white-space:nowrap;color:inherit!important;text-decoration:none}
+header nav.main{display:flex;gap:26px;font-size:14px;font-weight:700}
+header nav.main a{color:#9a978c!important;text-decoration:none;white-space:nowrap}
+html[data-theme=light] header nav.main a{color:#5c594f!important}
+header nav.main a:hover,header nav.main a[aria-current="page"]{color:inherit!important}
+header nav.main a.lime{color:#c8ff16!important}
+html[data-theme=light] header nav.main a.lime{color:#4d6b00!important}
+header .tool{background:none!important;border:1px solid #262626!important;color:inherit!important;border-radius:999px!important;padding:7px 13px!important;cursor:pointer;font-weight:800!important;white-space:nowrap;flex:0 0 auto;font:inherit}
+html[data-theme=light] header .tool{border-color:#d8d2c2!important}
+header a.btn.sm{display:inline-flex!important;align-items:center;gap:8px;background:#c8ff16!important;color:#050505!important;font-weight:900!important;border-radius:999px!important;padding:9px 20px!important;border:1px solid #c8ff16!important;text-decoration:none;white-space:nowrap;flex:0 0 auto;transition:.2s}
+header a.btn.sm:hover{transform:translateY(-2px)}
+@media(max-width:900px){header nav.main{display:none!important}}
+@media(max-width:700px){header .hbar{gap:8px}header .logo{font-size:clamp(.92rem,4.4vw,1.2rem)}header .tool{padding:6px 10px!important}header a.btn.sm{padding:8px 14px!important;font-size:.95rem}}
+</style>
 </head>
 <body class="home-v3">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NGDTQNVG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<header class="site-header"><div class="wrap">
-<a class="logo" href="/">CHRIS LEE.PAPA</a>
-<nav class="main-nav"><a href="/" data-ko="홈" data-en="Home">홈</a><a href="/works" data-ko="작품" data-en="Works">작품</a><a href="/journal" data-ko="제작기" data-en="Journal">제작기</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/about" aria-current="page" data-ko="소개" data-en="About">소개</a><a class="shop-link" href="/shopping" data-ko="쇼핑추천" data-en="Shopping Picks">쇼핑추천</a></nav>
-<div class="header-tools">
-<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
-<button class="tool-btn lang-btn" id="langToggleBtn" type="button" aria-label="Switch language"><span id="currentLangText">KOR</span><span aria-hidden="true">▾</span></button>
-</div>
+<header><div class="wrap hbar">
+<a class="logo" href="/">CHRIS LEE.PAPA®</a>
+<nav class="main">
+<a href="/works" data-ko="작품" data-en="Works">작품</a>
+<a href="/journal" data-ko="제작기" data-en="Journal">제작기</a>
+<a href="/music" data-ko="음악" data-en="Music">음악</a>
+<a href="/wallpaper" data-ko="배경화면" data-en="Wallpaper">배경화면</a>
+<a href="/about" aria-current="page" data-ko="소개" data-en="About">소개</a>
+<a class="lime" href="/shopping" data-ko="쇼핑추천" data-en="Picks">쇼핑추천</a>
+</nav>
+<button class="tool" id="themeBtn" aria-label="theme">☀/☾</button>
+<button class="tool" id="langBtn">ENG</button>
+<a class="btn sm" href="/shop">SHOP</a>
 </div></header>
 
 <main class="about5">
@@ -330,15 +355,15 @@ document.querySelectorAll('.about5 video').forEach(function(v){vio.observe(v);})
 </div>
 <script>
 (function(){
-  var themeBtn=document.getElementById('themeToggleBtn');
+  var themeBtn=document.getElementById('themeBtn');
   function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
-    var light=t==='light';themeBtn.querySelector('.theme-toggle-icon').textContent=light?'☾':'☀';
+    var light=t==='light';themeBtn.textContent='☀/☾';
     themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=light?'Dark mode':'Light mode';}
   applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
   themeBtn.addEventListener('click',function(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');});
-  var langBtn=document.getElementById('langToggleBtn');
+  var langBtn=document.getElementById('langBtn');
   function applyLang(l){document.documentElement.lang=l;try{localStorage.setItem('pref-lang',l);}catch(e){}
-    document.getElementById('currentLangText').textContent=(l==='en')?'ENG':'KOR';
+    langBtn.textContent=(l==='en')?'KOR':'ENG';
     document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=(l==='en')?el.dataset.en:el.dataset.ko;});}
   applyLang(document.documentElement.lang==='en'?'en':'ko');
   langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});

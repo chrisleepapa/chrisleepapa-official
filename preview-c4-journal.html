@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제작기 — CHRIS LEE.PAPA</title><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet"><style>
+:root{--lime:#b8d97a;--line:#3a3d35;--bg:#070807;--ink:#f4f2ea;--mut:#cfccc0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;padding-bottom:64px}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.site-head{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:22px;padding:14px 4vw;background:#070807;border-bottom:1px solid var(--line)}
+.logo{font-family:Anton,sans-serif;font-size:22px;white-space:nowrap}.logo b{color:var(--lime)}
+.main-menu{display:flex;gap:18px;margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap}
+.main-menu a:hover,.main-menu a.on{color:var(--lime)}
+.shop{background:var(--lime);color:#14160f!important;font-weight:900;padding:10px 22px;border-radius:999px;white-space:nowrap}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer}
+.site-foot{padding:80px 5vw 50px;border-top:1px solid var(--line);margin-top:90px}
+.site-foot .big{font-family:Anton,sans-serif;font-size:clamp(40px,8vw,110px);line-height:1}.site-foot .big span{color:var(--lime)}
+.foot-menu{display:flex;flex-wrap:wrap;gap:12px 22px;margin:28px 0;font-weight:700}.foot-menu a:hover{color:var(--lime)}
+.site-foot p{color:#9d9a8e}
+.bottom-nav{position:fixed;inset:auto 0 0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#0c0d0bf2;border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bottom-nav a{padding:14px 4px;text-align:center;font-weight:800;font-size:14px}.bottom-nav a:hover{color:var(--lime)}
+@media(max-width:900px){.main-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0c0d0b;border-bottom:1px solid var(--line);padding:10px 5vw 18px}
+body.menu-open .main-menu{display:flex}.main-menu a{padding:13px 0;border-bottom:1px solid #24261f;font-size:17px}
+.burger{display:block;margin-left:auto}.shop{margin-left:auto}.burger{margin-left:0}}
+
+main{padding:130px 5vw 0;max-width:1500px;margin:auto}
+.kicker{color:var(--lime);font-weight:900;letter-spacing:.22em;font-size:13px}
+h1{font-size:clamp(52px,10vw,140px);line-height:1.02;letter-spacing:-.03em;margin:14px 0}
+h1 .en{display:block;font-family:Anton,sans-serif;font-weight:400;color:transparent;-webkit-text-stroke:2px var(--ink);letter-spacing:.02em}
+.lead{color:var(--mut);font-size:19px;line-height:1.75;max-width:720px}
+.hero-img{height:54vh;border-radius:22px;overflow:hidden;margin:36px 0;position:relative}
+.sticker{position:absolute;right:22px;top:22px;background:var(--lime);color:#14160f;font-weight:900;padding:8px 16px;border-radius:999px;transform:rotate(5deg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0e0f0d}
+.card .thumb{aspect-ratio:4/3;overflow:hidden}.card .body{padding:18px}
+.card h3{margin:0 0 8px;font-size:20px;line-height:1.4}.card p{color:var(--mut);line-height:1.65;margin:0 0 16px}
+.btn{display:inline-block;border:2px solid var(--lime);color:var(--lime);padding:11px 24px;border-radius:999px;font-weight:800}
+.btn.solid{background:var(--lime);color:#14160f}
+.record{width:min(60vw,440px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:36px auto;border:14px solid #1b1d19;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero-img{height:42vh}main{padding-top:110px}}
+
+.head-tools{display:flex;gap:8px;align-items:center;margin-left:auto}
+.tog{background:transparent;border:1px solid var(--line,#333);color:inherit;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+body.light{background:#f4f1e8!important;color:#20241f!important}
+body.light .site-head{background:#f4f1e8!important;color:#20241f}
+body.light section,body.light footer{background:transparent;color:#20241f}
+
+/* header-footer-fix */
+.foot-menu{position:static!important;inset:auto!important;z-index:auto!important;background:none!important;border:0!important;padding:0!important;justify-content:flex-start!important}
+.site-head{flex-wrap:nowrap!important;gap:10px!important;padding:12px 4vw!important;box-sizing:border-box;max-width:100vw}
+.logo{font-size:clamp(16px,4.6vw,22px)!important;flex:none}
+.head-tools{flex:none;margin-left:auto;gap:6px!important}
+.tog{padding:7px 10px!important;font-size:13px;white-space:nowrap}
+.shop{padding:8px 14px!important;font-size:14px;flex:none}
+
+/* works-submenu + light-fix */
+.works-sheet{position:fixed;left:12px;right:12px;bottom:76px;z-index:60;background:#101210;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translateY(16px);opacity:0;pointer-events:none;transition:.22s}
+.works-sheet.open{transform:none;opacity:1;pointer-events:auto}
+.works-sheet h3{margin:4px 8px 10px;font-size:15px;letter-spacing:.14em;color:var(--lime)}
+.works-sheet a{display:flex;justify-content:space-between;padding:14px 10px;font-weight:800;font-size:17px;border-top:1px solid #26281f}
+.works-sheet a:hover{color:var(--lime)}
+.sheet-close{position:absolute;right:12px;top:10px;background:none;border:1px solid var(--line);color:inherit;border-radius:999px;width:34px;height:34px;cursor:pointer}
+.bottom-nav button{background:none;border:0;color:inherit;font:inherit;padding:14px 4px;text-align:center;font-weight:800;font-size:14px;cursor:pointer}
+.bottom-nav button[aria-expanded="true"]{color:var(--lime)}
+body.light{--bg:#f4f1e8;--ink:#20241f;--mut:#4a4d44;--line:#d8d2c2;--lime:#5f7a2e}
+body.light .site-head,body.light .bottom-nav{background:#f4f1e8f2!important;color:#20241f}
+body.light .card{background:#fffdf6}
+body.light .lead,body.light .card p,body.light .site-foot p{color:#4a4d44}
+body.light h1 .en,body.light h2 .en{-webkit-text-stroke-color:#20241f}
+body.light .works-sheet{background:#fffdf6;color:#20241f}
+body.light .works-sheet a{border-top-color:#e3ddcc}
+body.light .btn{color:#5f7a2e;border-color:#5f7a2e}
+body.light .btn.solid,body.light .shop,body.light .sticker{background:#b8d97a;color:#14160f}
+body.light .kicker{color:#5f7a2e}
+</style></head><body>
+<header class="site-head"><a class="logo" href="/">CHRIS LEE<b>.PAPA</b>®</a><div class="head-tools"><button class="tog" id="themeBtn" aria-label="테마 전환">☀</button><button class="tog" id="langBtn">ENG</button><a class="shop" href="/shop">SHOP</a></div></header><main><p class="kicker">01 — MAKING-OF</p><h1>제작기<span class="en">MAKING-OF</span></h1><p class="lead">퇴근 후 다시 창작자가 되는 시간. 딸들과 함께한 10편의 기록입니다.</p><div class="hero-img"><img src="/assets/home/sister-squad.webp" alt="율과 정, 이야기의 시작"><span class="sticker">이야기의 시작</span></div><div class="grid"><article class="card"><a class=thumb href=/journal-01-story-beginning><img src="/images/char-yul.jpg" alt="오랫동안 품어온 나만의 이야기, 있으신가요?"></a><div class="body"><h3>오랫동안 품어온 나만의 이야기, 있으신가요?</h3><p>이야기의 시작, 첫 제작기.</p><a class="btn" href="/journal-01-story-beginning">읽기 →</a></div></article><article class="card"><a class=thumb href=/journal-03-character-illustration><img src="/images/char-jeong.jpg" alt="캐릭터 디자인과 삽화, 딸들과 함께한 시간"></a><div class="body"><h3>캐릭터 디자인과 삽화, 딸들과 함께한 시간</h3><p>율과 정이 태어난 과정.</p><a class="btn" href="/journal-03-character-illustration">읽기 →</a></div></article><article class="card"><a class=thumb href=/journal-06-creating-after-work><img src="/images/char-chris.jpg" alt="퇴근 후, 나는 다시 창작자가 된다"></a><div class="body"><h3>퇴근 후, 나는 다시 창작자가 된다</h3><p>일상에서 창작 이어가기.</p><a class="btn" href="/journal-06-creating-after-work">읽기 →</a></div></article></div></main><footer class="site-foot"><div class="big">CHRIS LEE<span>.PAPA</span></div><nav class="foot-menu"><a href="/works">작품</a><a href="/journal">제작기</a><a href="/music">음악</a><a href="/works#instatoon">인스타툰</a><a href="/works#series">SERIES</a><a href="/wallpaper">배경화면</a><a href="/about">소개</a><a href="/shopping">쇼핑추천</a><a href="/shop">SHOP</a><a href="/resources">자료실</a><a href="/contact">문의</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></nav><p>© CHRIS LEE.PAPA · SISTER SQUAD</p></footer>
+<nav class="bottom-nav" aria-label="하단 메뉴"><a href="/">홈</a><button type="button" id="worksTab" aria-expanded="false" aria-haspopup="true">작품 ▴</button><a href="/journal">제작기</a><a href="/music">음악</a><a href="/shop">SHOP</a></nav><div class="works-sheet" id="worksSheet" role="dialog" aria-label="작품 둘러보기"><h3>작품 둘러보기</h3><button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button><a href="/works">작품 전체 <span>→</span></a><a href="/sistersquad-hub">Sister Squad 세계 <span>→</span></a><a href="/sistersquad2">본편 영상 <span>→</span></a><a href="/works#ost">OST <span>→</span></a><a href="/works#emoticons">이모티콘 <span>→</span></a><a href="/works#instatoon">인스타툰 <span>→</span></a><a href="/works#series">SERIES <span>→</span></a></div><script>
+(function(){var s=document.getElementById('worksSheet'),b=document.getElementById('worksTab');
+function close(){s.classList.remove('open');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(e){e.stopPropagation();var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.getElementById('sheetClose').addEventListener('click',close);
+document.addEventListener('click',function(e){if(!s.contains(e.target))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var t=document.getElementById('themeBtn');
+if(localStorage.getItem('clp-theme')==='light')document.body.classList.add('light');
+t.textContent=document.body.classList.contains('light')?'☾':'☀';
+t.addEventListener('click',function(){var l=document.body.classList.toggle('light');localStorage.setItem('clp-theme',l?'light':'dark');t.textContent=l?'☾':'☀'});
+var l=document.getElementById('langBtn');
+l.addEventListener('click',function(){var en=l.textContent==='ENG';l.textContent=en?'KOR':'ENG';document.querySelectorAll('[data-ko]').forEach(function(el){el.textContent=en?el.dataset.en:el.dataset.ko})});
+})();
+</script></body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRIS LEE.PAPA — Concept Home 3</title>
+<meta name="description" content="SISTER SQUAD · 제작기 · 음악 · 인스타툰 · SERIES · 배경화면">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#232722; --charcoal:#20241f; --paper:#f4f1e8; --cream:#faf7ef;
+  --sage:#a9bfa4; --olive:#7e9070;
+  --pad:clamp(20px,5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.anton{font-family:"Anton","Noto Sans KR",sans-serif;font-weight:400}
+
+/* 얇은 내비 */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:rgba(244,241,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(35,39,34,.12)}
+.logo{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:.04em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--olive)}
+nav.main{display:flex;gap:clamp(14px,3vw,34px)}
+nav.main a{font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.85}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.shop-btn{background:var(--charcoal);color:var(--cream);font-family:"Anton",sans-serif;font-size:15px;letter-spacing:.08em;padding:10px 24px 8px;border-radius:999px;white-space:nowrap}
+@media(max-width:820px){nav.main{display:none}}
+
+/* 히어로 */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,4vw,64px);padding:120px var(--pad) 56px;position:relative}
+.hero::before{content:"";position:absolute;width:min(52vw,680px);aspect-ratio:1;border-radius:50%;background:var(--sage);right:-6vw;top:8svh;opacity:.85}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{font-weight:900;letter-spacing:.18em;font-size:13px;color:var(--olive);margin-bottom:18px}
+h1{font-family:"Anton",sans-serif;font-size:clamp(72px,11.5vw,176px);line-height:.92;letter-spacing:.01em}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero-sub{margin:26px 0 8px;font-size:clamp(19px,2.2vw,27px);font-weight:900;line-height:1.45;word-break:keep-all}
+.hero-desc{font-size:16.5px;line-height:1.75;color:#4a4f47;max-width:34em;word-break:keep-all}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:900;font-size:16px;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--ink);color:var(--cream)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.hero-cast{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hero-cast figure{border-radius:18px;overflow:hidden;background:#ddd6c4}
+.hero-cast img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.hero-cast figcaption{font-size:12px;font-weight:900;letter-spacing:.08em;padding:8px 10px;background:var(--cream)}
+.hero-cast .big{grid-column:span 2}
+.hero-cast .big img{aspect-ratio:3/2.05}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:104px}
+  h1{font-size:clamp(64px,19vw,110px)}
+}
+
+/* 마퀴 */
+.marquee{background:var(--charcoal);color:var(--cream);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.1em;animation:scroll 26s linear infinite;width:max-content}
+.marquee-track span em{font-style:normal;color:var(--sage)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* 섹션 공통: 번호 → 한글제목 → 영문제목 → 알약버튼 → 3열 카드 */
+section{padding:clamp(64px,9vw,120px) var(--pad);--accent:var(--olive)}
+.sec-num{font-family:"Anton",sans-serif;font-size:18px;letter-spacing:.3em;color:var(--accent)}
+.sec-ko{font-size:clamp(44px,7vw,88px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:10px 0 2px;word-break:keep-all}
+.sec-en{font-family:"Anton",sans-serif;font-size:clamp(20px,3vw,34px);letter-spacing:.22em;color:var(--accent)}
+.sec-desc{margin:18px 0 24px;font-size:16.5px;line-height:1.75;color:#4a4f47;max-width:38em;word-break:keep-all}
+.pill{display:inline-block;padding:12px 28px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;font-size:15px;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{border-radius:20px;overflow:hidden;background:var(--cream);border:1px solid rgba(35,39,34,.1);transition:transform .25s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .body{padding:18px 20px 22px}
+.card .tag{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--accent)}
+.card h3{font-size:20px;font-weight:900;margin:6px 0 6px;word-break:keep-all}
+.card p{font-size:14.5px;line-height:1.65;color:#5a5f56;word-break:keep-all}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card img{aspect-ratio:16/10}}
+
+/* 섹션별 액센트 (형광 톤다운) */
+#journal{--accent:#7e9070}                    /* 세이지·올리브 */
+#music{--accent:#b07d5a;background:#efe7da}   /* 차분한 테라코타 */
+#instatoon{--accent:#7d93a8}                  /* 더스티 블루 */
+#series{--accent:#8a7a9e;background:#ece8f0}  /* 뮤트 플럼 */
+#wallpaper{--accent:#a08c5a}                  /* 샌드 골드 */
+
+footer{background:var(--charcoal);color:var(--cream);padding:56px var(--pad);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .anton{font-size:28px}
+footer p{opacity:.75;font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">CHRIS LEE<em>.PAPA</em></a>
+  <nav class="main">
+    <a href="/works">작품</a><a href="#journal">제작기</a><a href="#music">음악</a>
+    <a href="#instatoon">인스타툰</a><a href="#series">SERIES</a><a href="#wallpaper">배경화면</a>
+  </nav>
+  <a class="shop-btn" href="/shop">SHOP</a>
+</header>
+
+<div class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">두 딸에게서 시작된 이야기</p>
+    <h1>SISTER<br><span class="outline">SQUAD</span></h1>
+    <p class="hero-sub">책 한 권에서, 하나의 세계로.</p>
+    <p class="hero-desc">율이와 정이, 두 자매가 여는 판타지 세계. 그림소설과 음악, 인스타툰과 영상 시리즈까지 — 아빠가 딸들을 위해 만든 이야기가 계속 자라납니다.</p>
+    <div class="hero-btns">
+      <a class="btn btn-fill" href="/works">작품 보러 가기</a>
+      <a class="btn btn-ghost" href="#journal">제작기 읽기</a>
+    </div>
+  </div>
+  <div class="hero-cast">
+    <figure class="big"><img src="/images/char-pretty.jpg" alt="율"><figcaption>율 — YUL</figcaption></figure>
+    <figure><img src="/images/char-cutie.jpg" alt="정"><figcaption>정 — JEONG</figcaption></figure>
+    <figure><img src="/images/char-chris.jpg" alt="크리스"><figcaption>크리스</figcaption></figure>
+    <figure><img src="/images/char-jane.jpg" alt="제인"><figcaption>제인</figcaption></figure>
+    <figure><img src="/images/char-popo.jpg" alt="포포"><figcaption>포포</figcaption></figure>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>SISTER SQUAD <em>✦</em> 제작기 <em>✦</em> MUSIC <em>✦</em> 인스타툰 <em>✦</em> SERIES <em>✦</em> 배경화면 <em>✦</em></span>
+  <span>SISTER SQUAD <em>✦</em> 제작기 <em>✦</em> MUSIC <em>✦</em> 인스타툰 <em>✦</em> SERIES <em>✦</em> 배경화면 <em>✦</em></span>
+</div></div>
+
+<section id="journal">
+  <p class="sec-num">01</p>
+  <h2 class="sec-ko">제작기</h2>
+  <p class="sec-en">JOURNAL</p>
+  <p class="sec-desc">만드는 과정까지가 작품입니다. 반려와 수정, 딸들과 함께한 시간을 기록합니다.</p>
+  <a class="pill" href="/journal">제작기 전체 보기</a>
+  <div class="cards">
+    <a class="card" href="/journal-01-story-beginning"><img src="/images/char-pretty.jpg" alt="율" loading="lazy"><div class="body"><p class="tag">JOURNAL 01</p><h3>오랫동안 품어온 나만의 이야기</h3><p>두 딸에게서 시작된 이야기의 첫 장면.</p></div></a>
+    <a class="card" href="/journal-03-character-illustration"><img src="/images/char-cutie.jpg" alt="정" loading="lazy"><div class="body"><p class="tag">JOURNAL 03</p><h3>캐릭터 디자인과 삽화</h3><p>딸들과 함께 만든 캐릭터의 얼굴들.</p></div></a>
+    <a class="card" href="/journal-07-robot-war-story"><img src="/images/char-crown.jpg" alt="크라운" loading="lazy"><div class="body"><p class="tag">JOURNAL 07</p><h3>2050, 로봇 전쟁</h3><p>가정의 변화에서 판타지의 갈등으로.</p></div></a>
+  </div>
+</section>
+
+<section id="music">
+  <p class="sec-num">02</p>
+  <h2 class="sec-ko">음악</h2>
+  <p class="sec-en">MUSIC</p>
+  <p class="sec-desc">이야기에 OST를 더하는 이유. 한글판·영문판·연주곡으로 만나는 Sister Squad의 노래들.</p>
+  <a class="pill" href="/music">음악 들으러 가기</a>
+  <div class="cards">
+    <a class="card" href="/works#ost"><img src="/images/char-jane.jpg" alt="제인" loading="lazy"><div class="body"><p class="tag">OST EP.01</p><h3>Amazing Sisters</h3><p>한글판 · 영문판 · 연주곡.</p></div></a>
+    <a class="card" href="/works#ost"><img src="/images/char-bane.jpg" alt="베인" loading="lazy"><div class="body"><p class="tag">OST EP.02</p><h3>The Curse</h3><p>어둠의 검신 베인의 테마.</p></div></a>
+    <a class="card" href="/music"><img src="/images/char-elion.jpg" alt="엘리온" loading="lazy"><div class="body"><p class="tag">ALBUM</p><h3>앨범 아카이브</h3><p>직접 만든 음악 전체.</p></div></a>
+  </div>
+</section>
+
+<section id="instatoon">
+  <p class="sec-num">03</p>
+  <h2 class="sec-ko">인스타툰</h2>
+  <p class="sec-en">INSTATOON</p>
+  <p class="sec-desc">요정 포포의 일상툰. 대사 없이 표정과 행동으로 전하는 10컷 이야기.</p>
+  <a class="pill" href="/works#instatoon">인스타툰 보기</a>
+  <div class="cards">
+    <a class="card" href="/works#instatoon"><img src="/images/popo-ep03.webp" alt="포포 EP.03" loading="lazy"><div class="body"><p class="tag">EP.03</p><h3>내가 트리야!</h3><p>크리스마스 카운트다운의 시작.</p></div></a>
+    <a class="card" href="/works#instatoon"><img src="/images/popo-ep04.webp" alt="포포 EP.04" loading="lazy"><div class="body"><p class="tag">EP.04</p><h3>선물 포장 대작전</h3><p>포포의 선물 준비 대소동.</p></div></a>
+    <a class="card" href="/works#instatoon"><img src="/images/popo-ep05.webp" alt="포포 EP.05" loading="lazy"><div class="body"><p class="tag">EP.05</p><h3>산타, 아직 안 왔어?</h3><p>기다림도 반짝이는 밤.</p></div></a>
+  </div>
+</section>
+
+<section id="series">
+  <p class="sec-num">04</p>
+  <h2 class="sec-ko">시리즈</h2>
+  <p class="sec-en">SERIES</p>
+  <p class="sec-desc">THE LAST SIEGE — 중세 기사 AI 영상 시리즈. 한 명의 기사, 한 마리 말, 그리고 오크 군단.</p>
+  <a class="pill" href="/works#series">SERIES 보기</a>
+  <div class="cards">
+    <a class="card" href="/works#series"><img src="/images/last-siege-ep01.jpg" alt="THE LAST SIEGE EP.01" loading="lazy"><div class="body"><p class="tag">EP.01</p><h3>Battle for the Kingdom</h3><p>성벽 방어전의 시작.</p></div></a>
+    <a class="card" href="/works#series"><img src="/images/last-siege-ep02.jpg" alt="THE LAST SIEGE EP.02" loading="lazy"><div class="body"><p class="tag">EP.02</p><h3>The Savior</h3><p>활에서 검으로 이어지는 전투.</p></div></a>
+    <a class="card" href="/works#series"><img src="/images/last-siege-ep03.jpg" alt="THE LAST SIEGE EP.03" loading="lazy"><div class="body"><p class="tag">EP.03</p><h3>Two Knights, One Vow</h3><p>두 기사, 하나의 맹세.</p></div></a>
+  </div>
+</section>
+
+<section id="wallpaper">
+  <p class="sec-num">05</p>
+  <h2 class="sec-ko">배경화면</h2>
+  <p class="sec-en">WALLPAPER</p>
+  <p class="sec-desc">Sister Squad의 장면을 매일의 화면으로. 무료 다운로드.</p>
+  <a class="pill" href="/wallpaper">배경화면 받기</a>
+  <div class="cards">
+    <a class="card" href="/wallpaper"><img src="/images/char-kai.jpg" alt="늑대 카이" loading="lazy"><div class="body"><p class="tag">WALLPAPER</p><h3>늑대 카이</h3><p>2권의 늑대와 함께.</p></div></a>
+    <a class="card" href="/wallpaper"><img src="/images/char-griffins.jpg" alt="스콜과 게일" loading="lazy"><div class="body"><p class="tag">WALLPAPER</p><h3>쌍둥이 그리핀</h3><p>스콜과 게일의 비행.</p></div></a>
+    <a class="card" href="/wallpaper"><img src="/images/mobile01-poster.jpg" alt="모바일 배경화면" loading="lazy"><div class="body"><p class="tag">WALLPAPER</p><h3>모바일 배경화면</h3><p>9:16 풀스크린.</p></div></a>
+  </div>
+</section>
+
+<footer>
+  <div><p class="anton">CHRIS LEE.PAPA</p><p>두 딸에게서 시작된 이야기가<br>책과 음악, 영상이 되었습니다.</p></div>
+  <p><a href="/works">작품</a> · <a href="/journal">제작기</a> · <a href="/music">음악</a> · <a href="/shop">SHOP</a> · <a href="/shopping">쇼핑추천</a></p>
+</footer>
+
+</body>
+</html>

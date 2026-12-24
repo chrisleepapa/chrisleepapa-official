@@ -225,6 +225,19 @@ body .s-creator .desc{font-size:clamp(18px,2vw,22px);line-height:1.7}
  body .s-music{border-radius:20px}
  body .desc{font-size:16.5px}
 }
+</style><style id="home-clip-fix-v14">
+/* MUSIC 목록 오른쪽 설명 잘림 방지 */
+body .s-music .mrow{grid-template-columns:44px minmax(0,1fr) minmax(0,auto);padding-right:6px;box-sizing:border-box}
+body .s-music .mrow>*{min-width:0}
+body .s-music .mrow>span:last-child{text-align:right;overflow-wrap:break-word;word-break:keep-all;padding-right:2px}
+/* SERIES 설명-포스터 겹침 제거 */
+body .s-series>a{margin-top:clamp(28px,4vw,48px)}
+body .s-series .head-row{margin-bottom:0}
+@media(max-width:700px){
+ body .s-series>a{margin-top:24px}
+ body .s-music .mrow{grid-template-columns:36px minmax(0,1fr);row-gap:4px}
+ body .s-music .mrow>span:last-child{grid-column:2;text-align:left}
+}
 </style></head>
 <body>
 <header><div class="wrap hbar">

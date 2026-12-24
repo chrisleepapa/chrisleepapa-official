@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창작 홈페이지에서 작품을 찾기 쉽게, 이미지를 가볍게: 공통 메뉴와 표시용 이미지의 기준 — CHRIS LEE.PAPA 제작기</title>
+<meta name="description" content="공통 헤더·푸터와 글 앞뒤 링크를 점검한 과정, 그리고 원본을 보존하면서 표시용 WebP를 만드는 배포 로직과 실제 측정값.">
+<link rel="canonical" href="https://chrisleepapa.com/journal-10-site-navigation-images">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chrisleepapa.com/journal-10-site-navigation-images">
+<meta property="og:title" content="창작 홈페이지에서 작품을 찾기 쉽게, 이미지를 가볍게: 공통 메뉴와 표시용 이미지의 기준">
+<meta property="og:description" content="공통 헤더·푸터와 글 앞뒤 링크를 점검한 과정, 그리고 원본을 보존하면서 표시용 WebP를 만드는 배포 로직과 실제 측정값.">
+<meta property="og:image" content="https://chrisleepapa.com/assets/home/scene-griffins.webp">
+<script>(function(){try{var t=localStorage.getItem('clp-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="stylesheet" href="/css/preview-site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"창작 홈페이지에서 작품을 찾기 쉽게, 이미지를 가볍게: 공통 메뉴와 표시용 이미지의 기준","author":{"@type":"Person","name":"Chris LEE.PAPA"},"inLanguage":"ko"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">CHRIS LEE.PAPA</a>
+<nav class="main-nav"><a href="/">홈</a><a href="/works">작품</a><a href="/journal" aria-current="page">제작기</a><a href="/resources">자료실</a><a href="/about">소개</a><a class="shop-link" href="/shopping">쇼핑추천</a></nav>
+<div class="header-tools">
+<button class="tool-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
+</div>
+</div></header>
+<main>
+<article>
+<div class="narrow article-head">
+<p class="eyebrow">제작기 10 · 홈페이지 운영</p>
+<h1>창작 홈페이지에서 작품을 찾기 쉽게, 이미지를 가볍게: 공통 메뉴와 표시용 이미지의 기준</h1>
+<div class="article-meta"><span>Chris LEE.PAPA</span><span>읽는 시간 약 6분</span></div>
+</div>
+<div class="wrap"><figure class="article-hero"><img src="/assets/home/scene-griffins.webp" alt="고해상도 원본을 지키며 가볍게 보여주는 대표 장면"><figcaption>고해상도 원본을 지키며 가볍게 보여주는 대표 장면</figcaption></figure></div>
+<div class="narrow article-body">
+<h2>작품은 늘었지만 길도 늘어났습니다</h2>
+<p>공식 홈페이지에는 책과 음악, 영상, 배경화면, 제작 기록 등 다양한 종류의 콘텐츠가 있습니다. 기능이 하나씩 추가될 때마다 페이지를 따로 만들다 보면 어떤 페이지에서는 스토어, 다른 페이지에서는 책 구매 등 다른 이름을 쓰거나 폐기된 메뉴가 남을 수 있습니다. 제작기 6이 목록에서 보이는지 확인하는 과정에서도 글의 존재와 독자가 접근할 수 있는 길은 다른 문제라는 점이 드러났습니다.</p>
+<p>글이 존재한다는 것과 독자가 그 글에 닿을 수 있다는 것은 다릅니다. 목록에 없거나, 메뉴 이름이 페이지마다 다르거나, 다음 글 링크가 옛 제목을 가리키면 독자는 길을 잃습니다. 작품이 늘어날수록 콘텐츠를 만드는 일만큼 길을 정리하는 일이 중요해집니다.</p>
+<h2>한 곳에서 수정할 수 있는 공통 메뉴</h2>
+<p>이 사이트는 정적 HTML, CSS와 JS로 구성되어 있습니다. 공통 헤더와 푸터를 별도의 components 파일에서 관리하고 각 페이지가 동일한 구성 요소를 사용하면 같은 메뉴를 여러 HTML에서 별도로 수정할 필요가 줄어듭니다. 배포할 때 공통 메뉴 링크를 HTML에도 전달하는 방향은 자바스크립트 요청이 실패하더라도 콘텐츠로 가는 경로를 남기기 위한 것입니다. 실제 서비스에서는 모든 페이지가 같은 구성 요소를 사용하는지 확인하는 것이 우선입니다.</p>
+<p>배포 스크립트는 서로 다른 HTML 파일에서 공통 메뉴와 푸터를 읽어 표시 영역에 삽입합니다. 배포 코드의 실제 파일 읽기 부분은 components/header.html과 components/footer.html을 읽는 형태입니다. 메뉴를 한 곳에서 고치면 전체 페이지에 반영되므로, 페이지마다 이름이 달라지는 문제를 구조적으로 줄일 수 있습니다.</p>
+<h2>글의 앞뒤 링크를 확인하는 이유</h2>
+<p>제작기 5의 다음 글은 오래된 제목을 표시하고 있었고, 제작기 6에는 KDP 내지 비교 글이 있었습니다. 목록의 링크와 본문 아래의 다음 글 링크는 각각 실제 목적지를 검사해야 합니다. 기존 주소를 리디렉션할 때는 새 글을 같은 경로로 다시 만들지 않도록 주의합니다. 특히 이 사이트에는 예전 /journal-7 주소를 /journal-6으로 보내는 규칙이 있기에 이후 제작기 주소를 별도의 의미 있는 이름으로 구분하는 방식을 사용합니다.</p>
+<p>사용자는 작품 이름을 이미 알고 들어올 수도 있지만 처음 방문할 수도 있습니다. 홈에서 제작기로, 제작기에서 관련 책·음악으로, 그리고 작가 소개와 연락처로 이어지는 연결이 실제로 작동해야 합니다. 언어를 바꿨다가 다시 한국어로 돌아갈 때 본문이 복원되는지도 검수합니다. 글의 개수만 늘리는 것보다 이 경로를 유지하는 것이 독자의 경험을 개선하는 직접적인 방법입니다.</p>
+<figure><img src="/images/og_share.png" alt="Chris LEE.PAPA 창작 아카이브 대표 이미지" loading="lazy"><figcaption>홈페이지 공유와 작가 소개에 실제로 사용하는 창작 아카이브 대표 이미지</figcaption></figure>
+<h2>원본을 지우지 않는 것이 먼저</h2>
+<p>책 표지와 삽화, 배경화면은 디지털 창작의 결과이기도 합니다. 사이트를 가볍게 만들기 위해 원본 PNG나 JPG를 일괄 삭제하거나 덮어쓰면 다운로드용 이미지와 작품 보관 파일도 영향을 받습니다. 이 사이트의 배포 스크립트는 원본을 그대로 두고 최종 공개 폴더 dist에서 표시용 파일을 만드는 방법을 사용합니다. 원본 파일과 사이트에서 보여주는 파일을 분리하는 것이 출발점입니다.</p>
+<h2>실제 배포 로직의 기준</h2>
+<p>소스의 build-public.sh는 HTML 이미지에서 일정 조건의 PNG·JPG·JPEG를 확인합니다. 300,000바이트 미만은 그대로 두고, 원본이 큰 경우 이미지별로 크기 제한을 적용해 WebP 표시본을 만듭니다. 배너는 최대 1920, 스토어 자산은 최대 1000, 일반 이미지는 최대 1200픽셀 기준을 사용합니다. 변환된 파일이 더 작을 때만 HTML의 이미지 주소를 바꾸는 조건이 있습니다. 이는 원본의 품질을 임의로 바꾸기보다 배포 표시본을 선택하는 방식입니다.</p>
+<p>실제 코드의 원본 보호 조건은 단순합니다. 표시용 WebP가 원본보다 작을 때만 이미지 경로를 교체합니다. 변환 여부와 절감량은 이미지마다 달라지므로, 일괄 변환이 아니라 파일마다 비교해 더 작은 쪽을 선택하는 것입니다. 배경화면 표시용은 최대 960픽셀, WebP quality 82로 다운로드 원본과 분리하고, 일반 HTML 이미지는 300,000바이트 이상을 후보로 삼아 WebP quality 85로 변환한 뒤 크기를 비교합니다. 배너는 최대 1920픽셀이며 애니메이션 파일은 변환 대상에서 제외합니다.</p>
+<h2>예외로 남겨야 하는 이미지</h2>
+<p>움직이는 이미지나 스프라이트 시트, 다운로드용 배경화면까지 같은 방식으로 변경하면 원래 의도와 달라질 수 있습니다. 실제 코드는 애니메이션을 건너뛰고 일부 다운로드용 원본과 스프라이트 시트를 HTML 최적화에서 제외합니다. 특정 배경화면 이미지는 별도 960픽셀 미리보기를 생성합니다. CSS에 사용하는 큰 배경 이미지도 표시용 WebP에서 크기와 용량을 비교합니다.</p>
+<h2>실제로 측정한 원본과 표시본 크기</h2>
+<p>아래 수치는 2026년 12월 19일 운영 사이트에서 직접 측정한 값입니다. 원본은 저장소의 파일 크기, 표시본은 배포된 WebP 파일의 전송 크기입니다. 원본 파일은 삭제하지 않고 그대로 보관합니다. Christmas Song Chrisleepapa.png는 원본 8,424,591바이트에서 표시본 171,922바이트로 98.0% 줄었고, shout_look_to_him.png는 6,254,786바이트에서 105,228바이트로 98.3% 줄었습니다. sistersquad_amazon.png는 2,891,185바이트에서 334,014바이트로 88.4%, sistersquad_book.png는 2,043,939바이트에서 127,682바이트로 93.8%, ss3_front.jpg는 1,263,943바이트에서 274,808바이트로 78.3% 줄었습니다.</p>
+<h2>배포 후 무엇을 봐야 하는가</h2>
+<p>변환 스크립트가 실행됐다는 것만으로 사용자 화면에 문제가 없다고 단정하지 않습니다. 표지의 작은 글자, 삽화의 세부 요소, 모바일 화면에서의 잘림 여부를 확인하고, 다운로드 버튼이 여전히 원본을 제공하는지 확인합니다. 파일 요청의 HTTP 상태와 전송 용량은 별도로 측정할 수 있습니다. 이 노트는 현재 소스에서 확인한 최적화 방식이며 로딩 시간 개선 수치를 실제 측정하지 않고 제시하지 않습니다.</p>
+<p>메뉴와 링크, 이미지 용량은 모두 같은 질문으로 모입니다. 처음 온 사람이 작품에 닿을 수 있는가, 그리고 그 작품이 원래 모습 그대로 보이는가. 공통 메뉴는 길을 하나로 만들고, 표시용 이미지는 원본을 지키면서 그 길을 가볍게 만듭니다. 창작 홈페이지의 운영은 결국 작품을 더 만드는 일이 아니라, 이미 만든 작품에 닿는 길을 계속 점검하는 일입니다.</p>
+<figure><img src="/assets/shop/sistersquad_book.png" alt="실제로 출판한 SISTER SQUAD 책 표지" loading="lazy"><figcaption>측정 대상이 된 실제 표지 이미지 파일</figcaption></figure>
+<p>링크 점검도 같은 방식으로 반복합니다. 목록의 링크, 본문 아래의 다음 글 링크, 메뉴의 링크는 각각 실제 목적지를 확인합니다. 한 곳이 맞다고 다른 곳까지 맞는 것은 아니기 때문입니다. 제작기 5의 다음 글이 오래된 제목을 표시하고 있었던 사례가 그 증거입니다. 길을 한 곳에서 관리하는 구조와, 그 길이 실제로 닿는지 확인하는 습관은 함께 가야 합니다.</p>
+<div class="en-summary" lang="en"><strong>ENGLISH SUMMARY</strong>
+Running a creator&#x27;s homepage: shared header and footer components, checking list and next-post links, and a deploy script that keeps original images untouched while serving smaller WebP display copies only when they are actually smaller — with measured file sizes.</div>
+<p><a href="/journal">← 제작기 전체 목록</a> · <a href="/works">작품 보기</a> · <a href="/about">창작자 소개</a></p>
+</div>
+<div class="narrow next-post">
+<p class="meta">이전 제작기</p><p><a href="/journal-09-expression-and-pov">← 대사 없이 전하기, 주인공의 눈으로 보기: 포포 10컷과 1인칭 영상의 검수 기준</a></p>
+<p class="meta">제작기 전체</p><a href="/journal">제작기 목록으로 돌아가기 →</a>
+<p class="meta">함께 읽으면 좋은 제작기</p>
+<p><a href="/journal-05-english-edition-kdp">한국어판에서 영문판으로: 링크를 나누고, KDP 반려에서 도련을 다시 보다</a></p>
+<p><a href="/journal-08-soundtrack-and-film">그림 소설에 OST와 영상을 더하는 이유: 본편·예고편·음악의 자리를 나누기</a></p>
+</div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div>CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기, 책과 음악과 영상.</div>
+<nav class="footer-links"><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/contact">문의</a><a href="/shopping">쇼핑추천</a></nav>
+</div></footer>
+<nav class="mobile-nav"><a href="/">홈</a><a href="/works">작품</a><a href="/journal" aria-current="page">제작기</a><a href="/resources">자료실</a><a href="/about">소개</a></nav>
+<script>
+(function(){var b=document.getElementById('themeToggleBtn');if(!b)return;
+function apply(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('clp-theme',t);}catch(e){}
+var l=t==='light';b.querySelector('.theme-toggle-icon').textContent=l?'☾':'☀';
+b.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');b.title=l?'Dark mode':'Light mode';}
+apply(document.documentElement.dataset.theme==='light'?'light':'dark');
+b.addEventListener('click',function(){apply(document.documentElement.dataset.theme==='light'?'dark':'light');});})();
+</script>
+</body>
+</html>

@@ -176,6 +176,55 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 .works-sheet-close{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
 .works-sheet>a{display:flex;justify-content:space-between;padding:15px 12px;border-top:1px solid var(--line,#333);font-weight:800;color:inherit}
 @media(min-width:901px){.works-sheet{display:none!important}}
+</style><style id="home-variety-v13">
+/* home-variety-v13: 섹션 변주 + 설명 가독성 */
+body .desc{color:#cfccc0!important;font-size:clamp(16.5px,1.5vw,19px);font-weight:500;line-height:1.78;letter-spacing:-.01em}
+html[data-theme=light] body .desc{color:#3d3b34!important}
+body .head-row .desc{border-left:3px solid #c8ff16;padding-left:18px;max-width:520px}
+html[data-theme=light] body .head-row .desc{border-left-color:#6da300}
+body section{position:relative}
+body .kicker{display:flex;align-items:center;gap:14px}
+body .kicker::after{content:"";height:2px;width:64px;background:#c8ff16}
+html[data-theme=light] body .kicker::after{background:#6da300}
+/* READ: 좌우 반전 + 책 어긋난 배치 */
+body .s-read .head-row{flex-direction:row-reverse}
+body .s-read .head-row .desc{border-left:0;border-right:3px solid #c8ff16;padding-left:0;padding-right:18px;text-align:right}
+body .s-read .books>div:nth-child(2){transform:translateY(clamp(20px,4vw,56px))}
+body .s-read .books img{box-shadow:0 30px 60px rgba(0,0,0,.35)}
+/* JOURNAL: 오른쪽 정렬 헤더 + 큰 행 */
+body .s-journal .head-row{flex-direction:row-reverse;text-align:right}
+body .s-journal .kicker{flex-direction:row-reverse}
+body .s-journal .head-row .desc{border-left:0;border-right:3px solid #c8ff16;padding-left:0;padding-right:18px}
+body .s-journal .jrow{font-size:clamp(17px,2vw,22px);padding-block:22px;transition:padding .2s,background .2s}
+body .s-journal .jrow:hover{background:#c8ff16;color:#050505;padding-inline:14px}
+html[data-theme=light] body .s-journal .jrow:hover{background:#dff5a8;color:#0a0a0a}
+/* MUSIC: 패널 배경 */
+body .s-music{background:linear-gradient(160deg,rgba(200,255,22,.10),transparent 55%);border:1px solid var(--line);border-radius:28px;padding-inline:clamp(20px,4vw,56px);margin-block:clamp(24px,4vw,48px)}
+html[data-theme=light] body .s-music{background:linear-gradient(160deg,rgba(109,163,0,.12),transparent 55%)}
+/* INSTATOON: 풀폭 이미지 */
+body .s-instatoon>a{display:block;width:100vw;margin-left:calc(50% - 50vw)}
+body .s-instatoon>a img{max-height:640px!important}
+/* SERIES: 제목이 이미지 위로 겹침 */
+body .s-series .head-row{position:relative;z-index:2}
+body .s-series>a{display:block;margin-top:clamp(-90px,-6vw,-40px)}
+body .s-series>a img{max-height:600px!important;filter:saturate(1.05)}
+body .s-series .sub{background:#050505;color:#c8ff16;display:inline-block;padding:6px 14px}
+html[data-theme=light] body .s-series .sub{background:#0a0a0a;color:#c8ff16}
+/* WALLPAPER: 폰 왼쪽 */
+body .s-wall .phone{order:-1;justify-self:center}
+/* CREATOR: 이미지 왼쪽 + 큰 설명 */
+body .s-creator .creator>img{order:-1}
+body .s-creator .desc{font-size:clamp(18px,2vw,22px);line-height:1.7}
+/* WATCH 모바일: 가로 슬라이드 */
+@media(max-width:700px){
+ body .s-read .head-row,body .s-journal .head-row{flex-direction:column!important;text-align:left}
+ body .s-read .head-row .desc,body .s-journal .head-row .desc{border-right:0;border-left:3px solid #c8ff16;padding-right:0;padding-left:14px;text-align:left}
+ body .s-journal .kicker{flex-direction:row}
+ body .s-read .books>div:nth-child(2){transform:none}
+ body .s-series>a{margin-top:-24px}
+ body .s-music{border-radius:20px}
+ body .desc{font-size:16.5px}
+}
 </style></head>
 <body>
 <header><div class="wrap hbar">
@@ -212,7 +261,7 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <div class="marquee" aria-hidden="true"><div>SISTER SQUAD / BOOK / FILM / MUSIC / WALLPAPER / SISTER SQUAD / BOOK / FILM / MUSIC / WALLPAPER /&nbsp;</div></div>
 
 <main class="wrap">
-<section id="watch">
+<section id="watch" class="s-watch">
 <div class="head-row"><div><p class="kicker">01 — WATCH</p><h2 class="sec-title sec-title--short">WATCH</h2><p class="sub" data-ko="본편 1~6편" data-en="Episodes 1–6">본편 1~6편</p></div>
 <p class="desc" data-ko="SISTER SQUAD 2의 이야기를 영상으로 옮긴 본편 6편. 요정들의 구조 요청에서 쌍둥이 그리핀과의 전투, 요정 축제의 피날레까지." data-en="Six episodes bringing SISTER SQUAD 2 to the screen — from the fairies' SOS to the festival finale.">SISTER SQUAD 2의 이야기를 영상으로 옮긴 본편 6편. 요정들의 구조 요청에서 쌍둥이 그리핀과의 전투, 요정 축제의 피날레까지.</p></div>
 <div class="eps" id="eps"></div>
@@ -220,7 +269,7 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <p style="text-align:right"><a href="/sistersquad2" data-ko="본편 전체 보기 →" data-en="All episodes →">본편 전체 보기 →</a></p>
 </section>
 
-<section>
+<section class="s-read">
 <div class="head-row"><div><p class="kicker">02 — READ</p><h2 class="sec-title sec-title--short">READ</h2><p class="sub" data-ko="책 — SISTER SQUAD 1 · 2" data-en="Books — SISTER SQUAD 1 · 2">책 — SISTER SQUAD 1 · 2</p></div>
 <p class="desc" data-ko="두 딸 율이와 정의 모험. 전자책, 종이책, 컬러링북까지 — 이야기는 책에서 시작됩니다." data-en="The adventures of Yul and Jung — ebook, paperback and coloring book.">두 딸 율이와 정의 모험. 전자책, 종이책, 컬러링북까지 — 이야기는 책에서 시작됩니다.</p></div>
 <div class="books">
@@ -232,7 +281,7 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <p><a href="/sistersquad-hub" data-ko="세계관 · 캐릭터 →" data-en="World & characters →">세계관 · 캐릭터 →</a></p></div>
 </div></section>
 
-<section>
+<section class="s-journal">
 <div class="head-row"><div><p class="kicker">03 — JOURNAL</p><h2 class="sec-title">JOURNAL</h2><p class="sub" data-ko="제작기" data-en="Making-of">제작기</p></div>
 <p class="desc" data-ko="만드는 과정까지가 작품입니다. 반려와 수정, 딸들과 함께한 시간을 기록합니다." data-en="The process is part of the work — rejections, revisions, and time with my daughters.">만드는 과정까지가 작품입니다. 반려와 수정, 딸들과 함께한 시간을 기록합니다.</p></div>
 <a class="jrow" href="/journal"><b>06</b><span data-ko="KDP에서 재단 여백으로 반려된 SISTER SQUAD 2 영문판" data-en="Rejected by KDP over trim margins">KDP에서 재단 여백으로 반려된 SISTER SQUAD 2 영문판</span><span>→</span></a>
@@ -241,7 +290,7 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <p style="text-align:right"><a href="/journal" data-ko="제작기 전체 보기 →" data-en="All journal →">제작기 전체 보기 →</a></p>
 </section>
 
-<section>
+<section class="s-music">
 <div class="head-row"><div><p class="kicker">04 — MUSIC</p><h2 class="sec-title sec-title--short">MUSIC</h2><p class="sub" data-ko="직접 만든 음악" data-en="Music I made">직접 만든 음악</p></div>
 <p class="desc" data-ko="SISTER SQUAD OST부터 앨범까지. 이야기와 함께 흐르는 음악을 한곳에 모았습니다." data-en="From the SISTER SQUAD OST to full albums.">SISTER SQUAD OST부터 앨범까지. 이야기와 함께 흐르는 음악을 한곳에 모았습니다.</p></div>
 <div class="music">
@@ -255,21 +304,21 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <a class="mrow" href="/music"><b>03</b>PAPA RADIO<span data-ko="롱폼 음악 채널" data-en="Long-form music channel">롱폼 음악 채널</span></a>
 </div></div></section>
 
-<section id="instatoon">
+<section id="instatoon" class="s-instatoon">
 <div class="head-row"><div><p class="kicker">05 — INSTATOON</p><h2 class="sec-title"><span data-ko="인스타툰" data-en="INSTATOON">인스타툰</span></h2><p class="sub" data-ko="요정 포포의 일상툰" data-en="Fairy Popo's Daily Toon">요정 포포의 일상툰</p></div>
 <p class="desc" data-ko="요정도 별수 없다. 일상에서 벌어지는 작은 소동을 10컷 인스타툰으로 그립니다." data-en="Even a fairy has her off days — ten-cut instatoons about everyday mishaps.">요정도 별수 없다. 일상에서 벌어지는 작은 소동을 10컷 인스타툰으로 그립니다.</p></div>
 <a href="/works#instatoon"><img src="/images/popo-ep05.webp" alt="요정 포포의 일상툰 EP.05 산타, 아직 안 왔어?" loading="lazy" style="width:100%;max-height:520px;object-fit:cover;display:block"></a>
 <p><a class="btn" href="/works#instatoon" data-ko="작품 페이지에서 인스타툰 보기 ↗" data-en="See Instatoon in Works ↗">작품 페이지에서 인스타툰 보기 ↗</a></p>
 </section>
 
-<section id="series">
+<section id="series" class="s-series">
 <div class="head-row"><div><p class="kicker">06 — AI FILM</p><h2 class="sec-title"><span data-ko="SERIES" data-en="SERIES">SERIES</span></h2><p class="sub" data-ko="THE LAST SIEGE — 중세 기사 AI 영상 시리즈" data-en="THE LAST SIEGE — Medieval Knight AI Film Series">THE LAST SIEGE — 중세 기사 AI 영상 시리즈</p></div>
 <p class="desc" data-ko="한 명의 기사, 한 마리 말, 그리고 오크 군단. 활에서 검으로 이어지는 성벽 방어전." data-en="One knight, one horse, and an orc horde.">한 명의 기사, 한 마리 말, 그리고 오크 군단. 활에서 검으로 이어지는 성벽 방어전.</p></div>
 <a href="/works#series"><img src="/images/last-siege-ep03.jpg" alt="THE LAST SIEGE EP.03" loading="lazy" style="width:100%;max-height:520px;object-fit:cover;display:block"></a>
 <p><a class="btn" href="/works#series" data-ko="작품 페이지에서 SERIES 보기 ↗" data-en="See SERIES in Works ↗">작품 페이지에서 SERIES 보기 ↗</a></p>
 </section>
 
-<section><div class="wall">
+<section class="s-wall"><div class="wall">
 <div><p class="kicker">07 — WALLPAPER / FREE DOWNLOAD</p>
 <h2 class="sec-title">FREE<br><span class="lime">WALLPAPER</span></h2>
 <p class="desc" data-ko="폰 배경화면, 그냥 가져가세요. 북유럽과 남유럽의 풍경을 담은 영상 배경화면 — 자료실에서 무료로." data-en="Free phone wallpapers — Nordic and Southern European scenes, in Resources.">폰 배경화면, 그냥 가져가세요. 북유럽과 남유럽의 풍경을 담은 영상 배경화면 — 자료실에서 무료로.</p>
@@ -277,7 +326,7 @@ html[data-theme=light] .works-sheet{background:#fffdf8;color:#0a0a0a}
 <div class="phone"><video src="/images/mobile01.mp4" poster="/images/mobile01-poster.jpg" muted loop playsinline autoplay></video></div>
 </div></section>
 
-<section><div class="creator">
+<section class="s-creator"><div class="creator">
 <div><p class="kicker">08 — CREATOR</p>
 <h2 data-ko="퇴근 후, 나는 다시 창작자가 된다." data-en="After work, I become a creator again." class="sec-title sec-title--long">퇴근 후, 나는 다시 창작자가 된다.</h2>
 <p class="desc" data-ko="CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기를 책과 음악, 영상으로 만드는 창작자. PAPA'S PICK 쇼핑추천부터 요정 포포의 일상툰까지, 매일 만들고 매일 올립니다." data-en="CHRIS LEE.PAPA — turning a story that began with two daughters into books, music and film, every day.">CHRIS LEE.PAPA — 두 딸에게서 시작된 이야기를 책과 음악, 영상으로 만드는 창작자. PAPA'S PICK 쇼핑추천부터 요정 포포의 일상툰까지, 매일 만들고 매일 올립니다.</p>

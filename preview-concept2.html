@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRIS LEE.PAPA — Concept Home 2 — Sage Edition</title>
+<meta name="description" content="CHRIS LEE.PAPA 로컬 디자인 시안 — SISTER SQUAD · 음악 · 인스타툰 · SERIES · 배경화면">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charcoal:#20241f;
+  --charcoal-2:#2b312a;
+  --sage:#a9bfa4;
+  --sage-light:#c2d4ba;
+  --olive:#7e9070;
+  --paper:#f3f0e7;
+  --cream:#f7f5ee;
+  --ink:#252a24;
+  --pad:clamp(20px,5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  background:var(--charcoal);
+  color:var(--cream);
+  font-family:"Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--sage);color:var(--charcoal)}
+.anton{font-family:"Anton","Noto Sans KR",sans-serif;font-weight:400}
+
+/* ---------- fixed header ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px var(--pad);
+  pointer-events:none;
+}
+header>*{pointer-events:auto}
+.logo{
+  font-family:"Anton",sans-serif;font-size:clamp(18px,2vw,24px);letter-spacing:.04em;
+  color:var(--cream);mix-blend-mode:difference;line-height:1;white-space:nowrap;
+}
+.logo em{font-style:normal;color:var(--sage-light)}
+nav.main{display:flex;gap:clamp(14px,3vw,38px);mix-blend-mode:difference}
+nav.main a{color:var(--cream);font-size:14px;font-weight:700;letter-spacing:.06em;opacity:.92}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.shop-btn{
+  background:var(--sage);color:var(--charcoal);
+  font-family:"Anton",sans-serif;font-size:16px;letter-spacing:.08em;
+  padding:11px 26px 9px;border-radius:999px;line-height:1;white-space:nowrap;
+  transition:transform .2s ease;
+}
+.shop-btn:hover{transform:translateY(-2px) rotate(-1.5deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;overflow:hidden;
+  background:var(--charcoal);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:110px var(--pad) 34px;
+}
+.hero::before{ /* sage sun behind the sisters */
+  content:"";position:absolute;z-index:0;
+  width:min(58vw,760px);aspect-ratio:1;border-radius:50%;
+  background:var(--sage);
+  right:-8vw;top:6svh;
+}
+.hero::after{ /* halftone-ish dots */
+  content:"";position:absolute;z-index:0;inset:auto auto 0 0;width:46vw;height:42svh;
+  background-image:radial-gradient(rgba(169,191,164,.45) 1.6px,transparent 1.7px);
+  background-size:22px 22px;opacity:.35;
+  -webkit-mask-image:linear-gradient(to top right,#000,transparent 72%);
+          mask-image:linear-gradient(to top right,#000,transparent 72%);
+}
+.hero-imgs{
+  position:absolute;z-index:1;right:0;bottom:0;
+  width:min(54vw,760px);height:92svh;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);
+}
+.hero-imgs figure{position:relative;overflow:hidden}
+.hero-imgs img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.hero-imgs figcaption{
+  position:absolute;left:14px;bottom:16px;z-index:2;
+  background:var(--charcoal);color:var(--sage-light);
+  font-weight:900;letter-spacing:.22em;font-size:13px;
+  padding:7px 16px 6px;border-radius:999px;
+}
+.hero-kicker{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;
+  font-weight:900;letter-spacing:.28em;font-size:clamp(11px,1.4vw,15px);color:var(--sage-light);
+  margin-bottom:clamp(10px,2vh,22px);
+}
+.hero-kicker::before{content:"";width:clamp(34px,6vw,84px);height:3px;background:var(--sage)}
+.hero-title{position:relative;z-index:2;line-height:.8;letter-spacing:.005em;text-transform:uppercase}
+.hero-title span{display:block;font-size:clamp(84px,17.5vw,300px)}
+.hero-title .l1{color:var(--cream)}
+.hero-title .l2{
+  color:transparent;
+  -webkit-text-stroke:3px var(--cream);
+}
+.hero-title .l3{color:var(--sage-light)}
+.hero-meta{
+  position:relative;z-index:2;margin-top:clamp(22px,4vh,44px);
+  display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:space-between;
+  border-top:2px solid rgba(255,255,255,.28);padding-top:18px;
+  font-weight:700;font-size:clamp(12px,1.5vw,16px);letter-spacing:.05em;
+}
+.hero-meta .scroll{font-family:"Anton",sans-serif;letter-spacing:.22em;color:var(--sage-light)}
+.hero-meta .scroll i{display:inline-block;font-style:normal;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---------- tilted marquee bands ---------- */
+.band-wrap{overflow:hidden;background:var(--charcoal);padding:26px 0}
+.band-wrap.on-sage{background:var(--sage)}
+.band-wrap.on-paper{background:var(--paper)}
+.band{
+  width:106%;margin-left:-3%;overflow:hidden;white-space:nowrap;
+  transform:rotate(-2deg);
+  padding:10px 0 8px;
+}
+.band.rev{transform:rotate(1.6deg)}
+.band.sage{background:var(--sage);color:var(--charcoal)}
+.band.charcoal{background:var(--charcoal);color:var(--sage-light)}
+.band.paper{background:var(--paper);color:var(--charcoal)}
+.band-track{display:inline-flex;width:max-content;animation:marquee 22s linear infinite}
+.band.rev .band-track{animation-direction:reverse}
+.band-track span{
+  font-family:"Anton",sans-serif;font-size:clamp(22px,3.4vw,44px);letter-spacing:.05em;
+  padding-right:.55em;line-height:1.05;text-transform:uppercase;
+}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- chapters ---------- */
+.chapter{
+  position:relative;overflow:hidden;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(72px,10vh,120px) var(--pad);
+}
+.chapter.sage{background:var(--sage);color:var(--charcoal)}
+.chapter.paper{background:var(--paper);color:var(--ink)}
+.chapter.charcoal{background:var(--charcoal);color:var(--cream)}
+.ch-num{
+  position:absolute;z-index:1;top:2%;right:-1%;
+  font-family:"Anton",sans-serif;line-height:.78;
+  font-size:clamp(230px,36vw,540px);
+  color:transparent;pointer-events:none;user-select:none;
+}
+.sage .ch-num{-webkit-text-stroke:3px rgba(32,36,31,.5)}
+.paper .ch-num{-webkit-text-stroke:3px rgba(32,36,31,.38)}
+.charcoal .ch-num{-webkit-text-stroke:3px rgba(169,191,164,.55)}
+.ch-tag{
+  position:relative;z-index:3;display:inline-flex;align-items:center;gap:12px;
+  font-weight:900;letter-spacing:.3em;font-size:clamp(11px,1.3vw,14px);
+  margin-bottom:clamp(14px,2.5vh,26px);
+}
+.ch-tag::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor}
+.charcoal .ch-tag{color:var(--sage-light)}
+.ch-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center;
+}
+.ch-grid.flip{grid-template-columns:.95fr 1.05fr}
+.ch-title{line-height:.86;text-transform:uppercase;position:relative;z-index:3}
+.ch-title .en{display:block;font-family:"Anton",sans-serif;font-size:clamp(58px,9.5vw,156px);letter-spacing:.01em}
+.ch-title .ko{display:block;font-weight:900;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.02em;line-height:1.02}
+.ch-lead{
+  position:relative;z-index:3;margin-top:clamp(18px,3vh,30px);
+  font-size:clamp(16px,1.7vw,21px);line-height:1.65;font-weight:500;max-width:34em;word-break:keep-all;
+}
+.ch-cta{
+  position:relative;z-index:3;display:inline-flex;align-items:center;gap:10px;
+  margin-top:clamp(24px,4vh,40px);
+  font-weight:900;font-size:16px;letter-spacing:.04em;
+  padding:15px 30px;border-radius:999px;border:3px solid currentColor;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.ch-cta:hover{transform:translateY(-3px) rotate(-1deg)}
+.sage .ch-cta,.paper .ch-cta{background:var(--charcoal);color:var(--sage-light);border-color:var(--charcoal)}
+.charcoal .ch-cta{background:var(--sage);color:var(--charcoal);border-color:var(--sage-light)}
+.media{position:relative;z-index:2}
+.media img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.frame{overflow:hidden;border-radius:clamp(14px,2vw,26px)}
+.frame.tall{aspect-ratio:3/4}
+.frame.wide{aspect-ratio:4/3}
+.frame.poster{aspect-ratio:2/3}
+.caption{
+  margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.75;text-transform:uppercase;
+}
+
+/* 01 sister squad collage */
+.collage{position:relative}
+.collage .main{width:76%;margin-left:auto;transform:rotate(2deg);box-shadow:0 30px 70px rgba(32,36,31,.32)}
+.collage .sub{
+  position:absolute;left:0;bottom:-7%;width:46%;transform:rotate(-4deg);
+  border:6px solid var(--paper);box-shadow:0 24px 50px rgba(32,36,31,.32);
+}
+.badge-spin{
+  position:absolute;z-index:4;left:-14px;top:-24px;width:clamp(92px,11vw,140px);aspect-ratio:1;
+  animation:spin 16s linear infinite;
+}
+.badge-spin text{font-family:"Anton",sans-serif;font-size:15.5px;letter-spacing:3.5px;fill:var(--charcoal)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 02 journal list */
+.journal-list{position:relative;z-index:3;margin-top:clamp(26px,4vh,42px);border-top:3px solid var(--ink)}
+.journal-list a{
+  display:flex;align-items:baseline;gap:20px;padding:18px 4px;
+  border-bottom:3px solid var(--ink);transition:background .2s ease,padding-left .2s ease;
+}
+.journal-list a:hover{background:var(--sage);padding-left:16px}
+.journal-list .no{font-family:"Anton",sans-serif;font-size:clamp(24px,3vw,40px);line-height:1}
+.journal-list .t{font-weight:900;font-size:clamp(18px,2.2vw,28px);letter-spacing:-.01em}
+.journal-list .arr{margin-left:auto;font-family:"Anton",sans-serif;font-size:24px}
+
+/* 03 record */
+.record-zone{position:relative;display:grid;place-items:center;padding:clamp(10px,3vw,34px) 0}
+.record{
+  position:relative;width:min(74vw,560px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 17%,rgba(255,255,255,.05) 17.5% 18%,transparent 18.5%),
+    repeating-radial-gradient(circle at 50% 50%,#262b25 0 3px,#31372f 3px 5px,#20241f 5px 8px);
+  box-shadow:0 40px 90px rgba(0,0,0,.75),inset 0 0 0 2px #3a4038;
+  animation:spin 14s linear infinite;animation-play-state:paused;
+}
+.record::before{ /* light sweep */
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.16) 28deg,transparent 62deg,transparent 180deg,rgba(169,191,164,.12) 215deg,transparent 250deg);
+}
+.record-label{
+  position:absolute;inset:31%;border-radius:50%;background:var(--sage);color:var(--charcoal);
+  display:grid;place-items:center;text-align:center;
+  font-family:"Anton",sans-serif;line-height:1.05;letter-spacing:.06em;
+  font-size:clamp(15px,2.4vw,24px);padding:12%;
+}
+.record-label small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:.52em;letter-spacing:.3em;margin-top:6px}
+.record-hole{
+  position:absolute;left:50%;top:50%;width:5.5%;aspect-ratio:1;border-radius:50%;
+  background:var(--charcoal);transform:translate(-50%,-50%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+}
+.record.playing{animation-play-state:running}
+.tonearm{
+  position:absolute;z-index:3;right:2%;top:-2%;width:44%;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,#454c42,#c9cec2 55%,#6b7267);
+  transform-origin:right center;transform:rotate(24deg);
+  transition:transform .8s cubic-bezier(.6,0,.2,1);
+}
+.tonearm::before{content:"";position:absolute;right:-16px;top:50%;width:44px;aspect-ratio:1;border-radius:50%;background:#2b312a;border:4px solid #4a5047;transform:translateY(-50%)}
+.tonearm::after{content:"";position:absolute;left:-8px;top:50%;width:26px;height:34px;border-radius:6px;background:var(--sage);transform:translateY(-50%) rotate(-8deg)}
+.record-zone.playing .tonearm{transform:rotate(38deg)}
+.play-btn{
+  position:relative;z-index:3;margin-top:26px;cursor:pointer;
+  background:transparent;color:var(--sage-light);border:3px solid var(--sage);border-radius:999px;
+  font-family:"Anton",sans-serif;font-size:17px;letter-spacing:.14em;padding:13px 34px 11px;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.play-btn:hover{background:var(--sage);color:var(--charcoal);transform:translateY(-2px)}
+.track-rows{position:relative;z-index:3;margin-top:clamp(24px,4vh,38px);border-top:2px solid rgba(255,255,255,.3)}
+.track-rows div{display:flex;justify-content:space-between;gap:18px;padding:15px 2px;border-bottom:2px solid rgba(255,255,255,.3);font-weight:700}
+.track-rows b{font-family:"Anton",sans-serif;letter-spacing:.1em;color:var(--sage-light);font-weight:400}
+
+/* 04 instatoon strip */
+.toon-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.toon-strip .frame{box-shadow:0 26px 55px rgba(32,36,31,.28)}
+.toon-strip figure:nth-child(1){transform:rotate(-3deg) translateY(26px)}
+.toon-strip figure:nth-child(2){transform:rotate(1.5deg)}
+.toon-strip figure:nth-child(3){transform:rotate(3.5deg) translateY(38px)}
+.toon-strip .frame{aspect-ratio:4/5}
+
+/* 05 series posters */
+.poster-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.poster-row .frame{box-shadow:0 26px 55px rgba(32,36,31,.26)}
+.poster-row figure:nth-child(2){transform:translateY(34px)}
+.poster-row figure:nth-child(3){transform:translateY(68px)}
+
+/* 06 phone frames */
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2.4vw,30px)}
+.phone{
+  width:min(27vw,230px);aspect-ratio:9/19.2;flex:none;
+  border:5px solid #333a31;border-radius:clamp(22px,3vw,38px);
+  overflow:hidden;background:#262b25;position:relative;
+  box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 0 2px rgba(169,191,164,.28);
+}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone::before{ /* notch */
+  content:"";position:absolute;z-index:2;top:9px;left:50%;transform:translateX(-50%);
+  width:38%;height:16px;border-radius:99px;background:var(--charcoal);
+}
+.phone:nth-child(1){transform:rotate(-5deg) translateY(18px)}
+.phone:nth-child(2){width:min(30vw,258px);z-index:2}
+.phone:nth-child(3){transform:rotate(5deg) translateY(18px)}
+
+/* 07 creator */
+.creator-img{transform:rotate(-2deg);box-shadow:0 30px 70px rgba(32,36,31,.32)}
+.chips{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3.5vh,34px)}
+.chips span{
+  border:3px solid var(--charcoal);border-radius:999px;padding:8px 18px;
+  font-weight:900;font-size:14px;letter-spacing:.03em;background:transparent;
+}
+.chips span:nth-child(odd){background:var(--charcoal);color:var(--sage-light)}
+
+/* ---------- footer ---------- */
+footer{background:var(--charcoal);color:var(--cream);padding:clamp(70px,11vh,120px) var(--pad) 40px;overflow:hidden;position:relative}
+.foot-big{line-height:.84;text-transform:uppercase}
+.foot-big span{display:block;font-family:"Anton",sans-serif;font-size:clamp(56px,11vw,180px)}
+.foot-big .outline{color:transparent;-webkit-text-stroke:2.5px var(--sage)}
+.foot-row{
+  margin-top:clamp(34px,6vh,60px);padding-top:22px;border-top:2px solid rgba(255,255,255,.25);
+  display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.72);
+}
+.foot-row .concept{color:var(--sage-light)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(42px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .band-track,.badge-spin,.hero-meta .scroll i{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  nav.main{display:none}
+  .ch-grid,.ch-grid.flip{grid-template-columns:1fr;gap:38px}
+  .ch-num{font-size:clamp(190px,58vw,300px);top:0;right:-4%}
+  .hero-imgs{width:78vw;height:74svh;opacity:.94}
+  .hero::before{width:88vw;right:-26vw;top:10svh}
+  .hero-title span{font-size:clamp(76px,24.5vw,150px)}
+  .hero-title .l2{-webkit-text-stroke-width:2px}
+  .collage{margin-bottom:34px}
+  .poster-row figure:nth-child(2){transform:translateY(18px)}
+  .poster-row figure:nth-child(3){transform:translateY(36px)}
+  .toon-strip figure:nth-child(1){transform:rotate(-3deg) translateY(14px)}
+  .toon-strip figure:nth-child(3){transform:rotate(3.5deg) translateY(20px)}
+  .phone{width:29vw;border-width:4px}
+  .phone:nth-child(2){width:32vw}
+  .chapter{padding-top:84px;padding-bottom:84px}
+}
+@media (max-width:480px){
+  .hero{padding-top:96px}
+  .hero-imgs{width:86vw;height:64svh}
+  .hero-meta{gap:8px 18px}
+  .journal-list a{gap:14px}
+  .track-rows div{font-size:14px}
+  .band{width:112%;margin-left:-6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">CHRIS LEE<em>.PAPA</em></a>
+  <nav class="main" aria-label="주요 메뉴">
+    <a href="#sister-squad">작품</a>
+    <a href="#journal">제작기</a>
+    <a href="#music">음악</a>
+    <a href="#instatoon">인스타툰</a>
+    <a href="#series">SERIES</a>
+    <a href="#wallpaper">배경화면</a>
+  </nav>
+  <a class="shop-btn" href="#shop">SHOP</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-imgs">
+    <figure><img src="../production-v8/images/char-pretty.jpg" alt="SISTER SQUAD 자매 캐릭터 율"><figcaption>율</figcaption></figure>
+    <figure><img src="../production-v8/images/char-cutie.jpg" alt="SISTER SQUAD 자매 캐릭터 정"><figcaption>정</figcaption></figure>
+  </div>
+  <p class="hero-kicker">책 · 음악 · 인스타툰 · 영상 — 하나의 세계</p>
+  <h1 class="hero-title anton">
+    <span class="l1">Chris</span>
+    <span class="l2">Lee.</span>
+    <span class="l3">Papa</span>
+  </h1>
+  <div class="hero-meta">
+    <span>SISTER SQUAD · PAPA RADIO · 요정 포포 · THE LAST SIEGE</span>
+    <span class="scroll">SCROLL <i>↓</i></span>
+  </div>
+</section>
+
+<div class="band-wrap" aria-hidden="true">
+  <div class="band sage"><div class="band-track">
+    <span>Sister Squad ✦ Papa Radio ✦ Popo ✦ The Last Siege ✦ Sister Squad ✦ Papa Radio ✦ Popo ✦ The Last Siege ✦&nbsp;</span>
+    <span>Sister Squad ✦ Papa Radio ✦ Popo ✦ The Last Siege ✦ Sister Squad ✦ Papa Radio ✦ Popo ✦ The Last Siege ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 01 SISTER SQUAD -->
+<section class="chapter sage" id="sister-squad">
+  <div class="ch-num" aria-hidden="true">01</div>
+  <p class="ch-tag">CHAPTER 01 — BOOK</p>
+  <div class="ch-grid">
+    <div class="rv">
+      <h2 class="ch-title"><span class="en">Sister<br>Squad</span></h2>
+      <p class="ch-lead">율이와 정이, 두 자매가 여는 판타지 세계. 그림과 이야기가 한 장씩 맞물리는 책, 그 세계의 주인공들이 먼저 인사를 건넵니다.</p>
+      <a class="ch-cta" href="#shop">책 만나러 가기 →</a>
+    </div>
+    <div class="media collage rv">
+      <svg class="badge-spin" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#circ">SISTER SQUAD • SISTER SQUAD • </textPath></text>
+      </svg>
+      <figure class="frame tall main"><img src="../production-v8/images/char-pretty.jpg" alt="율 캐릭터 아트"></figure>
+      <figure class="frame tall sub"><img src="../production-v8/images/char-cutie.jpg" alt="정 캐릭터 아트"></figure>
+      <p class="caption">율 × 정 — Sister Squad</p>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap on-sage" aria-hidden="true">
+  <div class="band charcoal rev"><div class="band-track">
+    <span>Behind the Story ✦ 제작기 ✦ Behind the Story ✦ 제작기 ✦ Behind the Story ✦ 제작기 ✦&nbsp;</span>
+    <span>Behind the Story ✦ 제작기 ✦ Behind the Story ✦ 제작기 ✦ Behind the Story ✦ 제작기 ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 02 제작기 -->
+<section class="chapter paper" id="journal">
+  <div class="ch-num" aria-hidden="true">02</div>
+  <p class="ch-tag">CHAPTER 02 — JOURNAL</p>
+  <div class="ch-grid flip">
+    <div class="media rv">
+      <figure class="frame wide"><img src="../production-v8/images/char-jane.jpg" alt="제인 캐릭터 아트"></figure>
+      <p class="caption">From sketch to story</p>
+    </div>
+    <div class="rv">
+      <h2 class="ch-title"><span class="ko">제작기</span></h2>
+      <p class="ch-lead">이야기가 어떻게 태어나는지, 캐릭터가 어떻게 그려지는지. 완성된 작품 뒤의 과정을 그대로 펼칩니다.</p>
+      <div class="journal-list">
+        <a href="#journal"><span class="no">01</span><span class="t">이야기의 시작</span><span class="arr">→</span></a>
+        <a href="#journal"><span class="no">02</span><span class="t">캐릭터 일러스트</span><span class="arr">→</span></a>
+        <a href="#journal"><span class="no">03</span><span class="t">로봇 전쟁 이야기</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap on-paper" aria-hidden="true">
+  <div class="band sage"><div class="band-track">
+    <span>Papa Radio ✦ Turn it up ✦ Papa Radio ✦ Turn it up ✦ Papa Radio ✦ Turn it up ✦&nbsp;</span>
+    <span>Papa Radio ✦ Turn it up ✦ Papa Radio ✦ Turn it up ✦ Papa Radio ✦ Turn it up ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 03 음악 -->
+<section class="chapter charcoal" id="music">
+  <div class="ch-num" aria-hidden="true">03</div>
+  <p class="ch-tag">CHAPTER 03 — MUSIC</p>
+  <div class="ch-grid">
+    <div class="rv">
+      <h2 class="ch-title"><span class="ko">음악</span><span class="en" style="color:var(--sage-light)">Papa Radio</span></h2>
+      <p class="ch-lead">이야기의 OST부터 워십, 롱폼 플레이리스트까지. 레코드를 올리면, 세계가 소리로 이어집니다.</p>
+      <div class="track-rows">
+        <div><span>워십 · Worship</span><b>PLAY ▶</b></div>
+        <div><span>SISTER SQUAD OST 1 · 2</span><b>PLAY ▶</b></div>
+        <div><span>롱폼 플레이리스트</span><b>PLAY ▶</b></div>
+      </div>
+      <a class="ch-cta" href="#music">Spotify에서 듣기 →</a>
+    </div>
+    <div class="record-zone rv" id="recordZone">
+      <div class="tonearm" aria-hidden="true"></div>
+      <div class="record" id="record" role="img" aria-label="PAPA RADIO 레코드판">
+        <div class="record-label"><span>PAPA<br>RADIO<small>CHRIS LEE.PAPA</small></span></div>
+        <div class="record-hole"></div>
+      </div>
+      <button class="play-btn" id="playBtn" type="button" aria-pressed="false">▶ SPIN THE RECORD</button>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap" aria-hidden="true">
+  <div class="band sage rev"><div class="band-track">
+    <span>요정 포포의 일상툰 ✦ Popo Toon ✦ 요정 포포의 일상툰 ✦ Popo Toon ✦&nbsp;</span>
+    <span>요정 포포의 일상툰 ✦ Popo Toon ✦ 요정 포포의 일상툰 ✦ Popo Toon ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 04 인스타툰 -->
+<section class="chapter sage" id="instatoon">
+  <div class="ch-num" aria-hidden="true">04</div>
+  <p class="ch-tag">CHAPTER 04 — INSTATOON</p>
+  <div class="ch-grid">
+    <div class="rv">
+      <h2 class="ch-title"><span class="ko">인스타툰</span></h2>
+      <p class="ch-lead">요정 포포의 일상툰. 말은 적게, 표정과 장면으로 전하는 열 컷의 하루. 옆으로 넘기며 읽는 작은 이야기입니다.</p>
+      <a class="ch-cta" href="#instatoon">포포 만나러 가기 →</a>
+    </div>
+    <div class="media toon-strip rv">
+      <figure><div class="frame"><img src="../production-v8/images/popo-ep03.webp" alt="요정 포포의 일상툰 EP.03"></div><p class="caption">EP.03</p></figure>
+      <figure><div class="frame"><img src="../production-v8/images/popo-ep04.webp" alt="요정 포포의 일상툰 EP.04"></div><p class="caption">EP.04</p></figure>
+      <figure><div class="frame"><img src="../production-v8/images/popo-ep05.webp" alt="요정 포포의 일상툰 EP.05"></div><p class="caption">EP.05</p></figure>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap on-sage" aria-hidden="true">
+  <div class="band charcoal"><div class="band-track">
+    <span>The Last Siege ✦ Series ✦ The Last Siege ✦ Series ✦ The Last Siege ✦ Series ✦&nbsp;</span>
+    <span>The Last Siege ✦ Series ✦ The Last Siege ✦ Series ✦ The Last Siege ✦ Series ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 05 SERIES -->
+<section class="chapter paper" id="series">
+  <div class="ch-num" aria-hidden="true">05</div>
+  <p class="ch-tag">CHAPTER 05 — SERIES</p>
+  <div class="ch-grid flip">
+    <div class="media poster-row rv">
+      <figure><div class="frame poster"><img src="../production-v8/images/last-siege-ep01.jpg" alt="THE LAST SIEGE EP.01 포스터"></div><p class="caption">EP.01</p></figure>
+      <figure><div class="frame poster"><img src="../production-v8/images/last-siege-ep02.jpg" alt="THE LAST SIEGE EP.02 포스터"></div><p class="caption">EP.02</p></figure>
+      <figure><div class="frame poster"><img src="../production-v8/images/last-siege-ep03.jpg" alt="THE LAST SIEGE EP.03 포스터"></div><p class="caption">EP.03</p></figure>
+    </div>
+    <div class="rv">
+      <h2 class="ch-title"><span class="en">Series</span></h2>
+      <p class="ch-lead">THE LAST SIEGE — 중세 기사의 마지막 공성전. 화살이 날고, 검이 부딪히고, 이야기는 다음 화로 이어집니다.</p>
+      <a class="ch-cta" href="#series">에피소드 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap on-paper" aria-hidden="true">
+  <div class="band charcoal rev"><div class="band-track">
+    <span>Wallpaper ✦ 배경화면 ✦ Wallpaper ✦ 배경화면 ✦ Wallpaper ✦ 배경화면 ✦&nbsp;</span>
+    <span>Wallpaper ✦ 배경화면 ✦ Wallpaper ✦ 배경화면 ✦ Wallpaper ✦ 배경화면 ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 06 배경화면 -->
+<section class="chapter charcoal" id="wallpaper">
+  <div class="ch-num" aria-hidden="true">06</div>
+  <p class="ch-tag">CHAPTER 06 — WALLPAPER</p>
+  <div class="ch-grid">
+    <div class="rv">
+      <h2 class="ch-title"><span class="ko">배경화면</span></h2>
+      <p class="ch-lead">폰을 켤 때마다 만나는 포포와 캐릭터들. 화면을 가득 채우는 9:16 배경화면을 골라 담아 가세요.</p>
+      <a class="ch-cta" href="#wallpaper">배경화면 받기 →</a>
+    </div>
+    <div class="media phones rv">
+      <div class="phone"><img src="../production-v8/images/char-popo.jpg" alt="포포 배경화면 미리보기"></div>
+      <div class="phone"><img src="../production-v8/images/mobile01-poster.jpg" alt="모바일 배경화면 미리보기"></div>
+      <div class="phone"><img src="../production-v8/images/char-kai.jpg" alt="카이 배경화면 미리보기"></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap" aria-hidden="true">
+  <div class="band sage"><div class="band-track">
+    <span>Creator ✦ 창작자 ✦ Creator ✦ 창작자 ✦ Creator ✦ 창작자 ✦&nbsp;</span>
+    <span>Creator ✦ 창작자 ✦ Creator ✦ 창작자 ✦ Creator ✦ 창작자 ✦&nbsp;</span>
+  </div></div>
+</div>
+
+<!-- 07 창작자 -->
+<section class="chapter sage" id="creator">
+  <div class="ch-num" aria-hidden="true">07</div>
+  <p class="ch-tag">CHAPTER 07 — CREATOR</p>
+  <div class="ch-grid flip">
+    <div class="media rv">
+      <figure class="frame tall creator-img"><img src="../production-v8/images/char-chris.jpg" alt="창작자 크리스 캐릭터 아트"></figure>
+      <p class="caption">Chris — The Creator</p>
+    </div>
+    <div class="rv">
+      <h2 class="ch-title"><span class="ko">창작자</span><span class="en">Chris Lee.Papa</span></h2>
+      <p class="ch-lead">책을 쓰고, 음악을 만들고, 툰을 그리고, 영상을 찍는 한 사람. 모든 이야기는 여기서 시작됩니다.</p>
+      <div class="chips">
+        <span>작가</span><span>음악</span><span>인스타툰</span><span>영상</span><span>쇼핑추천</span>
+      </div>
+      <a class="ch-cta" href="#top">처음부터 다시 보기 ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer id="shop">
+  <p class="foot-big">
+    <span>See you</span>
+    <span class="outline">In the story</span>
+  </p>
+  <div class="foot-row">
+    <span>© CHRIS LEE.PAPA</span>
+    <span class="concept">LOCAL CONCEPT 2 · SAGE / OLIVE — 운영 사이트 아님</span>
+    <a class="shop-btn" href="#top">SHOP ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // scroll reveal
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.16}) : null;
+  document.querySelectorAll(".rv").forEach(function(el){
+    if(io){ io.observe(el); } else { el.classList.add("in"); }
+  });
+
+  // spinning record toggle
+  var zone = document.getElementById("recordZone");
+  var record = document.getElementById("record");
+  var btn = document.getElementById("playBtn");
+  btn.addEventListener("click", function(){
+    var playing = record.classList.toggle("playing");
+    zone.classList.toggle("playing", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn.textContent = playing ? "❚❚ STOP THE RECORD" : "▶ SPIN THE RECORD";
+  });
+})();
+</script>
+</body>
+</html>

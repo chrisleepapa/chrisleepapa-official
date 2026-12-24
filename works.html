@@ -249,6 +249,33 @@ img.thumb,img.cover{height:auto!important}
 .emoticon-slider .card>img{height:auto!important}
 .feature-book>img{height:auto!important}
 main.s4{padding-top:0!important}
+</style><style id="v12-fix">/* v12-fix: works submenu unified + dark-media text always visible (light & dark) */
+/* --- 작품 서브메뉴: 전 페이지 동일 (display:none!important 등 옛 규칙 무력화) --- */
+html body .works-sheet{display:block!important;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:80;background:#101210!important;color:#f4f2ea!important;border:1px solid #3a3d35;border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px);transition:opacity .22s,transform .22s,visibility .22s}
+html body .works-sheet.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+html body .works-sheet h3{margin:4px 8px 10px;font-size:15px;letter-spacing:.14em;color:#b8d97a!important}
+html body .works-sheet a{display:flex;justify-content:space-between;padding:14px 10px;font-weight:800;font-size:17px;border-top:1px solid #26281f;color:#f4f2ea!important}
+html body .works-sheet a:hover,html body .works-sheet a:focus-visible{color:#b8d97a!important}
+html body .works-sheet .sheet-close{position:absolute;right:12px;top:10px;background:none;border:1px solid #3a3d35;color:#f4f2ea!important;border-radius:999px;width:34px;height:34px;cursor:pointer}
+html[data-theme="light"] body .works-sheet,html body.light .works-sheet{background:#fffdf6!important;color:#20241f!important;border-color:#d8d2c2}
+html[data-theme="light"] body .works-sheet h3,html body.light .works-sheet h3{color:#4d6b00!important}
+html[data-theme="light"] body .works-sheet a,html body.light .works-sheet a{color:#20241f!important;border-top-color:#e3ddcc}
+html[data-theme="light"] body .works-sheet a:hover,html body.light .works-sheet a:hover{color:#4d6b00!important}
+html[data-theme="light"] body .works-sheet .sheet-close,html body.light .works-sheet .sheet-close{color:#20241f!important;border-color:#d8d2c2}
+/* --- 어두운 배경 섹션: 라이트/다크 모두 흰 글씨 강제 (works .page-hero는 밝은 히어로라 제외) --- */
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect){background-color:#050505!important;color:#f4f1ea!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(h1,h2,h3,h4,p,li,span,em,strong,small,a,figcaption,.lead,.desc,.copy,.sub,.prose,.s4-hero-sub,.a5-lead,.a5-prose,.meta){color:#f4f1ea!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.eyebrow,.kicker,.s4-kicker,.label,.y,.badge){color:#c8ff16!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.out,.outline,.s4-outline,.en){color:transparent!important;-webkit-text-stroke-color:#fff!important}
+html body .hero h1 .fill{color:#fff!important;text-shadow:0 4px 34px rgba(0,0,0,.65)}
+html body .hero .copy{text-shadow:0 2px 16px rgba(0,0,0,.85)}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.btn,.btn-ghost){color:#f4f1ea!important;border-color:rgba(255,255,255,.55)!important}
+html body .hero .btn{color:#c8ff16!important;border-color:#c8ff16!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.btn.solid,.btn-accent,.sticker){background:#b8d97a!important;color:#14160f!important;border-color:#b8d97a!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.s4-scroll,.scroll){color:rgba(244,241,234,.9)!important}
+html body .hero-imgs figcaption,html body .cards figcaption{color:#fff!important}
+/* 라이트 헤더 로고 포인트색 대비 */
+html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!important}
 </style></head>
 <body class="home-v3">
 <header class="site-head"><a class="logo" href="/">CHRIS LEE<b>.PAPA</b>®</a><div class="head-tools"><button class="tog" id="themeBtn" aria-label="테마 전환">☀</button><button class="tog" id="langBtn">ENG</button><a class="shop" href="/shop">SHOP</a></div></header>
@@ -372,7 +399,7 @@ main.s4{padding-top:0!important}
 
 </main>
 <footer class="site-foot"><div class="big">CHRIS LEE<span>.PAPA</span></div><nav class="foot-menu"><a href="/works">작품</a><a href="/journal">제작기</a><a href="/music">음악</a><a href="/works#instatoon">인스타툰</a><a href="/works#series">SERIES</a><a href="/wallpaper">배경화면</a><a href="/about">소개</a><a href="/shopping">쇼핑추천</a><a href="/shop">SHOP</a><a href="/resources">자료실</a><a href="/contact">문의</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></nav><p>© CHRIS LEE.PAPA · SISTER SQUAD</p></footer>
-<nav class="bottom-nav" aria-label="하단 메뉴"><a href="/">홈</a><button type="button" id="worksSheetTrigger" aria-expanded="false" aria-haspopup="true">작품 ▴</button><a href="/journal">제작기</a><a href="/music">음악</a><a href="/shop">SHOP</a></nav><div class="works-sheet" id="worksSheet" role="dialog" aria-label="작품 둘러보기"><h3>작품 둘러보기</h3><button class="sheet-close" id="worksSheetClose" aria-label="닫기">✕</button><a href="/works">작품 전체 <span>→</span></a><a href="/sistersquad-hub">Sister Squad 세계 <span>→</span></a><a href="/sistersquad2">본편 영상 <span>→</span></a><a href="/works#ost">OST <span>→</span></a><a href="/works#emoticons">이모티콘 <span>→</span></a><a href="/works#instatoon">인스타툰 <span>→</span></a><a href="/works#series">SERIES <span>→</span></a></div>
+<nav class="bottom-nav" aria-label="하단 메뉴"><a href="/">홈</a><button type="button" id="worksSheetTrigger" aria-expanded="false" aria-controls="worksSheet" aria-haspopup="true">작품 ▴</button><a href="/journal">제작기</a><a href="/music">음악</a><a href="/shop">SHOP</a></nav><div class="works-sheet" id="worksSheet" role="dialog" aria-label="작품 둘러보기" aria-hidden="true"><h3>작품 둘러보기</h3><button class="sheet-close" id="worksSheetClose" aria-label="닫기">✕</button><a href="/works">작품 전체 <span>→</span></a><a href="/works#instatoon">인스타툰 <span>→</span></a><a href="/works#series">SERIES <span>→</span></a><a href="/works#emoticons">이모티콘 <span>→</span></a></div>
 <script>
 (function(){
   var themeBtn=document.getElementById('themeBtn');
@@ -389,18 +416,7 @@ main.s4{padding-top:0!important}
   langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
 })();
 </script>
-<script>
-(function(){
-  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
-  if(!trigger||!sheet)return;
-  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
-  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
-  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
-  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
-})();
-</script>
+
 <script id="rail-gauge-v9">
 (function(){
  function gauge(el){
@@ -431,4 +447,26 @@ main.s4{padding-top:0!important}
  window.addEventListener("load",init);
 })();
 </script>
-</body></html>
+<script id="v12-works-sheet">/* v12: 작품 서브메뉴 전 페이지 통일 */
+(function(){
+  if(window.__worksSheetUnified)return;window.__worksSheetUnified=true;
+  var trigger=document.getElementById('worksSheetTrigger'),
+      sheet=document.getElementById('worksSheet'),
+      closeBtn=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){
+    sheet.classList.toggle('open',open);
+    sheet.setAttribute('aria-hidden',String(!open));
+    trigger.setAttribute('aria-expanded',String(open));
+  }
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(!sheet.classList.contains('open'));});
+  if(closeBtn)closeBtn.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){
+    if(sheet.classList.contains('open')&&!sheet.contains(e.target)&&!trigger.contains(e.target))setOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&sheet.classList.contains('open')){setOpen(false);trigger.focus();}
+  });
+})();
+</script></body></html>

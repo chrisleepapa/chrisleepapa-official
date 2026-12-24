@@ -465,6 +465,33 @@ img.thumb,img.cover{height:auto!important}
 .emoticon-slider .card>img{height:auto!important}
 .feature-book>img{height:auto!important}
 main.s4{padding-top:0!important}
+</style><style id="v12-fix">/* v12-fix: works submenu unified + dark-media text always visible (light & dark) */
+/* --- 작품 서브메뉴: 전 페이지 동일 (display:none!important 등 옛 규칙 무력화) --- */
+html body .works-sheet{display:block!important;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:80;background:#101210!important;color:#f4f2ea!important;border:1px solid #3a3d35;border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px);transition:opacity .22s,transform .22s,visibility .22s}
+html body .works-sheet.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+html body .works-sheet h3{margin:4px 8px 10px;font-size:15px;letter-spacing:.14em;color:#b8d97a!important}
+html body .works-sheet a{display:flex;justify-content:space-between;padding:14px 10px;font-weight:800;font-size:17px;border-top:1px solid #26281f;color:#f4f2ea!important}
+html body .works-sheet a:hover,html body .works-sheet a:focus-visible{color:#b8d97a!important}
+html body .works-sheet .sheet-close{position:absolute;right:12px;top:10px;background:none;border:1px solid #3a3d35;color:#f4f2ea!important;border-radius:999px;width:34px;height:34px;cursor:pointer}
+html[data-theme="light"] body .works-sheet,html body.light .works-sheet{background:#fffdf6!important;color:#20241f!important;border-color:#d8d2c2}
+html[data-theme="light"] body .works-sheet h3,html body.light .works-sheet h3{color:#4d6b00!important}
+html[data-theme="light"] body .works-sheet a,html body.light .works-sheet a{color:#20241f!important;border-top-color:#e3ddcc}
+html[data-theme="light"] body .works-sheet a:hover,html body.light .works-sheet a:hover{color:#4d6b00!important}
+html[data-theme="light"] body .works-sheet .sheet-close,html body.light .works-sheet .sheet-close{color:#20241f!important;border-color:#d8d2c2}
+/* --- 어두운 배경 섹션: 라이트/다크 모두 흰 글씨 강제 (works .page-hero는 밝은 히어로라 제외) --- */
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect){background-color:#050505!important;color:#f4f1ea!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(h1,h2,h3,h4,p,li,span,em,strong,small,a,figcaption,.lead,.desc,.copy,.sub,.prose,.s4-hero-sub,.a5-lead,.a5-prose,.meta){color:#f4f1ea!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.eyebrow,.kicker,.s4-kicker,.label,.y,.badge){color:#c8ff16!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.out,.outline,.s4-outline,.en){color:transparent!important;-webkit-text-stroke-color:#fff!important}
+html body .hero h1 .fill{color:#fff!important;text-shadow:0 4px 34px rgba(0,0,0,.65)}
+html body .hero .copy{text-shadow:0 2px 16px rgba(0,0,0,.85)}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.btn,.btn-ghost){color:#f4f1ea!important;border-color:rgba(255,255,255,.55)!important}
+html body .hero .btn{color:#c8ff16!important;border-color:#c8ff16!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.btn.solid,.btn-accent,.sticker){background:#b8d97a!important;color:#14160f!important;border-color:#b8d97a!important}
+html body :is(.hero,.s4-hero,.s4-final,.s4 .page-hero,.dark-hero,.a5-hero,.a5-band,.a5-connect) :is(.s4-scroll,.scroll){color:rgba(244,241,234,.9)!important}
+html body .hero-imgs figcaption,html body .cards figcaption{color:#fff!important}
+/* 라이트 헤더 로고 포인트색 대비 */
+html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!important}
 </style></head>
 <body class="home-v3">
 <header class="site-head"><a class="logo" href="/">CHRIS LEE<b>.PAPA</b>®</a><div class="head-tools"><button class="tog" id="themeBtn" aria-label="테마 전환">☀</button><button class="tog" id="langBtn">ENG</button><a class="shop" href="/shop">SHOP</a></div></header>
@@ -566,7 +593,7 @@ main.s4{padding-top:0!important}
 
 </main>
 <footer class="site-foot"><div class="big">CHRIS LEE<span>.PAPA</span></div><nav class="foot-menu"><a href="/works">작품</a><a href="/journal">제작기</a><a href="/music">음악</a><a href="/works#instatoon">인스타툰</a><a href="/works#series">SERIES</a><a href="/wallpaper">배경화면</a><a href="/about">소개</a><a href="/shopping">쇼핑추천</a><a href="/shop">SHOP</a><a href="/resources">자료실</a><a href="/contact">문의</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a></nav><p>© CHRIS LEE.PAPA · SISTER SQUAD</p></footer>
-<nav class="bottom-nav" aria-label="하단 메뉴"><a href="/">홈</a><button type="button" id="worksSheetTrigger" aria-expanded="false" aria-haspopup="true">작품 ▴</button><a href="/journal">제작기</a><a href="/music">음악</a><a href="/shop">SHOP</a></nav><div class="works-sheet" id="worksSheet" role="dialog" aria-label="작품 둘러보기"><h3>작품 둘러보기</h3><button class="sheet-close" id="worksSheetClose" aria-label="닫기">✕</button><a href="/works">작품 전체 <span>→</span></a><a href="/sistersquad-hub">Sister Squad 세계 <span>→</span></a><a href="/sistersquad2">본편 영상 <span>→</span></a><a href="/works#ost">OST <span>→</span></a><a href="/works#emoticons">이모티콘 <span>→</span></a><a href="/works#instatoon">인스타툰 <span>→</span></a><a href="/works#series">SERIES <span>→</span></a></div>
+<nav class="bottom-nav" aria-label="하단 메뉴"><a href="/">홈</a><button type="button" id="worksSheetTrigger" aria-expanded="false" aria-controls="worksSheet" aria-haspopup="true">작품 ▴</button><a href="/journal">제작기</a><a href="/music">음악</a><a href="/shop">SHOP</a></nav><div class="works-sheet" id="worksSheet" role="dialog" aria-label="작품 둘러보기" aria-hidden="true"><h3>작품 둘러보기</h3><button class="sheet-close" id="worksSheetClose" aria-label="닫기">✕</button><a href="/works">작품 전체 <span>→</span></a><a href="/works#instatoon">인스타툰 <span>→</span></a><a href="/works#series">SERIES <span>→</span></a><a href="/works#emoticons">이모티콘 <span>→</span></a></div>
 <script>
 (function(){
   var themeBtn=document.getElementById('themeBtn');
@@ -583,18 +610,7 @@ main.s4{padding-top:0!important}
   langBtn.addEventListener('click',function(){applyLang(document.documentElement.lang==='en'?'ko':'en');});
 })();
 </script>
-<script>
-(function(){
-  var trigger=document.getElementById('worksSheetTrigger'),sheet=document.getElementById('worksSheet'),close=document.getElementById('worksSheetClose');
-  if(!trigger||!sheet)return;
-  function setOpen(open){sheet.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
-  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(sheet.hidden);});
-  if(close)close.addEventListener('click',function(){setOpen(false);trigger.focus();});
-  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-  document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&e.target!==trigger)setOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setOpen(false);trigger.focus();}});
-})();
-</script>
+
 <script>
 (function(){
   var ALBUMS=[{"title": "When the city stood still", "type": "앨범", "id": "5qWOsYCJgw1bmXqvko7Thv", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kG2JbLRrBozj00d8VChsbBc11bzCEIfx8&si=kW47ZC7X99F9PXji", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0253e94f322d970ccb2781d471", "storyKo": "사랑하는 사람과의 추억이 담긴 도시의 시간이 멈춰버린 사랑처럼, 잠시 멈춘 듯한 순간들을 음악으로 기록한 작품. 애절하고 애틋한 그리움이 담긴 앨범.", "storyEn": "A work that records moments when a city filled with memories of someone you love seems to stand still, like a love that has suddenly stopped in time. An album filled with aching, tender longing."}, {"title": "We own the Cup", "type": "앨범", "id": "0sR4hKvhzN4U2GaQKx6Qek", "youtube": "https://youtube.com/playlist?list=OLAK5uy_mvAOU96N-lOaZhLlvjkxgskXZsiThl9w4&si=jE1OSt5P0IVLFr76", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02217cf1e352f7a6618a6eb7ed", "storyKo": "경쟁과 승리의 순간이 가진 에너지에서 출발한 작품. 스포츠와 젊음, 뜨거운 여름의 분위기를 음악으로 표현한 앨범.", "storyEn": "A work born from the energy of competition and victory. It captures the spirit of sports, youth and a hot summer through music."}, {"title": "Winter town", "type": "앨범", "id": "1K2UDyLeDFF7Ti5KzMknWN", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lJjcn058-VL0vQP20esgyZQgscxthJ7nA&si=KVGnzXp3Oe3qkOWY", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dda6a50ecc6783fb319cbb43", "storyKo": "겨울의 차가운 공기와 따뜻한 기억을 함께 담은 음악적 풍경. 부드러운 신스와 멜로디를 중심으로 고요한 계절감과 포근한 정서를 표현한 작품.", "storyEn": "A musical landscape that brings together winter’s cold air and warm memories. Soft synths and melody express a quiet seasonal atmosphere with a comforting emotional tone."}, {"title": "Run it back", "type": "EP", "id": "1VCjArWmxZJakdawRkEeCi", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kxF7pHc4VsbT__Vp2FQHidyD84EszOXDU&si=jNfGCn5a9EbU1fmr", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e7e88063aef715b7d54af34c", "storyKo": "아이돌 음악의 감성을 담은 곡들로 구성된 EP. 한 번 지나간 순간을 다시 되돌리고 싶은 마음에서 출발한 작품.", "storyEn": "An EP built around idol-inspired songs, born from the desire to turn back time and relive a moment that has already passed."}, {"title": "To The Space", "type": "싱글", "id": "1JyYgZ8VTbh5mASNezCTcJ", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lb1VjkTruoTa6uo8P8Y8Trc0jGqx0cJYk&si=CrM-fws1toWG9d8M", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da213b46d6e9b9442d872231", "storyKo": "우주산업의 발전과 새로운 탐험 시대에 대한 기대를 담은 싱글. 더 넓은 미래와 미지의 세계를 향한 설렘을 음악으로 표현한 작품.", "storyEn": "A single expressing anticipation for advances in the space industry and a new era of exploration. It expresses excitement for a wider future and the unknown world beyond."}, {"title": "Ensemble", "type": "EP", "id": "2X3dnf8vnhCSQ0c7H9oZht", "youtube": "https://youtube.com/playlist?list=OLAK5uy_m4zm9Qq57sWlvBb_W7l57NPOkcrbAuLBo&si=6x4x7eT0FzIEf8OF", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0259c50d2bf4239844bf5a5168", "storyKo": "오케스트라의 선율을 중심으로 피아노, 바이올린 등 다양한 악기의 협주가 돋보이는 연주곡 앨범. 여러 악기가 하나의 음악으로 어우러지는 조화를 담았다.", "storyEn": "An instrumental album highlighted by orchestral melodies and the interplay of piano, violin and other instruments. It captures the harmony created when different sounds become one."}, {"title": "To Rise", "type": "연주곡", "id": "2OSKuof7gooLElmFYvoygK", "youtube": "https://youtube.com/playlist?list=OLAK5uy_ndXJukqI1ePIzltvjzIf4Vt2_KQroYszo&si=HTtRpOX2HqtGd0DD", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0202991d9b05a2157b4961c3e2", "storyKo": "다시 일어나 앞으로 나아가는 순간을 담은 instrumental 작품. 멈춰 있던 마음을 일으켜 다시 한 걸음 내딛는 순간의 감정을 음악으로 표현했다.", "storyEn": "An instrumental work about rising again and moving forward. It expresses the feeling of lifting a heart that had been still and taking another step ahead."}, {"title": "영역전개", "type": "앨범", "id": "6rZBdEFTJ5mLwINtn9C8KZ", "youtube": "https://youtube.com/playlist?list=OLAK5uy_kEiTfwxIvjPCWweGFa2U0-xykLgQ000EI&si=8fCyOOXfj_mneWZ6", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0208647b5621aef19b8b287819", "storyKo": "압도적인 힘과 긴장감, 폭발적인 에너지를 음악으로 표현한 앨범.", "storyEn": "An album that expresses overwhelming power, tension and explosive energy through music."}, {"title": "벽력일섬", "type": "앨범", "id": "25T549XyXnmiZhqGn7p4x4", "youtube": "https://youtube.com/playlist?list=OLAK5uy_lEWXJuSa8EXqjqnXVHZ5s5_dLw8Nucza8&si=2McCMqkCvnL_0vVp", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dc1e4a691afebfe0340306fe", "storyKo": "날카롭고 빠르게 몰아치는 에너지와 강렬한 존재감을 음악으로 담아낸 앨범.", "storyEn": "An album capturing sharp, fast-moving energy and an intense sense of presence."}, {"title": "2026 앨범", "type": "앨범", "id": "2AzUPgjWYDodUqFTNjPU1l", "youtube": "https://youtube.com/playlist?list=OLAK5uy_nSgyIsRm-YJyjjKOcNH9iN43bBxgQQgDQ&si=jpNOamkNkO7egSxP", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021555a3fb5f2f210e9a6fbdb1", "storyKo": "2026년의 힘찬 시작을 알리는 기대와 설렘이 공존하는 앨범. 새로운 한 해를 향한 긍정적인 에너지와 앞으로 펼쳐질 이야기에 대한 기대를 담았다.", "storyEn": "An album filled with anticipation and excitement, announcing a powerful beginning to 2026. It carries positive energy for a new year and anticipation for the stories still to come."}, {"title": "Winter groove", "type": "앨범", "id": "7F4P40iGbLcUceu1mTNdCF", "youtube": "https://youtube.com/playlist?list=OLAK5uy_k9CYtBP5F8jnbb0I95tBvA2vTbuHF_eeE&si=RkW9R5WIRQNaXz_s", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ef15689911aeb72ee5763ae2", "storyKo": "겨울의 계절감을 유지하면서도 무겁지 않은 리듬과 펑키한 베이스로 움직임을 이끄는 작품. 반복되는 그루브와 밝은 훅을 통해 겨울 음악을 경쾌하게 풀어냈다.", "storyEn": "A winter-themed work that stays light and rhythmic, using funky bass, a repeating groove and bright hooks to invite movement. It gives seasonal music an upbeat, danceable feel."}, {"title": "사랑한다고", "type": "보컬", "id": "2s7tJtoaxDT8KUkJ3OL8DD", "youtube": "https://youtube.com/playlist?list=OLAK5uy_m0lR-fY4rgZkgHvH4Wis2e7AfKyZGhtw0&si=PynL7dMkEwUTjaNW", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dfd849c505e0399747f862c7", "storyKo": "소중한 사람을 잃은 아픔과 그리움을 담은 노래. 전하지 못했던 마음과 사랑한다는 말을 음악으로 전하는 작품.", "storyEn": "A song about the pain and longing of losing someone precious. It is a musical expression of feelings left unsaid and the words, “I love you.”"}, {"title": "JPOP ver.1", "type": "앨범", "id": "7l1VJIlO92vwthgoV6GbYl", "youtube": "https://youtube.com/playlist?list=OLAK5uy_mZu9d4_r2Dnlw9YnXU1V_aY_0RP8ofv5E&si=SWV7hKzAU3LnxbHW", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02270a97d0f79003fdc9e057cb", "storyKo": "일본 음악 특유의 감성과 스타일을 살린 앨범. 신나는 아이돌 음악부터 감성이 폭발하는 록 발라드 리믹스까지 다채로운 에너지를 담았다.", "storyEn": "An album that embraces the emotion and style of Japanese music, from upbeat idol anthems to emotionally charged rock-ballad remixes."}, {"title": "Zumba ver.1", "type": "앨범", "id": "6no8VzcEDYQ92X4n3GZJXy", "youtube": "https://youtube.com/playlist?list=OLAK5uy_nP3QCxRcjZ4T5SyFAC2eduSVZz27Dsc_w&si=iI7WGUI05sO13IJ9", "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023bcaaf7cc1a8f5167fd7a001", "storyKo": "몸이 저절로 움직이는 환상적인 비트에 몸을 맡기게 되는 피트니스 음악. 리듬과 에너지로 운동의 즐거움을 끌어올리는 앨범.", "storyEn": "Fitness music driven by fantastic beats that make you want to move instinctively and surrender to the rhythm and energy."}];
@@ -681,4 +697,26 @@ main.s4{padding-top:0!important}
  window.addEventListener("load",init);
 })();
 </script>
-</body></html>
+<script id="v12-works-sheet">/* v12: 작품 서브메뉴 전 페이지 통일 */
+(function(){
+  if(window.__worksSheetUnified)return;window.__worksSheetUnified=true;
+  var trigger=document.getElementById('worksSheetTrigger'),
+      sheet=document.getElementById('worksSheet'),
+      closeBtn=document.getElementById('worksSheetClose');
+  if(!trigger||!sheet)return;
+  function setOpen(open){
+    sheet.classList.toggle('open',open);
+    sheet.setAttribute('aria-hidden',String(!open));
+    trigger.setAttribute('aria-expanded',String(open));
+  }
+  trigger.addEventListener('click',function(e){e.stopPropagation();setOpen(!sheet.classList.contains('open'));});
+  if(closeBtn)closeBtn.addEventListener('click',function(){setOpen(false);trigger.focus();});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){
+    if(sheet.classList.contains('open')&&!sheet.contains(e.target)&&!trigger.contains(e.target))setOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&sheet.classList.contains('open')){setOpen(false);trigger.focus();}
+  });
+})();
+</script></body></html>

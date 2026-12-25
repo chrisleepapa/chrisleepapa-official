@@ -288,19 +288,207 @@ html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!impo
 .site-foot.v14-foot .foot-menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.site-foot.v14-foot{gap:8px 18px;padding-bottom:112px!important}.site-foot.v14-foot .foot-menu{margin-left:0!important;width:100%}}
 </style><style id="font-unify-v15">body,p,li,a,button,span,div{font-family:Pretendard,system-ui,sans-serif}h1,h2,h3,.logo,.en,.big,.foot-logo{font-family:Anton,Pretendard,sans-serif!important}h1,h2{font-weight:900}</style>
-</head>
+<style id="works-style-unify-v16">
+/* ===== v4 — SHOP v4 style: fullscreen media, overlapping type, horizontal slides. No card grid / 2-col. ===== */
+body.home-v3{overflow-x:clip}
+.s4 p,.s4 li{overflow-wrap:break-word}
+.s4{--pad:clamp(20px,5vw,72px)}
+.s4 section{padding:0}
+.s4 .btn-accent{background:#c8ff16!important;border-color:#c8ff16!important;color:#171200!important}
+.s4 .btn-accent:hover{transform:translateY(-2px)}
+.s4 .btn{transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.s4 .chip{height:42px;padding:0 18px;font-weight:700;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(6px)}
+.s4 .chip:hover{border-color:#c8ff16;transform:translateY(-2px)}
+html[data-theme="light"] .s4 .chip:hover{border-color:#4d6b00}
+.s4 .meta{color:#c8ff16;font-weight:900;letter-spacing:.14em}
+html[data-theme="light"] .s4 .meta{color:#4d6b00}
+.s4 img,.s4 video{max-width:100%}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- HERO : fullscreen film ---------- */
+.s4 .page-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#050505;color:#f4f1ea;padding:0}
+.s4-hero-media{position:absolute;inset:-6% 0;display:grid;grid-template-columns:1fr}
+.s4-hero-media img,.s4-hero-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transform-origin:center 100%}
+.s4-hero-media .pc{display:none}
+@media(min-width:900px){.s4-hero-media{grid-template-columns:repeat(3,1fr)}.s4-hero-media .pc{display:block}}
+.s4 .page-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1.06)}
+.s4-hero-shade,.s4 .page-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.97) 4%,rgba(10,10,16,.25) 52%,rgba(10,10,16,.45)),linear-gradient(100deg,rgba(10,10,16,.75),transparent 60%)}
+.s4 .page-hero .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding:0 var(--pad) clamp(96px,14vh,150px)}
+.s4 .page-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#c8ff16;text-transform:uppercase}
+.s4 .page-hero .eyebrow::before{content:"";width:44px;height:2px;background:#c8ff16}
+.s4 .page-hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,13rem);margin:14px 0 18px;color:#f4f1ea;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+.s4-about .page-hero h1{font-size:clamp(3rem,11.5vw,10.5rem)}
+.s4 .page-hero .lead{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.65;color:#efe9da;max-width:34em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.s4 .page-hero .hero-actions,.s4 .page-hero .share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea;backdrop-filter:blur(6px)}
+.s4 .page-hero .meta{color:#c8ff16}
+.s4 .page-hero h1 .s4-outline{color:transparent;-webkit-text-stroke:2px #f4f1ea;text-shadow:none}
+html[data-theme="light"] .s4 .page-hero{background:#050505;color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero h1{color:#f4f1ea}
+html[data-theme="light"] .s4 .page-hero .lead{color:#efe9da}
+html[data-theme="light"] .s4 .page-hero .eyebrow{color:#c8ff16}
+/* journal banner: fullscreen story film, no corner panel / tilt */
+.s4-journal .s4-hero-media{inset:0;grid-template-columns:1fr;grid-template-rows:1fr}
+.s4-journal .s4-hero-media video{width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
+.s4-journal .s4-hero-shade{background:linear-gradient(to top,rgba(10,10,16,.97) 6%,rgba(10,10,16,.38) 55%,rgba(10,10,16,.5)),linear-gradient(100deg,rgba(10,10,16,.72),transparent 62%)}
+.s4-journal .page-hero h1{font-size:clamp(2.9rem,10.5vw,9.5rem);line-height:.98;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:760px){.s4-journal .page-hero h1{font-size:clamp(2.7rem,13vw,4.6rem)}.s4-journal .page-hero .lead{word-break:keep-all}}
+.s4-scroll{position:absolute;z-index:3;left:var(--pad);bottom:34px;font-size:.68rem;font-weight:900;letter-spacing:.4em;color:rgba(244,241,234,.75);margin:0}
+.s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#c8ff16,transparent);margin-top:10px;animation:s4drop 1.8s ease-in-out infinite}
+@keyframes s4drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.s4-scroll::after{animation:none}}
+
+/* ---------- marquee ---------- */
+.s4 .v3-marquee{overflow:hidden;background:#c8ff16;color:#171200;transform:none;margin:-26px 0 0;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.s4 .v3-marquee-track{display:flex;width:max-content;animation:s4move 18s linear infinite;font-weight:900;letter-spacing:.14em;font-size:clamp(.95rem,2.4vw,1.3rem);padding:14px 0;white-space:nowrap}
+@keyframes s4move{to{transform:translateX(-50%)}}
+html[data-theme="light"] .s4 .v3-marquee{background:#c8ff16;border:0}
+html[data-theme="light"] .s4 .v3-marquee-track{color:#171200}
+@media(prefers-reduced-motion:reduce){.s4 .v3-marquee-track{animation:none}}
+
+/* ---------- sections : giant overlapping type ---------- */
+.s4 .page-section{position:relative;overflow-x:clip;border-top:0;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,80px)}
+.s4 .page-section>.wrap,.s4>.wrap{max-width:none;margin:0;padding:0 var(--pad)}
+.s4 .section-head{position:relative;display:block;padding-top:clamp(44px,7vw,84px);margin-bottom:clamp(20px,3.4vw,40px)}
+.s4 .section-head::before{content:attr(data-ghost);position:absolute;top:0;left:-6px;font-weight:900;font-size:clamp(4.2rem,14vw,12rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
+.s4 .section-head h2{position:relative;font-family:var(--sans);font-weight:900;letter-spacing:-.035em;font-size:clamp(2.3rem,7.2vw,5rem);line-height:1.04;margin:0;overflow-wrap:break-word}
+.s4 .eyebrow{color:#c8ff16;font-weight:900;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
+html[data-theme="light"] .s4 .eyebrow{color:#4d6b00}
+.s4 .prose{color:var(--muted);line-height:1.85;max-width:42em;font-size:1.02rem}
+.s4 .prose strong{color:var(--ink)}
+.s4 .prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.s4-drag-hint{font-size:.72rem;font-weight:900;letter-spacing:.34em;color:var(--muted);margin:6px 0 4px}
+.s4 .filter-status{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+.s4 .pill-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;white-space:nowrap}
+.s4 .pill-row::-webkit-scrollbar{display:none}
+.s4 .pill{flex:0 0 auto;height:46px;padding:0 20px;font-weight:800;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.s4 .pill[aria-pressed="true"]{background:#c8ff16;border-color:#c8ff16;color:#171200!important}
+.s4 .pill-label{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:var(--muted);margin:20px 0 8px}
+.s4 .chip-row,.s4 .action-row,.s4 .index-row{display:flex;gap:10px;flex-wrap:wrap}
+.s4 .notice-box{border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#c8ff16 6%),var(--card))}
+
+/* ---------- horizontal slides (every list) ---------- */
+.s4 .rail{display:flex;align-items:flex-start;gap:clamp(18px,3.4vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding:16px var(--pad) clamp(44px,6vw,76px);cursor:grab}
+.s4 .rail::-webkit-scrollbar{display:none}
+.s4 .rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.s4 .rail>*{flex:0 0 min(84vw,560px);scroll-snap-align:center;min-width:0}
+.s4 .rail>.j-card{flex-basis:min(86vw,640px)}
+.s4 .rail>.m-card,.s4 .rail>.lf-card{flex-basis:min(78vw,480px)}
+.s4 .rail>.p-card{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide{flex-basis:min(82vw,520px)}
+.s4 .rail>.slide:has(>video.media-tall){flex-basis:min(74vw,400px)}
+.s4 .rail>*:nth-child(even){margin-top:clamp(14px,3vw,40px)}
+
+/* slide cards */
+.s4 .j-card,.s4 .path-card,.s4 .m-card,.s4 .lf-card,.s4 .track-card,.s4 .p-card,.s4 .slide{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#c8ff16 6%),var(--card));border:1px solid var(--line);border-radius:clamp(22px,3.4vw,36px);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.28)}
+html[data-theme="light"] .s4 .j-card,html[data-theme="light"] .s4 .path-card,html[data-theme="light"] .s4 .m-card,html[data-theme="light"] .s4 .lf-card,html[data-theme="light"] .s4 .track-card,html[data-theme="light"] .s4 .p-card,html[data-theme="light"] .s4 .slide{box-shadow:0 24px 48px rgba(60,45,10,.16)}
+.s4 .j-card[hidden],.s4 .m-card[hidden]{display:none}
+.s4 .j-card img.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .m-card img.cover,.s4 .lf-card img.cover,.s4 .p-card .cover{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .p-card .book-cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--paper);padding:24px;box-sizing:border-box}
+.s4 .p-card .sticker{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.s4 .p-card .wide{width:100%;aspect-ratio:4/3;object-fit:cover}
+.s4 .slide img,.s4 .slide video{width:100%;object-fit:cover;background:#000;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .media-tall{aspect-ratio:9/16}.s4 .media-wide{aspect-ratio:16/10}.s4 .media-sq{aspect-ratio:1/1}.s4 .media-45{aspect-ratio:4/5}
+.s4 .j-card:hover img.thumb,.s4 .m-card:hover img.cover,.s4 .lf-card:hover img.cover,.s4 .slide:hover>img,.s4 .slide:hover>a>img{transform:scale(1.05)}
+.s4 .j-body,.s4 .m-body,.s4 .p-body,.s4 .slide-body{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:10px;flex:1}
+.s4 .path-card{padding:clamp(28px,5vw,52px)}
+.s4 .text-slide .slide-body{padding:clamp(28px,5vw,52px)}
+.s4 .j-body h3,.s4 .m-body h3,.s4 .p-body h3,.s4 .slide h3,.s4 .path-card h3{font-family:var(--sans);font-weight:900;letter-spacing:-.025em;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.16;margin:0;overflow-wrap:break-word}
+.s4 .j-body p,.s4 .m-body p,.s4 .p-body p,.s4 .slide p,.s4 .path-card p{color:var(--muted);line-height:1.8;font-size:1rem}
+.s4 .j-num,.s4 .slide-num{font-weight:900;font-size:clamp(3rem,8vw,5.4rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #c8ff16}
+html[data-theme="light"] .s4 .j-num,html[data-theme="light"] .s4 .slide-num{-webkit-text-stroke-color:#4d6b00}
+.s4 .num{font-weight:900;font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.1;color:#c8ff16;letter-spacing:-.02em}
+html[data-theme="light"] .s4 .num{color:#4d6b00}
+.s4 .j-read{font-weight:900;color:#c8ff16}
+html[data-theme="light"] .s4 .j-read{color:#4d6b00}
+.s4 .slide .btn,.s4 .p-body .btn{align-self:flex-start;margin-top:auto}
+.s4 .m-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.s4 .m-actions .btn{width:100%;text-align:center;box-sizing:border-box;padding:14px 18px}
+.s4 .chip-label{font-size:.78rem;font-weight:900;letter-spacing:.18em;color:var(--muted);margin-top:8px}
+.s4 .track-card{padding:clamp(20px,3.6vw,36px);align-self:flex-start}
+.s4 .track-card summary{cursor:pointer;font-weight:900;letter-spacing:-.02em;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.25;padding:10px 0;list-style:none}
+.s4 .track-card summary::-webkit-details-marker{display:none}
+.s4 .track-card ol{list-style:none;margin:10px 0 14px;padding:0}
+.s4 .track-card li{display:flex;gap:14px;padding:10px 2px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.s4 .track-card li span:first-child{color:var(--muted);font-size:.8rem;padding-top:3px;flex:0 0 2em}
+.s4 .track-note{color:var(--muted);line-height:1.75;margin:8px 0 14px}
+.s4 .price{font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.2}
+.s4 .price small{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px}
+
+/* ---------- featured / scene : giant media, overlapping copy panel ---------- */
+.s4 .featured{display:flex;align-items:center;background:transparent;border:0;padding:0}
+.s4 .featured-cover{flex:0 0 min(56vw,640px);display:block;border-radius:clamp(20px,3vw,36px);overflow:hidden;transform:none;box-shadow:0 44px 90px rgba(0,0,0,.5)}
+.s4 .featured-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.s4 .featured-cover:hover img{transform:scale(1.06)}
+.s4 .featured>div{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#c8ff16 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .featured h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06;margin:10px 0 16px;overflow-wrap:break-word}
+.s4 .featured p.story{color:var(--muted);line-height:1.85;max-width:36em}
+.s4 .cover-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+@media(max-width:820px){.s4 .featured{flex-direction:column;align-items:stretch}.s4 .featured-cover{flex:none;width:min(88vw,520px);margin:0 auto}.s4 .featured>div{margin:-56px 0 0}}
+.s4 .v3-scene{position:relative;display:flex;align-items:center}
+.s4 .v3-scene video{flex:0 0 min(46vw,480px);width:min(46vw,480px);max-width:none;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:clamp(20px,3vw,36px);box-shadow:0 44px 90px rgba(0,0,0,.5);display:block;transform:none}
+.s4 .v3-scene-copy{position:relative;z-index:2;flex:1;min-width:0;margin-left:clamp(-90px,-4vw,-30px);border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(26px,4.6vw,50px);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 90%,#c8ff16 5%),var(--card));box-shadow:0 34px 70px rgba(0,0,0,.35)}
+.s4 .v3-scene-copy h3{font-weight:900;letter-spacing:-.03em;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.08;margin:8px 0 18px}
+@media(max-width:820px){.s4 .v3-scene{flex-direction:column;align-items:stretch}.s4 .v3-scene video{flex:none;width:min(84vw,420px);margin:0 auto}.s4 .v3-scene-copy{margin:-56px 0 0}}
+.s4 .ep-btn{display:block;width:100%}
+
+
+/* specificity vs site stylesheet (desktop wrap cap, light-theme ghost button) */
+body.home-v3 .s4 .page-hero .wrap,body.home-v3 .s4 .page-section>.wrap,body.home-v3 .s4>.wrap{max-width:none;margin:0;padding-left:var(--pad);padding-right:var(--pad)}
+html[data-theme="light"] body.home-v3 .s4 .page-hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#f4f1ea}
+.s4 .btn:hover{background:#c8ff16;border-color:#c8ff16;color:#171200}
+.s4-about .page-hero .wrap{position:static}
+.s4-about .page-hero .eyebrow,.s4-about .page-hero h1,.s4-about .page-hero .lead,.s4-about .page-hero .hero-actions,.s4-about .page-hero .meta{position:relative;z-index:3}
+
+/* dialog (kept, restyled) */
+dialog.p-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;width:min(640px,calc(100% - 32px));max-height:86dvh;overflow:auto;margin:auto}
+dialog.p-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.p-dialog h3{font-weight:900;letter-spacing:-.025em;font-size:1.7rem;line-height:1.2;margin-bottom:6px}
+.p-dialog .sub{color:var(--muted);margin-bottom:8px}
+.edition{border-top:1px solid var(--line);padding:18px 0}
+.edition h4{font-size:1.05rem;margin-bottom:6px}
+.edition p{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:10px}
+.dialog-close{display:block;margin:0 0 14px auto}
+
+/* works unify */
+.s4 .page-hero h1{font-size:clamp(2.9rem,10.5vw,9.5rem);line-height:.98;word-break:keep-all}
+@media(max-width:760px){.s4 .page-hero h1{font-size:clamp(2.7rem,13vw,4.6rem)}}
+.s4 .feature-book{display:flex;gap:clamp(24px,4vw,56px);align-items:center}
+.s4 .feature-book>img{flex:0 0 min(38vw,420px);width:min(38vw,420px);aspect-ratio:3/4;object-fit:contain;background:var(--card);border-radius:clamp(22px,3.4vw,36px);padding:24px;box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+@media(max-width:820px){.s4 .feature-book{flex-direction:column;align-items:stretch}.s4 .feature-book>img{width:min(88vw,420px);margin:auto}}
+.s4 .feature-book h3,.s4 .music-sub-title{font-weight:900;letter-spacing:-.03em;font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06}
+.s4 .album-grid,.s4 .emoticon-slider{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,36px)}
+.s4 .card{background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#c8ff16 6%),var(--card));border:1px solid var(--line);border-radius:clamp(22px,3.4vw,36px);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.s4 .card>img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.s4 .card-body{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:10px}
+.s4 .card h3{font-weight:900;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.16;margin:0}
+.s4 .card p{color:var(--muted);line-height:1.8}
+.s4 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,32px)}
+.s4 .cards3 .ep img{border-radius:clamp(18px,3vw,30px)}
+.s4 .btn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:14px 26px;font-weight:800}
+.s4 .more{font-weight:900;color:#c8ff16}html[data-theme=light] .s4 .more{color:#4d6b00}
+.s4 .sub{font-weight:900;font-size:clamp(1.4rem,3.6vw,2.2rem)}
+.s4 .works-desc{color:var(--muted);line-height:1.85;max-width:42em}
+.s4 .music-archive-cta{display:flex;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:clamp(22px,3.4vw,40px);padding:clamp(28px,5vw,56px);margin-top:36px;background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#c8ff16 6%),var(--card))}
+@media(max-width:820px){.s4 .music-archive-cta{flex-direction:column;align-items:flex-start}}
+</style></head>
 <body class="home-v3">
 <header class="site-head"><a class="logo" href="/">CHRIS LEE<b>.PAPA</b>®</a><div class="head-tools"><button class="tog" id="themeBtn" aria-label="테마 전환">☀</button><button class="tog" id="langBtn">ENG</button><a class="shop" href="/shop">SHOP</a></div></header>
-<main>
+<main class="s4 s4-works">
 
-<section class="page-hero"><div class="wrap">
+<section class="page-hero"><div class="s4-hero-media" aria-hidden="true"><img src="/assets/shop/sister-squad-2.webp" alt=""></div><div class="s4-hero-shade" aria-hidden="true"></div><div class="wrap">
 <p class="eyebrow">Works · Creative Archive</p>
-<h1><span data-ko="책에서 시작해<br>음악과 영상으로" data-en="From Books to<br>Music and Film">책에서 시작해<br>음악과 영상으로</span></h1>
-<p class="lead"><span data-ko="두 딸 율이와 정이에게서 시작된 이야기가 그림 소설이 되고, 장면마다 음악이 붙고, 본편 영상으로 이어졌습니다. 이 페이지에서는 책과 음악, 이모티콘과 영상을 작품별로 소개하고 실제 구매·감상 경로를 안내합니다." data-en="A story that began with my two daughters, Yul and Jung, became illustrated novels, music for each scene, and an animated series. This page introduces the books, music, stickers, and film, with real links to buy and watch.">두 딸 율이와 정이에게서 시작된 이야기가 그림 소설이 되고, 장면마다 음악이 붙고, 본편 영상으로 이어졌습니다. 이 페이지에서는 책과 음악, 이모티콘과 영상을 작품별로 소개하고 실제 구매·감상 경로를 안내합니다.</span></p>
-</div></section>
+<h1><span data-ko="책에서 시작해<br><span class=&quot;s4-outline&quot;>음악과 영상으로</span>" data-en="From Books to<br><span class=&quot;s4-outline&quot;>Music and Film</span>">책에서 시작해<br><span class="s4-outline">음악과 영상으로</span></span></h1>
+<p class="lead"><span data-ko="두 딸 율이와 정이에게서 시작된 이야기가 그림 소설이 되고, 장면마다 음악이 붙고, 본편 영상으로 이어졌습니다. 이 페이지에서는 책과 음악, 이모티콘과 영상을 작품별로 소개하고 실제 구매·감상 경로를 안내합니다." data-en="A story that began with my two daughters, Yul and Jung, became illustrated novels, music for each scene, and an animated series. This page introduces the books, music, stickers, and film, with real links to buy and watch.">두 딸 율이와 정이에게서 시작된 이야기가 그림 소설이 되고, 장면마다 음악이 붙고, 본편 영상으로 이어졌습니다. 이 페이지에서는 책과 음악, 이모티콘과 영상을 작품별로 소개하고 실제 구매·감상 경로를 안내합니다.</span></p><div class="share-row"><button class="btn btn-ghost" type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.origin+'/works'})}else{navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/works');this.textContent=(document.documentElement.lang==='en'?'Link copied ✓':'링크 복사됨 ✓')}"><span data-ko="이 페이지 공유" data-en="Share This Page">이 페이지 공유</span></button></div>
+</div><p class="s4-scroll" aria-hidden="true">SCROLL</p></section>
 
 <section class="page-section"><div class="wrap">
-<div class="section-head"><h2 class="sec-title sec-title--short"><span data-ko="책" data-en="Books">책</span></h2><a class="more" href="/shop"><span data-ko="스토어 전체 보기 →" data-en="Visit the Store →">스토어 전체 보기 →</span></a></div>
+<div class="section-head" data-ghost="BOOKS"><h2 class="sec-title sec-title--short"><span data-ko="책" data-en="Books">책</span></h2><a class="more" href="/shop"><span data-ko="스토어 전체 보기 →" data-en="Visit the Store →">스토어 전체 보기 →</span></a></div>
 <div class="feature-book">
 <img src="/assets/shop/sister-squad-1.webp" alt="SISTER SQUAD 1 놀라운 자매들 표지" loading="lazy">
 <div><p class="meta"><span data-ko="그림 소설 · 시리즈 1권" data-en="Illustrated Novel · Book 1">그림 소설 · 시리즈 1권</span></p>
@@ -329,7 +517,7 @@ html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!impo
 </div></section>
 
 <section class="page-section" id="ost"><div class="wrap">
-<div class="section-head"><h2 class="sec-title"><span data-ko="SISTER SQUAD OST" data-en="SISTER SQUAD OST">SISTER SQUAD OST</span></h2><a class="more" href="/music"><span data-ko="음악 전체 듣기 →" data-en="Listen to All Music →">음악 전체 듣기 →</span></a></div>
+<div class="section-head" data-ghost="OST"><h2 class="sec-title"><span data-ko="SISTER SQUAD OST" data-en="SISTER SQUAD OST">SISTER SQUAD OST</span></h2><a class="more" href="/music"><span data-ko="음악 전체 듣기 →" data-en="Listen to All Music →">음악 전체 듣기 →</span></a></div>
 
 <div class="music-sub">
 <p class="meta">SISTER SQUAD · ORIGINAL SOUNDTRACK</p>
@@ -369,7 +557,7 @@ html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!impo
 </div></section>
 
 <section class="page-section" id="emoticons"><div class="wrap">
-<div class="section-head"><h2 class="sec-title sec-title--short"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span></h2></div>
+<div class="section-head" data-ghost="STICKERS"><h2 class="sec-title sec-title--short"><span data-ko="이모티콘" data-en="Stickers">이모티콘</span></h2></div>
 <div class="prose" style="margin-bottom:28px"><p><span data-ko="책과 영상 속 캐릭터를 일상 대화에서도 만날 수 있도록 SISTER SQUAD 이모티콘을 만들었습니다. OGQ 마켓에 컬렉션 01·02·03이 등록되어 있으며, 각 상품 페이지에서 전체 구성과 미리보기를 확인하고 구매할 수 있습니다." data-en="SISTER SQUAD stickers bring the characters from the books and film into everyday conversations. Collections 01, 02, and 03 are available on OGQ Market, where you can preview each full set before buying.">책과 영상 속 캐릭터를 일상 대화에서도 만날 수 있도록 SISTER SQUAD 이모티콘을 만들었습니다. OGQ 마켓에 컬렉션 01·02·03이 등록되어 있으며, 각 상품 페이지에서 전체 구성과 미리보기를 확인하고 구매할 수 있습니다.</span></p></div>
 <div class="emoticon-slider"><article class="card"><img src="/assets/shop/sister001.png" alt="SISTER SQUAD 이모티콘 컬렉션 01" loading="lazy"><div class="card-body">
 <p class="meta">OGQ MARKET · 01</p><h3><span data-ko="이모티콘 컬렉션 01" data-en="Sticker Collection 01">이모티콘 컬렉션 01</span></h3>
@@ -385,7 +573,7 @@ html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!impo
 
 <section class="page-section" id="instatoon"><div class="wrap">
 <p class="kicker">INSTATOON</p>
-<div class="section-head"><h2 class="sec-title"><span data-ko="인스타툰" data-en="INSTATOON">인스타툰</span></h2></div>
+<div class="section-head" data-ghost="INSTATOON"><h2 class="sec-title"><span data-ko="인스타툰" data-en="INSTATOON">인스타툰</span></h2></div>
 <p class="sub" data-ko="요정 포포의 일상툰" data-en="Fairy Popo's Daily Toon">요정 포포의 일상툰</p>
 <p class="works-desc" data-ko="요정도 별수 없다. 작심삼일, 다이어트, 선물 포장까지 — 일상에서 벌어지는 작은 소동을 10컷 인스타툰으로 그립니다." data-en="Even a fairy has her off days — ten-cut instatoons about everyday mishaps.">요정도 별수 없다. 작심삼일, 다이어트, 선물 포장까지 — 일상에서 벌어지는 작은 소동을 10컷 인스타툰으로 그립니다.</p>
 <div class="cards3">
@@ -398,7 +586,7 @@ html[data-theme="light"] body .logo b,html body.light .logo b{color:#4d6b00!impo
 
 <section class="page-section" id="series"><div class="wrap">
 <p class="kicker">AI FILM</p>
-<div class="section-head"><h2 class="sec-title"><span data-ko="SERIES" data-en="SERIES">SERIES</span></h2></div>
+<div class="section-head" data-ghost="SERIES"><h2 class="sec-title"><span data-ko="SERIES" data-en="SERIES">SERIES</span></h2></div>
 <p class="sub" data-ko="THE LAST SIEGE — 중세 기사 AI 영상 시리즈" data-en="THE LAST SIEGE — Medieval Knight AI Film Series">THE LAST SIEGE — 중세 기사 AI 영상 시리즈</p>
 <p class="works-desc" data-ko="한 명의 기사, 한 마리 말, 그리고 오크 군단. 활에서 검으로 이어지는 성벽 방어전 — EP.01부터 EP.03까지 공개됐습니다." data-en="One knight, one horse, and an orc horde — episodes 1 to 3 are out now.">한 명의 기사, 한 마리 말, 그리고 오크 군단. 활에서 검으로 이어지는 성벽 방어전 — EP.01부터 EP.03까지 공개됐습니다.</p>
 <div class="cards3">

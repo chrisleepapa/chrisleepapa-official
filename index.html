@@ -304,7 +304,7 @@ if(localStorage.getItem('clp-theme')==='light')document.body.classList.add('ligh
 t.textContent=document.body.classList.contains('light')?'☾':'☀';
 t.addEventListener('click',function(){var l=document.body.classList.toggle('light');localStorage.setItem('clp-theme',l?'light':'dark');document.documentElement.dataset.theme=l?'light':'dark';t.textContent=l?'☾':'☀'});
 var l=document.getElementById('langBtn');
-l.addEventListener('click',function(){var en=l.textContent==='ENG';l.textContent=en?'KOR':'ENG';document.documentElement.lang=en?'en':'ko';document.querySelectorAll('[data-ko]').forEach(function(el){el.textContent=en?el.dataset.en:el.dataset.ko})});
+l.addEventListener('click',function(){var en=l.textContent==='ENG';l.textContent=en?'KOR':'ENG';document.documentElement.lang=en?'en':'ko';document.querySelectorAll('[data-ko]').forEach(function(el){el.innerHTML=en?el.dataset.en:el.dataset.ko})});
 })();
 </script>
 <script>

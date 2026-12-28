@@ -163,6 +163,45 @@ html[data-theme="light"] body .s4 .page-hero :is(em,.eyebrow,.kicker,.s4-kicker,
 header .logo b{color:#c8ff16}
 html[data-theme="light"] header .logo b{color:#365200}
 </style>
+
+<style id="v21-resources-banner">
+/* v21: resources full-bleed video banner, same pattern as works/shop/wallpaper heroes.
+   Dark media section in both themes: white title, lime eyebrow, lime button black text. */
+.resources-banner{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;background:#050505;color:#f4f1ea;padding:0!important}
+.resources-banner .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.resources-banner .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,6,.94) 4%,rgba(5,8,6,.45) 48%,rgba(5,8,6,.16) 78%),linear-gradient(90deg,rgba(5,8,6,.62),transparent 62%)}
+.resources-banner .wrap{position:relative;z-index:3;width:100%;max-width:none;margin:0;box-sizing:border-box;padding:clamp(120px,16vh,170px) clamp(20px,5vw,72px) clamp(72px,10vh,110px)}
+.resources-banner .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:900;letter-spacing:.34em;color:#c8ff16!important;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.resources-banner .eyebrow::before{content:"";width:44px;height:2px;background:#c8ff16;flex:0 0 auto}
+html body .resources-banner h1{font-weight:900;letter-spacing:-.045em;line-height:.95;text-transform:uppercase;font-size:clamp(3.6rem,14vw,12rem)!important;margin:14px 0 18px;color:#f4f1ea!important;text-shadow:0 4px 40px rgba(0,0,0,.55);overflow-wrap:break-word}
+html[lang="en"] body .resources-banner h1{font-size:clamp(3.2rem,10.5vw,9.5rem)!important}
+.resources-banner h1 .out{color:transparent!important;-webkit-text-stroke:2px #fff7e8;text-shadow:none}
+.resources-banner .lead{font-size:clamp(1.05rem,2.6vw,1.4rem);line-height:1.65;color:#efe9da!important;max-width:40em;text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.resources-banner .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.resources-banner .btn-ghost{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.45)!important;color:#f4f1ea!important;backdrop-filter:blur(6px)}
+.resources-banner .s4-scroll{position:absolute;right:clamp(20px,5vw,72px);bottom:28px;z-index:3;margin:0;font-size:.68rem;font-weight:900;letter-spacing:.34em;color:rgba(244,241,234,.9);writing-mode:vertical-rl}
+.resources-banner .s4-scroll::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(#c8ff16,transparent);margin:10px auto 0;animation:resources-scroll-drop 1.8s ease-in-out infinite}
+@keyframes resources-scroll-drop{0%{transform:scaleY(.4);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.4);transform-origin:top}}
+.resources-marquee{overflow:hidden;background:#c8ff16;position:relative;z-index:4;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.resources-marquee-track{display:flex;width:max-content;animation:resources-marquee-move 18s linear infinite;font-weight:900;letter-spacing:.14em;font-size:clamp(.95rem,2.4vw,1.3rem);padding:14px 0;white-space:nowrap;color:#000}
+@keyframes resources-marquee-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .resources-banner{min-height:86svh}
+ .resources-banner .hero-bg{object-position:68% 38%}
+ .resources-banner .wrap{padding-bottom:64px}
+ .resources-banner .eyebrow{font-size:.68rem;letter-spacing:.2em;max-width:100%}
+ .resources-banner .eyebrow::before{width:28px}
+ html body .resources-banner h1{font-size:clamp(3.4rem,19vw,5.8rem)!important}
+ html[lang="en"] body .resources-banner h1{font-size:clamp(2.5rem,11.5vw,4rem)!important}
+ .resources-banner h1 .out{-webkit-text-stroke-width:1.5px}
+ .resources-banner .lead{font-size:1.02rem}
+ .resources-banner .hero-actions .btn{max-width:100%;text-align:center}
+ .resources-banner .s4-scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .resources-marquee-track,.resources-banner .s4-scroll::after{animation:none}
+}
+</style>
 </head>
 <body class="home-v3">
 <header><div class="wrap hbar">
@@ -173,13 +212,20 @@ html[data-theme="light"] header .logo b{color:#365200}
 </div></header>
 <main>
 
-<section class="page-hero"><div class="wrap">
+<section class="page-hero dark-hero resources-banner">
+<video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="/images/mobile04-poster.jpg" style="background:url(/images/mobile04-poster.jpg) center/cover no-repeat" src="/images/mobile04.mp4" aria-hidden="true"></video>
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap">
 <p class="eyebrow">Resources · Free Download</p>
-<h1><span data-ko="자료실" data-en="Resources">자료실</span></h1>
+<h1><span data-ko="무료<br><span class=&quot;out&quot;>자료실</span>" data-en="Free<br><span class=&quot;out&quot;>Resources</span>">무료<br><span class="out">자료실</span></span></h1>
 <p class="lead"><span data-ko="매일 마주하는 화면에 작은 장면을 놓아보세요. 직접 제작한 모바일·PC 배경화면과 SISTER SQUAD 2 본편 포스터를 개인용으로 무료 다운로드할 수 있습니다." data-en="Bring a small scene to the screens you see every day. Download original mobile and desktop wallpapers and SISTER SQUAD 2 episode posters free for personal use.">매일 마주하는 화면에 작은 장면을 놓아보세요. 직접 제작한 모바일·PC 배경화면과 SISTER SQUAD 2 본편 포스터를 개인용으로 무료 다운로드할 수 있습니다.</span></p>
-</div></section>
+<div class="hero-actions"><a class="btn btn-accent" href="#mobile-wallpapers"><span data-ko="모바일 배경화면 ↓" data-en="Mobile Wallpapers ↓">모바일 배경화면 ↓</span></a><a class="btn btn-ghost" href="#desktop-wallpapers"><span data-ko="PC 배경화면·포스터" data-en="Desktop &amp; Posters">PC 배경화면·포스터</span></a></div>
+</div>
+<p class="s4-scroll" aria-hidden="true">SCROLL</p>
+</section>
+<div class="marquee resources-marquee" aria-hidden="true"><div class="resources-marquee-track"><span>MOBILE WALLPAPER ✦ DESKTOP ✦ POSTERS ✦ FREE DOWNLOAD ✦&nbsp;</span><span>MOBILE WALLPAPER ✦ DESKTOP ✦ POSTERS ✦ FREE DOWNLOAD ✦&nbsp;</span></div></div>
 
-<section class="page-section"><div class="wrap">
+<section class="page-section" id="mobile-wallpapers"><div class="wrap">
 <div class="section-head"><h2 class="sec-title"><span data-ko="모바일 배경화면" data-en="Mobile Wallpapers">모바일 배경화면</span></h2><a class="more" href="/wallpaper"><span data-ko="배경화면 페이지 →" data-en="Wallpaper Page →">배경화면 페이지 →</span></a></div>
 <div class="prose" style="margin-bottom:28px"><p><span data-ko="휴대폰 세로 화면에 맞춘 무빙 월페이퍼 4종입니다. 미리보기로 움직임을 감상하고 마음에 드는 작품을 MP4로 저장하세요. 각 영상은 소리 없이 반복 재생되며, 기종에 따라 동영상 잠금화면 지원 여부가 다를 수 있습니다." data-en="Four moving wallpapers made for vertical phone screens. Preview each silent loop and save your favorite as an MP4. Animated lock-screen support varies by device.">휴대폰 세로 화면에 맞춘 무빙 월페이퍼 4종입니다. 미리보기로 움직임을 감상하고 마음에 드는 작품을 MP4로 저장하세요. 각 영상은 소리 없이 반복 재생되며, 기종에 따라 동영상 잠금화면 지원 여부가 다를 수 있습니다.</span></p></div>
 <div class="download-grid"><article class="download-card"><video autoplay muted loop playsinline preload="metadata" src="/images/mobile01.mp4" aria-label="북유럽의 환상적인 뷰 모바일 배경화면 영상"></video>
@@ -193,7 +239,7 @@ html[data-theme="light"] header .logo b{color:#365200}
 <a class="btn btn-accent" href="/images/mobile04.mp4" download><span data-ko="MP4 다운로드" data-en="Download MP4">MP4 다운로드</span></a></article></div>
 </div></section>
 
-<section class="page-section"><div class="wrap">
+<section class="page-section" id="desktop-wallpapers"><div class="wrap">
 <div class="section-head"><h2 class="sec-title"><span data-ko="PC 배경화면" data-en="Desktop Wallpapers">PC 배경화면</span></h2></div>
 <div class="prose" style="margin-bottom:28px"><p><span data-ko="넓은 화면을 위한 정지 이미지 9종입니다. 미리보기에서 구도를 살펴본 뒤 PNG 파일을 저장해 컴퓨터 배경화면으로 사용하세요. 화면 비율과 아이콘 배치에 따라 잘리는 영역이 달라질 수 있습니다." data-en="Nine still artworks for wider displays. Check each composition in the preview, then save the PNG for your desktop. Cropping may vary with your display ratio and icon layout.">넓은 화면을 위한 정지 이미지 9종입니다. 미리보기에서 구도를 살펴본 뒤 PNG 파일을 저장해 컴퓨터 배경화면으로 사용하세요. 화면 비율과 아이콘 배치에 따라 잘리는 영역이 달라질 수 있습니다.</span></p></div>
 <div class="desktop-grid"><article class="download-card wide"><img src="/images/wallpaper01.png" alt="PC 배경화면 작품 01" loading="lazy">
@@ -217,7 +263,7 @@ html[data-theme="light"] header .logo b{color:#365200}
 <a class="btn btn-accent" href="/images/wallpaper09.png" download><span data-ko="PNG 다운로드" data-en="Download PNG">PNG 다운로드</span></a></article></div>
 </div></section>
 
-<section class="page-section"><div class="wrap">
+<section class="page-section" id="episode-posters"><div class="wrap">
 <div class="section-head"><h2 class="sec-title sec-title--short"><span data-ko="본편 포스터" data-en="Episode Posters">본편 포스터</span></h2><a class="more" href="/sistersquad2"><span data-ko="본편 감상하기 →" data-en="Watch Episodes →">본편 감상하기 →</span></a></div>
 <div class="prose" style="margin-bottom:28px"><p><span data-ko="SISTER SQUAD 2 본편 1편부터 6편까지의 포스터입니다. 위기의 요정마을에서 시작해 요정 축제의 피날레까지, 각 편의 대표 장면을 담은 이미지를 개인용으로 저장할 수 있습니다." data-en="Posters for SISTER SQUAD 2 episodes 1 through 6 — from the fairy village in crisis to the festival finale. Save each episode&rsquo;s key artwork for personal use.">SISTER SQUAD 2 본편 1편부터 6편까지의 포스터입니다. 위기의 요정마을에서 시작해 요정 축제의 피날레까지, 각 편의 대표 장면을 담은 이미지를 개인용으로 저장할 수 있습니다.</span></p></div>
 <div class="download-grid"><article class="download-card"><img src="/assets/story/story-01-thumb.jpg" alt="SISTER SQUAD 2 본편 1편 포스터" loading="lazy">
